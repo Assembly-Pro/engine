@@ -30,14 +30,14 @@
 <tr>
 <td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/stats/cheaper-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/readme/stats/cheaper-light.svg"><img alt="30% cheaper" src="docs/readme/stats/cheaper-light.svg" width="200"></picture><br>Editing tools come built in. Across 11 benchmark jobs, the whole job cost 0.69x of Claude Code alone.<br><a href="https://assemblypro.app/#money">Where the money goes &rarr;</a></td>
 <td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/stats/faster-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/readme/stats/faster-light.svg"><img alt="11x faster" src="docs/readme/stats/faster-light.svg" width="200"></picture><br>Renders a minute of video in about 14 seconds, on your graphics chip. Claude Code alone took 161.<br><a href="https://assemblypro.app/#speed">Watch the render &rarr;</a></td>
-<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/stats/smaller-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/readme/stats/smaller-light.svg"><img alt="6x smaller" src="docs/readme/stats/smaller-light.svg" width="200"></picture><br>One 165 MB program. Others need up to 968 MB.<br><a href="https://assemblypro.app/#size">Compare sizes &rarr;</a></td>
+<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/stats/smaller-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/readme/stats/smaller-light.svg"><img alt="5x smaller" src="docs/readme/stats/smaller-light.svg" width="200"></picture><br>One 165 MB program. Others need up to 771 MB.<br><a href="https://assemblypro.app/#size">Compare sizes &rarr;</a></td>
 <td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/stats/free-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/readme/stats/free-light.svg"><img alt="$0, free and open source" src="docs/readme/stats/free-light.svg" width="200"></picture><br>Free and open source. Go try it for yourself.<br><a href="#quickstart">Try it &rarr;</a></td>
 </tr>
 </table>
 
 <a name="launch-video"></a>
 
-https://github.com/user-attachments/assets/a7fb713e-4e81-40e8-a7e6-ac3a68a1a285
+https://github.com/user-attachments/assets/81b24c9b-5a9e-4ed2-8825-126d31ab9773
 
 ---
 
