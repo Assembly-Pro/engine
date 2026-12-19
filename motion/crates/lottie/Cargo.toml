@@ -1,0 +1,25 @@
+[package]
+name = "assembly-motion-lottie"
+description = "Lottie JSON import and export: compositions, precomps, shape/solid/null/image/text layers, keyframes with temporal and spatial easing, masks, track mattes and a few effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-time = { workspace = true }
+assembly-motion-color = { workspace = true }
+assembly-motion-keyframe = { workspace = true }
+assembly-motion-project = { workspace = true }
+assembly-motion-path = { workspace = true }
+assembly-motion-text = { workspace = true }
+assembly-motion-effects = { workspace = true }
+kurbo = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+assembly-motion-render = { workspace = true }

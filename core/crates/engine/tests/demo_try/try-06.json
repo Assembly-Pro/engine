@@ -1,0 +1,74 @@
+{
+ "n": 6,
+ "note": "reshape the crop (Mask 1's key at 2 s) into the dashed 9:16 frame",
+ "commands": [
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Recording",
+    "path": "masks/mask/path",
+    "time": 2.0,
+    "value": {
+     "t": "Path",
+     "v": {
+      "closed": true,
+      "vertices": [
+       [
+        1064,
+        176
+       ],
+       [
+        1496,
+        176
+       ],
+       [
+        1496,
+        944
+       ],
+       [
+        1064,
+        944
+       ]
+      ],
+      "in_tangents": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "out_tangents": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

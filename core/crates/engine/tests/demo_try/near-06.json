@@ -1,0 +1,19 @@
+{
+ "n": 6,
+ "note": "a new mask on the guest, but wide, not tall",
+ "commands": [
+  {
+   "id": "layer.addMask",
+   "params": {
+    "layer": "Recording",
+    "shape": "rect",
+    "rect": [
+     960,
+     360,
+     640,
+     400
+    ]
+   }
+  }
+ ]
+}

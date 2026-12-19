@@ -1,0 +1,31 @@
+[package]
+name = "assembly-project"
+description = "Assembly Pro Engine document model: projects, bins, clips, sequences, tracks, effects, keyframes, markers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-time = { workspace = true }
+assembly-geom = { workspace = true }
+assembly-color = { workspace = true }
+assembly-media = { workspace = true }
+assembly-scene = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+# JSON Schema of the saved project format (see docs/format). Off by default; no effect on normal builds.
+[dependencies.schemars]
+version = "1.2"
+optional = true
+
+[features]
+schema = ["dep:schemars", "assembly-time/schema", "assembly-geom/schema", "assembly-color/schema", "assembly-media/schema", "assembly-scene/schema"]

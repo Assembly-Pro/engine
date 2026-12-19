@@ -1,0 +1,54 @@
+{
+  "name": "Vertical Bold",
+  "tags": [
+    "bold",
+    "business",
+    "lifestyle",
+    "vertical"
+  ],
+  "look": {
+    "background": false,
+    "font": "Montserrat",
+    "weight": 800,
+    "size": 56,
+    "case": "upper",
+    "outline": 7,
+    "shadow_offset": [
+      0,
+      3
+    ],
+    "shadow_blur": 10,
+    "shadow_color": "#000000b3",
+    "y": 0.64,
+    "key": {
+      "color": "#ffd400"
+    },
+    "group": {
+      "max_chars": 12,
+      "lines": 2,
+      "max_words": 5
+    }
+  },
+  "variants": {
+    "green": {
+      "key": {
+        "color": "#3cff6e"
+      }
+    },
+    "pink": {
+      "key": {
+        "color": "#ff5fa2"
+      }
+    },
+    "boxed": {
+      "outline": 0,
+      "background": true,
+      "background_color": "#000000cc",
+      "background_radius": 0.25,
+      "background_pad": [
+        0.3,
+        0.08
+      ]
+    }
+  }
+}

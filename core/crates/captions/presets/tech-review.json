@@ -1,0 +1,15 @@
+{
+  "name": "Tech Review",
+  "tags": ["techy", "calm", "education", "vertical", "landscape"],
+  "look": {
+    "font": "JetBrains Mono",
+    "weight": 700,
+    "size": 50,
+    "background_color": "#20242ccc",
+    "background_radius": 0.22,
+    "background_pad": [0.5, 0.1],
+    "key": {"color": "#7cf5ff"},
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "type-on", "unit": "letter"}}
+  }
+}

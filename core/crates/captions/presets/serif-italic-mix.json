@@ -1,0 +1,16 @@
+{
+  "name": "Serif Italic Mix",
+  "tags": ["elegant", "calm", "lifestyle", "business", "vertical"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "Inter",
+    "weight": 700,
+    "size": 64,
+    "key": {"font": "Instrument Serif", "weight": 400, "italic": true, "color": "#ffe9b0"},
+    "group": {"max_chars": 20, "lines": 2, "max_words": 5},
+    "animation": {"in": {"kind": "fade-in", "unit": "word"}}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Meme",
+  "tags": ["playful", "comedy", "vertical", "landscape"],
+  "look": {
+    "background": false,
+    "font": "Anton",
+    "weight": 400,
+    "size": 80,
+    "case": "upper",
+    "outline": 6,
+    "anchor": "top",
+    "margin": 0.07,
+    "line_spacing": 1.1,
+    "group": {"max_chars": 20, "lines": 2}
+  }
+}

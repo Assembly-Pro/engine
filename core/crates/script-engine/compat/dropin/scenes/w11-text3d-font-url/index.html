@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3D Title</title>
+<style>body { margin: 0; overflow: hidden; background: #111; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x111111);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0.5, 9);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+const key = new THREE.PointLight(0xff8844, 60); key.position.set(-3, 2, 4); scene.add(key);
+const rim = new THREE.PointLight(0x4488ff, 60); rim.position.set(3, -1, 4); scene.add(rim);
+
+let textMesh;
+new FontLoader().load('fonts/helvetiker_regular.typeface.json', (font) => {
+  const geometry = new TextGeometry('HELLO WORLD', {
+    font, size: 0.8, depth: 0.3, curveSegments: 12, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 5,
+  });
+  geometry.center();
+  textMesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.6, roughness: 0.25 }));
+  scene.add(textMesh);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = performance.now() / 1000;
+  if (textMesh) {
+    textMesh.rotation.y = Math.sin(t * 0.8) * 0.4;
+    textMesh.position.y = Math.sin(t * 1.3) * 0.15;
+  }
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

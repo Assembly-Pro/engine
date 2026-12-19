@@ -1,0 +1,18 @@
+{
+  "name": "Groovy 70s",
+  "tags": ["retro", "playful", "music", "food", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Shrikhand",
+    "weight": 400,
+    "size": 82,
+    "color": "#ffb347",
+    "shadow_offset": [5, 5],
+    "shadow_color": "#b8336a",
+    "outline": 2,
+    "outline_color": "#5a1e3a",
+    "key": {"color": "#ff5f6d"},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "bounce-in", "unit": "word"}, "key": {"kind": "wiggle"}}
+  }
+}

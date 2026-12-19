@@ -1,0 +1,22 @@
+{
+  "name": "Challenge",
+  "tags": ["bold", "playful", "gaming", "comedy", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Luckiest Guy",
+    "weight": 400,
+    "size": 96,
+    "case": "upper",
+    "outline": 8,
+    "shadow_offset": [0, 6],
+    "shadow_color": "#000000e6",
+    "y": 0.64,
+    "active": {"color": "#ffe14d", "scale": 1.08},
+    "key": {"color": "#5cf08f"},
+    "group": {"max_chars": 14, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "pop-in", "unit": "word"}, "active": {"kind": "bounce"}, "key": {"kind": "pop"}}
+  },
+  "variants": {
+    "red": {"active": {"color": "#ff5a5a"}}
+  }
+}

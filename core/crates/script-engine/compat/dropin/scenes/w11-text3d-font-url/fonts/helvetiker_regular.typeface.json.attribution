@@ -1,0 +1,7 @@
+asset: helvetiker_regular.typeface.json
+title: Helvetiker Regular (typeface.js JSON)
+author: MAGENTA Ltd. (MgOpen)
+source: https://github.com/mrdoob/three.js/tree/r186/examples/fonts
+license: MgOpen license, permissive with notice (helvetiker_regular.LICENSE)
+added: 2026-11-14
+notes: Font loaded by URL in drop-in scene w11 (script-engine). Not shipped.

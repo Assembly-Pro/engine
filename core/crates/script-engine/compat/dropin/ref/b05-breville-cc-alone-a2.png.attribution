@@ -1,0 +1,7 @@
+asset: b05-breville-cc-alone-a2.png
+title: Browser reference render of drop-in scene b05-breville-cc-alone-a2
+author: FilmCraft contributors
+source: Original work: headless Chromium render of compat/dropin/scenes/b05-breville-cc-alone-a2 (compat/dropin/reference.mjs)
+license: CC0-1.0
+added: 2026-11-14
+notes: Test reference for the drop-in corpus scorer (script-engine). Not shipped.

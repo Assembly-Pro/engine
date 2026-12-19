@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "purpose": "Migration inventory; requirements are not executable or available adapters. Existing working entrypoints stay active until equivalent native graph acceptance.",
+  "entries": [
+    {
+      "identity": "blank",
+      "graph": "blank.json",
+      "state": "graph-draft",
+      "requirements": []
+    },
+    {
+      "identity": "track-gain",
+      "graph": "track-gain.json",
+      "state": "requires-explicit-settings",
+      "requirements": [
+        "Set actual target_track and volume_db before validating or running",
+        "Native adapter availability from current catalog"
+      ]
+    },
+    {
+      "identity": "lecture",
+      "state": "existing-entrypoint-retained",
+      "requirements": [
+        "Explicit recording/project input binding",
+        "Assembly, presenter picture, cut review, graphics, captions and delivery are separate genuine capabilities",
+        "Existing lecture map boxes remain planning descriptions until registered adapters pass acceptance"
+      ]
+    },
+    {
+      "identity": "recorded-lecture",
+      "state": "existing-entrypoint-retained",
+      "requirements": [
+        "Explicit baseline project and isolated output directory",
+        "lib/lecture-workflow/native.mjs inspectProject and prepareNativeProposal adapters",
+        "Supplied reviewed scene bundle, isolated proof artifacts and explicit native publication",
+        "No global lecture path substitution"
+      ]
+    },
+    {
+      "identity": "teaser",
+      "state": "existing-entrypoint-retained",
+      "requirements": [
+        "Human or supplied brief, timecoded hook candidates, story selection, visual/music decisions and assembly artifacts",
+        "Concrete typed payload validation for each artifact before downstream use",
+        "No pretend AI generation or dummy pass-through executable stages"
+      ]
+    },
+    {
+      "identity": "guided-composition",
+      "state": "existing-entrypoint-retained",
+      "requirements": [
+        "Explicit authored motion brief and genuine composition preparation adapter",
+        "Typed native edit proposal, review and explicit native publication"
+      ]
+    },
+    {
+      "identity": "map",
+      "state": "existing-entrypoint-retained",
+      "requirements": [
+        "Explicit geographic brief with source/rights evidence",
+        "Existing map-workflow preparation adapter mapped to native editable scene proposal",
+        "Reviewed native publication; synthetic geography cannot stand in for real source evidence"
+      ]
+    }
+  ]
+}

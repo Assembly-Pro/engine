@@ -1,0 +1,18 @@
+{
+  "name": "Y2K",
+  "tags": ["playful", "cute", "retro", "lifestyle", "vertical"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 4],
+    "shadow_blur": 12,
+    "shadow_color": "#000000cc",
+    "font": "Nunito",
+    "weight": 900,
+    "size": 82,
+    "gradient": {"from": "#ff7ad9", "to": "#6ee7ff", "angle": 90},
+    "outline": 3,
+    "outline_color": "#2a1450",
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "pop-in", "unit": "word"}, "active": {"kind": "pop"}}
+  }
+}

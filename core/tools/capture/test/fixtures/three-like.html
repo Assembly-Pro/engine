@@ -1,0 +1,24 @@
+<!doctype html><html><head><style>html,body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="gl"></canvas><script>
+// The shape of a three.js page without three.js: a renderer made the way three makes one (default `alpha: false`,
+// so it clears opaque black; it announces itself to the devtools hook), no background of its own, a moving square.
+class Renderer {
+  constructor(canvas) {
+    this.isWebGLRenderer = true;
+    this.gl = canvas.getContext('webgl', { alpha: true, antialias: false });
+    this.clear = [0, 0, 0, 1];
+    if (typeof __THREE_DEVTOOLS__ !== 'undefined') __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent('observe', { detail: this }));
+  }
+  setClearAlpha(a) { this.clear[3] = a; }
+}
+const c = document.getElementById('gl');
+c.width = innerWidth; c.height = innerHeight;
+const r = new Renderer(c), gl = r.gl;
+gl.enable(gl.SCISSOR_TEST);
+function animate() {
+  requestAnimationFrame(animate);
+  gl.scissor(0, 0, c.width, c.height); gl.clearColor(...r.clear); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.scissor(Math.round(performance.now() / 10) % 100 + 100, 60, 40, 40); gl.clearColor(1, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+}
+animate();
+</script></body></html>

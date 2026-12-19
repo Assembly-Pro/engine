@@ -1,0 +1,138 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*", "xtask"]
+default-members = ["crates/*", "apps/*", "xtask"]
+# spike: standalone workspace (own Cargo.lock) so its V8/wgpu-29 deps do not touch the app lockfile
+exclude = ["crates/script-engine", "crates/html/vendor"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+rust-version = "1.95"
+repository = "https://github.com/Assembly-Pro/engine"
+
+[workspace.dependencies]
+# internal
+assembly-time = { path = "crates/time" }
+assembly-geom = { path = "crates/geom" }
+assembly-color = { path = "crates/color" }
+assembly-bitstream = { path = "crates/bitstream" }
+assembly-isobmff = { path = "crates/isobmff" }
+assembly-matroska = { path = "crates/matroska" }
+assembly-mxf = { path = "crates/mxf" }
+assembly-cfb = { path = "crates/cfb" }
+assembly-mpegts = { path = "crates/mpegts" }
+assembly-mpeg2v = { path = "crates/mpeg2v" }
+assembly-ac3 = { path = "crates/ac3" }
+assembly-ogg = { path = "crates/ogg" }
+assembly-h264 = { path = "crates/h264" }
+assembly-hevc = { path = "crates/hevc" }
+assembly-vp9 = { path = "crates/vp9" }
+assembly-prores = { path = "crates/prores" }
+assembly-dnx = { path = "crates/dnx" }
+assembly-av1 = { path = "crates/av1" }
+assembly-aac = { path = "crates/aac" }
+assembly-opus = { path = "crates/opus" }
+assembly-h264enc = { path = "crates/h264enc" }
+assembly-audio-dsp = { path = "crates/audio-dsp" }
+assembly-frame = { path = "crates/frame" }
+assembly-media = { path = "crates/media" }
+assembly-codecs = { path = "crates/codecs" }
+assembly-project = { path = "crates/project" }
+assembly-edit = { path = "crates/edit" }
+assembly-interchange = { path = "crates/interchange" }
+assembly-text = { path = "crates/text" }
+assembly-scene = { path = "crates/scene" }
+assembly-captions = { path = "crates/captions" }
+assembly-render = { path = "crates/render" }
+assembly-gpu = { path = "crates/gpu" }
+assembly-scopes = { path = "crates/scopes" }
+assembly-export = { path = "crates/export" }
+assembly-format = { path = "crates/format" }
+assembly-engine = { path = "crates/engine" }
+assembly-automation = { path = "crates/automation" }
+assembly-platform = { path = "crates/platform" }
+assembly-testkit = { path = "crates/testkit" }
+assembly-speech = { path = "crates/speech" }
+assembly-html = { path = "crates/html" }
+
+# foundation
+thiserror = "2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+log = "0.4"
+rayon = "1"
+proptest = "1"
+roxmltree = "0.21"
+
+# ui
+egui = "0.36"
+eframe = { version = "0.36", default-features = false }
+egui_kittest = "0.36"
+rfd = "0.17"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+needless_range_loop = "allow"
+type_complexity = "allow"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev]
+opt-level = 1
+
+# Codec hot loops: debug-build tests (RFC/oracle vectors) are minutes slower below opt-level 3.
+[profile.dev.package.assembly-h264]
+opt-level = 3
+
+[profile.dev.package.assembly-h264enc]
+opt-level = 3
+
+[profile.dev.package.assembly-hevc]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-hevcenc]
+opt-level = 3
+
+[profile.dev.package.assembly-prores]
+opt-level = 3
+
+[profile.dev.package.assembly-dnx]
+opt-level = 3
+
+[profile.dev.package.assembly-av1]
+opt-level = 3
+
+[profile.dev.package.assembly-aac]
+opt-level = 3
+
+# Audio effects: realtime-factor tests and long convolution / spectral runs.
+[profile.dev.package.assembly-audio-dsp]
+opt-level = 3
+
+[profile.dev.package.assembly-mxf]
+opt-level = 3
+
+[profile.dev.package.assembly-opus]
+opt-level = 3
+
+[profile.dev.package.assembly-vp9]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# The no-browser renderer's patched vello_cpu backend, SVG converter and text layout (crates/html/vendor/blitz/PATCHES.md, end).
+[patch.crates-io]
+anyrender_vello_cpu = { path = "crates/html/vendor/anyrender_vello_cpu" }
+anyrender_svg = { path = "crates/html/vendor/anyrender_svg" }
+parley = { path = "crates/html/vendor/parley" }
+parley_engine = { path = "crates/html/vendor/parley_engine" }

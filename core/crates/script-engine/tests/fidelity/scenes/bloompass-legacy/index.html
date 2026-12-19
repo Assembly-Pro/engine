@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Glow Rings</title>
+<style>body { margin: 0; overflow: hidden; background: #000; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BloomPass } from 'three/addons/postprocessing/BloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 7);
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const colors = [0xff3366, 0x33ccff, 0xffcc33];
+const rings = colors.map((color, i) => {
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.12, 16, 64), new THREE.MeshBasicMaterial({ color }));
+  ring.position.x = (i - 1) * 2.4;
+  scene.add(ring);
+  return ring;
+});
+const core = new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+scene.add(core);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new BloomPass(1.5, 25, 4, 256));
+composer.addPass(new OutputPass());
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = performance.now() / 1000;
+  rings.forEach((r, i) => { r.rotation.x = t * 0.5 + i; r.rotation.y = t * 0.3; });
+  core.position.y = Math.sin(t * 2) * 0.8;
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>

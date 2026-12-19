@@ -1,0 +1,22 @@
+[package]
+name = "assembly-scene"
+description = "3D scene clips: helper-process client (appa-scene-helper), scene outline and override types"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# JSON Schema of the saved project format (see docs/format). Off by default; no effect on normal builds.
+[dependencies.schemars]
+version = "1.2"
+optional = true
+
+[features]
+schema = ["dep:schemars"]

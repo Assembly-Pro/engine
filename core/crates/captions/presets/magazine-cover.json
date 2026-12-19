@@ -1,0 +1,19 @@
+{
+  "name": "Magazine Cover",
+  "tags": ["elegant", "bold", "lifestyle", "luxury", "vertical"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 4],
+    "shadow_blur": 12,
+    "shadow_color": "#000000cc",
+    "font": "Abril Fatface",
+    "weight": 400,
+    "size": 96,
+    "case": "upper",
+    "line_spacing": 1.0,
+    "y": 0.3,
+    "key": {"font": "Playfair Display", "weight": 700, "italic": true, "color": "#ff3b5c"},
+    "group": {"max_chars": 14, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "slide-up", "unit": "line"}}
+  }
+}

@@ -1,0 +1,23 @@
+Assembly Pro Engine plug-in exception
+
+Linking Assembly Pro Engine statically or dynamically with other modules is making a combined work based on Assembly Pro Engine. Thus, the terms and conditions of the GNU Affero General Public License cover the whole combination.
+
+As a special exception, the copyright holders of Assembly Pro Engine give you permission to combine Assembly Pro Engine program with free software programs or libraries that are released under the GNU LGPL and with independent modules that communicate with Assembly Pro Engine solely through the Assembly Pro Engine WebAssembly plug-in interface. You may copy and distribute such a system following the terms of the GNU AGPL for Assembly Pro Engine and the licenses of the other code concerned, provided that you include the source code of that other code when and as the GNU AGPL requires distribution of source code and provided that you do not modify the Assembly Pro Engine WebAssembly plug-in interface.
+
+Note that people who make modified versions of Assembly Pro Engine are not obligated to grant this special exception for their modified versions; it is their choice whether to do so. The GNU Affero General Public License gives permission to release a modified version without this exception; this exception also makes it possible to release a modified version which carries forward this exception. If you modify the Assembly Pro Engine WebAssembly plug-in interface, this exception does not apply to your modified version of Assembly Pro Engine, and you must remove this exception when you distribute your modified version.
+
+This exception is an additional permission under section 7 of the GNU Affero General Public License, version 3 ("AGPLv3")
+
+-----------------------------------------------------------------------------------------------------
+
+Information (not part of the exception above):
+
+- Source of the wording: the exception the Free Software Foundation gives in its GPL FAQ for
+  "linking over a controlled interface" (https://www.gnu.org/licenses/gpl-faq.html#LinkingOverControlledInterface),
+  listed by SPDX as GPL-3.0-interface-exception. The only changes: the bracketed placeholders are filled in,
+  and "GNU General Public License" / "GNU GPL" / "GPLv3" read "GNU Affero General Public License" /
+  "GNU AGPL" / "AGPLv3", because this engine is licensed under the AGPL.
+- The Assembly Pro Engine WebAssembly plug-in interface is the WebAssembly plug-in API (manifest and
+  ABI) described in motion/docs/plugins.md: a WebAssembly module with no imports, loaded by the engine.
+  Plug-ins that link the engine's crates (Rust plug-ins) are not covered by this exception.
+- SPDX expression for the engine with this exception: AGPL-3.0-only WITH AdditionRef-Assembly-Pro-Engine-plugin-exception

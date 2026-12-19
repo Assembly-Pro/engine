@@ -1,0 +1,8 @@
+asset:        assembly-pro-512.png
+title:        Assembly Pro app icon, rasterized from the canonical `[ ■ ]` mark
+author:       Assembly Pro
+source:       original Assembly Pro brand mark, website/site/favicon.svg
+license:      Assembly Pro first-party brand asset; owner-authorized for Assembly Pro product use, not relicensed
+license-file: none
+added:        2026-10-06 by Luna
+notes:        Rasterized at 8x from the existing 100x100 SVG geometry and downsampled to 512x512 with Lanczos. Brackets are ink #111113; center square is #FF5C38.

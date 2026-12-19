@@ -1,0 +1,840 @@
+{
+ "n": 4,
+ "name": "The prompt",
+ "duration": 9,
+ "commands": [
+  {
+   "id": "layer.newSolid",
+   "params": {
+    "name": "Background",
+    "color": "#000000"
+   }
+  },
+  {
+   "id": "effect.apply",
+   "params": {
+    "effect": "Gradient Ramp",
+    "layers": [
+     "Background"
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Background",
+    "path": "effects/#1/startColor",
+    "value": [
+     0.0863,
+     0.102,
+     0.1255,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Background",
+    "path": "effects/#1/endColor",
+    "value": [
+     0.051,
+     0.051,
+     0.0588,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Background",
+    "path": "effects/#1/start",
+    "value": [
+     960,
+     0
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Background",
+    "path": "effects/#1/end",
+    "value": [
+     960,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Eyebrow mark",
+    "size": [
+     16,
+     16
+    ],
+    "position": [
+     104,
+     92
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "04   TEXT",
+    "name": "Eyebrow",
+    "position": [
+     128,
+     100
+    ],
+    "size": 26,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.9569,
+     0.949,
+     0.9333
+    ],
+    "tracking": 160,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Eyebrow",
+    "path": "transform/opacity",
+    "value": 70
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "You describe it. Assembly Pro edits it.",
+    "name": "Headline",
+    "position": [
+     960,
+     200
+    ],
+    "size": 68,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.9843,
+     0.9804,
+     0.9725
+    ],
+    "tracking": -10,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "ANYONE CAN EDIT",
+    "name": "Pillar",
+    "position": [
+     960,
+     262
+    ],
+    "size": 26,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     1.0,
+     0.3608,
+     0.2196
+    ],
+    "tracking": 260,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Headline",
+    "path": "transform/opacity",
+    "time": 5.6,
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Headline",
+    "path": "transform/opacity",
+    "time": 6.2,
+    "value": 100
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Headline",
+    "path": "transform/opacity",
+    "selectKeys": true,
+    "add": false
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Pillar",
+    "path": "transform/opacity",
+    "time": 5.6,
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Pillar",
+    "path": "transform/opacity",
+    "time": 6.2,
+    "value": 100
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Pillar",
+    "path": "transform/opacity",
+    "selectKeys": true,
+    "add": false
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "YOU",
+    "name": "You",
+    "position": [
+     192,
+     398
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.9569,
+     0.949,
+     0.9333
+    ],
+    "tracking": 200,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "You",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Bubble",
+    "size": [
+     700,
+     230
+    ],
+    "position": [
+     535,
+     520
+    ],
+    "fill": "#23262e"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bubble",
+    "path": "transform/opacity",
+    "time": 0,
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bubble",
+    "path": "transform/opacity",
+    "time": 0.25,
+    "value": 100
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "Make a 30-second teaser\nthat opens on his best question.",
+    "name": "Prompt",
+    "position": [
+     222,
+     503
+    ],
+    "size": 40,
+    "font": "Inter",
+    "style": "Medium",
+    "fill": [
+     0.9843,
+     0.9804,
+     0.9725
+    ],
+    "tracking": 0,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "layer.addTextAnimator",
+   "params": {
+    "layer": "Prompt",
+    "properties": [
+     "opacity"
+    ],
+    "name": "Type On"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Prompt",
+    "path": "text/animators/animator/properties/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Prompt",
+    "path": "text/animators/animator/selectors/rangeSelector/advanced/smoothness",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Prompt",
+    "path": "text/animators/animator/selectors/rangeSelector/start",
+    "time": 0.2,
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Prompt",
+    "path": "text/animators/animator/selectors/rangeSelector/start",
+    "time": 1.2,
+    "value": 100
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Card",
+    "size": [
+     780,
+     470
+    ],
+    "position": [
+     1400,
+     560
+    ],
+    "fill": "#1d4a4c"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "PREVIEW   0:30",
+    "name": "Card label",
+    "position": [
+     1040,
+     372
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.9569,
+     0.949,
+     0.9333
+    ],
+    "tracking": 200,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Card label",
+    "path": "transform/opacity",
+    "value": 60
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Card track",
+    "size": [
+     700,
+     4
+    ],
+    "position": [
+     1400,
+     748
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Card track",
+    "path": "transform/opacity",
+    "value": 25
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Card progress",
+    "size": [
+     700,
+     4
+    ],
+    "position": [
+     1400,
+     748
+    ],
+    "fill": "#FBFAF8"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Card progress",
+    "path": "transform/opacity",
+    "value": 80
+   }
+  },
+  {
+   "id": "layer.setParent",
+   "params": {
+    "layers": [
+     "Card label",
+     "Card track",
+     "Card progress"
+    ],
+    "parent": "Card"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Card",
+    "path": "transform/position",
+    "time": 0.8,
+    "value": [
+     2400,
+     560
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Card",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     1400,
+     560
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Card",
+    "path": "transform/position",
+    "selectKeys": true,
+    "add": false
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Card progress",
+    "path": "transform/scale",
+    "time": 1.6,
+    "value": [
+     0,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Card progress",
+    "path": "transform/scale",
+    "time": 8.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Card progress",
+    "path": "transform/position",
+    "time": 1.6,
+    "value": [
+     -350,
+     188
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Card progress",
+    "path": "transform/position",
+    "time": 8.5,
+    "value": [
+     0,
+     188
+    ]
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Hint frame",
+    "size": [
+     680,
+     170
+    ],
+    "position": [
+     1400,
+     560
+    ],
+    "stroke": "#FBFAF8",
+    "strokeWidth": 3
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint frame",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint frame",
+    "path": "transform/opacity",
+    "value": 80
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint frame",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 14
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint frame",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint frame",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : Math.min(1, (time - 2.0) / 0.3)) * (0.65 + 0.35 * Math.sin(time * 5))"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Hint handle 1",
+    "size": [
+     14,
+     14
+    ],
+    "position": [
+     1060.0,
+     475.0
+    ],
+    "fill": "#FBFAF8"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint handle 1",
+    "path": "transform/opacity",
+    "value": 90
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint handle 1",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : Math.min(1, (time - 2.0) / 0.3)) * (0.65 + 0.35 * Math.sin(time * 5))"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Hint handle 2",
+    "size": [
+     14,
+     14
+    ],
+    "position": [
+     1740.0,
+     475.0
+    ],
+    "fill": "#FBFAF8"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint handle 2",
+    "path": "transform/opacity",
+    "value": 90
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint handle 2",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : Math.min(1, (time - 2.0) / 0.3)) * (0.65 + 0.35 * Math.sin(time * 5))"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Hint handle 3",
+    "size": [
+     14,
+     14
+    ],
+    "position": [
+     1060.0,
+     645.0
+    ],
+    "fill": "#FBFAF8"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint handle 3",
+    "path": "transform/opacity",
+    "value": 90
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint handle 3",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : Math.min(1, (time - 2.0) / 0.3)) * (0.65 + 0.35 * Math.sin(time * 5))"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Hint handle 4",
+    "size": [
+     14,
+     14
+    ],
+    "position": [
+     1740.0,
+     645.0
+    ],
+    "fill": "#FBFAF8"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint handle 4",
+    "path": "transform/opacity",
+    "value": 90
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint handle 4",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : Math.min(1, (time - 2.0) / 0.3)) * (0.65 + 0.35 * Math.sin(time * 5))"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "YOUR TITLE",
+    "name": "Hint ghost title",
+    "position": [
+     1400,
+     600
+    ],
+    "size": 110,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.9843,
+     0.9804,
+     0.9725
+    ],
+    "tracking": 0,
+    "justify": "center",
+    "applyFill": false,
+    "applyStroke": true,
+    "stroke": [
+     0.9843,
+     0.9804,
+     0.9725
+    ],
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint ghost title",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint ghost title",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : Math.min(1, (time - 2.0) / 0.3)) * (0.65 + 0.35 * Math.sin(time * 5))"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Hint caret",
+    "size": [
+     6,
+     112
+    ],
+    "position": [
+     1400,
+     560
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint caret",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : 1) * (Math.floor(time * 2) % 2 == 0 ? 1 : 0)"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Hint freeze ring",
+    "size": [
+     750,
+     240
+    ],
+    "position": [
+     1400,
+     560
+    ],
+    "stroke": "#FF5C38",
+    "strokeWidth": 4
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint freeze ring",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint freeze ring",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 8
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint freeze ring",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint freeze ring",
+    "path": "transform/opacity",
+    "expression": "value * Math.max(0, 1 - Math.abs(time - 2.25) / 0.25)"
+   }
+  }
+ ]
+}

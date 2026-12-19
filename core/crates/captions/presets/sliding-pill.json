@@ -1,0 +1,21 @@
+{
+  "name": "Sliding Pill",
+  "tags": ["playful", "lifestyle", "vertical"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "TikTok Sans",
+    "weight": 800,
+    "size": 70,
+    "case": "lower",
+    "active": {"color": "#111111", "bg": {"color": "#ffffff", "radius": 0.5, "pad": [0.12, 0.02]}},
+    "group": {"max_chars": 18, "lines": 1, "max_words": 3},
+    "animation": {"in": {"kind": "fade-in", "unit": "caption"}, "active": {"kind": "pop"}}
+  },
+  "variants": {
+    "lime": {"active": {"bg": {"color": "#c6ff3d"}}},
+    "pink": {"active": {"bg": {"color": "#ff8fd0"}}}
+  }
+}

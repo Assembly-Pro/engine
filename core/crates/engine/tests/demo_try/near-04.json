@@ -1,0 +1,24 @@
+{
+ "n": 4,
+ "note": "Typed and sized, but coloured like the card: it does not read",
+ "commands": [
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "Best bits",
+    "position": [
+     1400,
+     598
+    ],
+    "size": 110,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.16,
+     0.38,
+     0.4
+    ]
+   }
+  }
+ ]
+}

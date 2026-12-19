@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live Counter Billboard</title>
+<style>body { margin: 0; overflow: hidden; background: #000; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101418);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(-2.5, 0.6, 6);
+camera.lookAt(0, 0, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const canvas = document.createElement('canvas');
+canvas.width = 1024;
+canvas.height = 512;
+const ctx = canvas.getContext('2d');
+const texture = new THREE.CanvasTexture(canvas);
+texture.colorSpace = THREE.SRGBColorSpace;
+
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(4, 2), new THREE.MeshBasicMaterial({ map: texture }));
+scene.add(screen);
+const frame = new THREE.Mesh(new THREE.BoxGeometry(4.3, 2.3, 0.15), new THREE.MeshStandardMaterial({ color: 0x222831, metalness: 0.7, roughness: 0.4 }));
+frame.position.z = -0.09;
+scene.add(frame);
+scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+const pl = new THREE.PointLight(0x66ccff, 30); pl.position.set(-3, 2, 3); scene.add(pl);
+
+function drawCounter(value, progress) {
+  const g = ctx.createLinearGradient(0, 0, 1024, 512);
+  g.addColorStop(0, '#0f172a');
+  g.addColorStop(1, '#1e3a8a');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 1024, 512);
+  ctx.fillStyle = '#93c5fd';
+  ctx.font = '600 44px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('OPERATIONS PER SECOND', 512, 120);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 150px Arial';
+  ctx.fillText(Math.floor(value).toLocaleString('en-US'), 512, 300);
+  ctx.fillStyle = 'rgba(255,255,255,0.15)';
+  ctx.fillRect(112, 380, 800, 24);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(112, 380, 800 * progress, 24);
+  texture.needsUpdate = true;
+}
+
+const start = performance.now();
+const DURATION = 3000, TARGET = 1000000000;
+function animate() {
+  requestAnimationFrame(animate);
+  const p = Math.min((performance.now() - start) / DURATION, 1);
+  const eased = 1 - Math.pow(1 - p, 3);
+  drawCounter(TARGET * eased, eased);
+  screen.rotation.y = frame.rotation.y = Math.sin(performance.now() / 2000) * 0.15;
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

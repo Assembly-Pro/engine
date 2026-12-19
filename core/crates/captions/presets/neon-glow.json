@@ -1,0 +1,18 @@
+{
+  "name": "Neon Glow",
+  "tags": ["playful", "techy", "gaming", "music", "vertical"],
+  "look": {
+    "font": "Montserrat",
+    "weight": 700,
+    "size": 70,
+    "case": "lower",
+    "color": "#e8fdff",
+    "background": false,
+    "glow": {"radius": 14, "color": "#00e5ff"},
+    "active": {"color": "#ffffff", "glow": {"radius": 18, "color": "#ff2bd6"}},
+    "group": {"max_chars": 24, "lines": 2}
+  },
+  "variants": {
+    "lime": {"glow": {"color": "#a6ff00"}}
+  }
+}

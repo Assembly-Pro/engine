@@ -1,0 +1,80 @@
+[package]
+name = "assembly-platform"
+description = "OS media integration: hardware video decoding and export encoding through the operating system's codecs (VideoToolbox on macOS, Media Foundation on Windows), with fallback to the pure-Rust decoders and encoders"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+# The one crate allowed to contain `unsafe` (OS media FFI; docs/rules.md §0.3, docs/adr/0001-platform-ffi.md).
+# The workspace lints, except that `unsafe_code` is `deny` instead of `forbid`: only the FFI modules
+# opt in with `#[allow(unsafe_code)]`, and every `unsafe` block carries a `// SAFETY:` comment.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+needless_range_loop = "allow"
+type_complexity = "allow"
+undocumented_unsafe_blocks = "deny"
+
+[dependencies]
+assembly-codecs = { workspace = true }
+assembly-color = { workspace = true }
+# export encoder trait + software encoders (macOS VideoToolbox, Windows Media Foundation, `hwenc`)
+assembly-export = { workspace = true }
+assembly-frame = { workspace = true }
+assembly-isobmff = { workspace = true }
+# HEIF / HEIC (`heif.rs`) and JPEG XL (`jxl.rs`) photos in pure Rust (non-Apple systems; macOS uses ImageIO)
+assembly-media = { workspace = true }
+assembly-time = { workspace = true }
+# JPEG XL decoder, pure Rust, MIT OR Apache-2.0 (`jxl.rs`)
+jxl-oxide = { version = "0.12.6", default-features = false, features = ["rayon"] }
+log = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+assembly-gpu = { workspace = true }
+assembly-prores = { workspace = true }
+objc2 = "0.6.3"
+# completion handlers of the Speech / AVFoundation permission and recognition calls (`speech.rs`)
+block2 = "0.6.2"
+objc2-core-foundation = "0.3.2"
+objc2-core-graphics = "0.3.2"
+objc2-core-media = "0.3.2"
+objc2-core-video = { version = "0.3.2", features = ["objc2-io-surface"] }
+objc2-io-surface = "0.3.2"
+objc2-metal = { version = "0.3.2", features = ["objc2-io-surface"] }
+objc2-video-toolbox = "0.3.2"
+# zero-copy frames: IOSurface-backed Metal textures handed to wgpu (vt_surface)
+wgpu = { version = "30", default-features = false, features = ["metal"] }
+
+# Media Foundation + D3D11 hardware decoding (`mediafoundation.rs`) and encoding (`mf_encode.rs`). MIT OR Apache-2.0; pinned
+# (the version wgpu already pulls in, so no new crate in the lock file).
+[target.'cfg(windows)'.dependencies]
+windows = { version = "=0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+] }
+
+[dev-dependencies]
+assembly-testkit = { workspace = true }
+# GPU export tests (`tests/vt_encode.rs`); backends named, not left to feature unification
+wgpu = { version = "30", features = ["wgsl", "metal", "dx12", "vulkan"] }
+assembly-media = { workspace = true }
+assembly-frame = { workspace = true }
+assembly-project = { workspace = true }
+assembly-render = { workspace = true }
+assembly-gpu = { workspace = true }
+assembly-geom = { workspace = true }
+pollster = "0.4"
+# lossless JPEG XL files written in tests (`tests/photos_pure_rust.rs`); MIT OR Apache-2.0 OR Zlib
+zune-core = "0.5"
+zune-jpegxl = "0.5.2"

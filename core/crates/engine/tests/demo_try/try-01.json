@@ -1,0 +1,78 @@
+{
+ "n": 1,
+ "note": "what the user does: Position keys on each ghost and at the top of each arc, eased",
+ "commands": [
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 2.0,
+    "value": [
+     960,
+     678
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 2.4,
+    "value": [
+     1125,
+     420
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 2.8,
+    "value": [
+     1290,
+     678
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 3.2,
+    "value": [
+     1455,
+     420
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 3.6,
+    "value": [
+     1620,
+     678
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  }
+ ]
+}

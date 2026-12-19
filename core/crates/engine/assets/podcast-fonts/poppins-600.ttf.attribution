@@ -1,0 +1,8 @@
+asset:        poppins-600.ttf
+title:        Original Assembly Pro panel font
+author:       Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+source:       https://cdn.jsdelivr.net/fontsource/fonts/poppins@latest/latin-600-normal.woff2
+license:      OFL-1.1
+license-file: crates/ui-egui/src/web_panel/assets/fonts/poppins-OFL.txt
+added:        2026-10-07 by Codex for Assembly Pro
+notes:        Lossless WOFF2-to-SFNT decompression of the original bundled panel font using fontTools; glyph design/name unchanged. Source SHA256 f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149.

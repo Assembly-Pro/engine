@@ -1,0 +1,7 @@
+asset: quad.gltf
+title: Textured quad
+author: FilmCraft contributors
+source: Original work: generated test fixture
+license: CC0-1.0
+added: 2026-11-11
+notes: glTF with external texture and data: URI buffer (script-engine).

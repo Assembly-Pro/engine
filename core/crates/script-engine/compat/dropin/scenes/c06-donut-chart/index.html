@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Where the Money Goes</title>
+<style>body{margin:0;background:#1a1a2e;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="donut"></canvas>
+<script>
+const canvas = document.getElementById('donut');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const segments = [
+  { label: 'Housing', value: 35, color: '#e94560' },
+  { label: 'Food', value: 20, color: '#f5a623' },
+  { label: 'Transport', value: 15, color: '#50c878' },
+  { label: 'Savings', value: 18, color: '#4a90e2' },
+  { label: 'Other', value: 12, color: '#9b59b6' },
+];
+const total = segments.reduce((s, d) => s + d.value, 0);
+const startTime = Date.now();
+
+function animate() {
+  const elapsed = (Date.now() - startTime) / 1000;
+  const progress = Math.min(elapsed / 1.5, 1);
+  const ease = 1 - Math.pow(1 - progress, 3);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const cx = canvas.width * 0.33, cy = canvas.height / 2, R = Math.min(canvas.width, canvas.height) * 0.36;
+  let angle = -Math.PI / 2;
+  segments.forEach((seg, i) => {
+    const sweep = (seg.value / total) * Math.PI * 2 * ease;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, angle, angle + sweep);
+    ctx.arc(cx, cy, R * 0.6, angle + sweep, angle, true);
+    ctx.closePath();
+    ctx.fillStyle = seg.color;
+    ctx.fill();
+    angle += sweep;
+    // legend
+    const ly = cy - 90 + i * 40;
+    const a = Math.min(Math.max((elapsed - 0.3 - i * 0.15) / 0.4, 0), 1);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = seg.color;
+    ctx.fillRect(canvas.width * 0.62, ly - 12, 22, 22);
+    ctx.fillStyle = '#eee';
+    ctx.font = '18px Arial';
+    ctx.fillText(`${seg.label}  ${seg.value}%`, canvas.width * 0.62 + 34, ly + 5);
+    ctx.globalAlpha = 1;
+  });
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 28px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('$4,200', cx, cy + 4);
+  ctx.font = '14px Arial';
+  ctx.fillStyle = '#aaa';
+  ctx.fillText('per month', cx, cy + 26);
+  ctx.textAlign = 'start';
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>

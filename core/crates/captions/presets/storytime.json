@@ -1,0 +1,15 @@
+{
+  "name": "Storytime",
+  "tags": ["calm", "lifestyle", "podcast", "vertical"],
+  "look": {
+    "font": "Inter",
+    "weight": 600,
+    "size": 58,
+    "background_color": "#000000a6",
+    "background_radius": 0.3,
+    "background_pad": [0.4, 0.08],
+    "y": 0.7,
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "fade-in", "unit": "caption"}}
+  }
+}

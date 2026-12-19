@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Labeled Molecule</title>
+<style>body { margin: 0; overflow: hidden; background: #0b1020; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1020);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 1, 8);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+function makeTextSprite(text, { fontSize = 64, color = '#ffffff', bg = 'rgba(20,30,60,0.85)' } = {}) {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.font = `bold ${fontSize}px Arial`;
+  const w = ctx.measureText(text).width + 40;
+  canvas.width = w;
+  canvas.height = fontSize + 30;
+  ctx.font = `bold ${fontSize}px Arial`;
+  ctx.fillStyle = bg;
+  ctx.beginPath();
+  ctx.roundRect(0, 0, canvas.width, canvas.height, 20);
+  ctx.fill();
+  ctx.fillStyle = color;
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 20, canvas.height / 2);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false }));
+  sprite.scale.set(canvas.width / canvas.height * 0.5, 0.5, 1);
+  return sprite;
+}
+
+const molecule = new THREE.Group();
+scene.add(molecule);
+const atoms = [
+  { el: 'O', pos: [0, 0, 0], r: 0.6, color: 0xff3b3b },
+  { el: 'H', pos: [-1.2, -0.8, 0], r: 0.38, color: 0xffffff },
+  { el: 'H', pos: [1.2, -0.8, 0], r: 0.38, color: 0xffffff },
+];
+atoms.forEach((a) => {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(a.r, 32, 32), new THREE.MeshStandardMaterial({ color: a.color, roughness: 0.3 }));
+  m.position.set(...a.pos);
+  molecule.add(m);
+  const label = makeTextSprite(a.el === 'O' ? 'Oxygen' : 'Hydrogen');
+  label.position.set(a.pos[0], a.pos[1] + a.r + 0.4, a.pos[2]);
+  molecule.add(label);
+});
+[[1], [2]].forEach(([i]) => {
+  const a = new THREE.Vector3(...atoms[0].pos), b = new THREE.Vector3(...atoms[i].pos);
+  const bond = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, a.distanceTo(b), 16), new THREE.MeshStandardMaterial({ color: 0x999999 }));
+  bond.position.copy(a).lerp(b, 0.5);
+  bond.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+  molecule.add(bond);
+});
+const title = makeTextSprite('H₂O — Water', { fontSize: 80, bg: 'rgba(0,0,0,0)', color: '#7dd3fc' });
+title.position.set(0, 2.4, 0);
+scene.add(title);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const dl = new THREE.DirectionalLight(0xffffff, 2); dl.position.set(3, 4, 5); scene.add(dl);
+
+renderer.setAnimationLoop((t) => {
+  molecule.rotation.y = Math.sin(t / 1000) * 0.6;
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

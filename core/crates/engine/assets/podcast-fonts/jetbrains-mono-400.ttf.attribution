@@ -1,0 +1,8 @@
+asset:        jetbrains-mono-400.ttf
+title:        Original Assembly Pro panel font
+author:       Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+source:       https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-400-normal.woff2
+license:      OFL-1.1
+license-file: crates/ui-egui/src/web_panel/assets/fonts/jetbrainsmono-OFL.txt
+added:        2026-10-07 by Codex for Assembly Pro
+notes:        Lossless WOFF2-to-SFNT decompression of the original bundled panel font using fontTools; glyph design/name unchanged. Source SHA256 14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb.

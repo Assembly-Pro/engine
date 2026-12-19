@@ -1,0 +1,5 @@
+/target/
+/core/target/
+/motion/target/
+.public-export
+.DS_Store

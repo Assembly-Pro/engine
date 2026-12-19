@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hardened-runtime entitlements for the engine CLI (`assembly`).
+     disable-library-validation: `media.transcribe` loads ONNX Runtime (Microsoft's own signed
+     libonnxruntime.dylib, team UBF8T346G9), downloaded on first use. Library validation only
+     allows libraries signed by Apple or by our own team, so without this the dlopen fails. The
+     engine checks the file's pinned SHA-256 before it is ever loaded (crates/speech/src/download.rs). -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+</dict>
+</plist>

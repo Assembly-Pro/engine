@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ocean Waves</title>
+<style>body { margin: 0; overflow: hidden; }</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1d2e);
+scene.fog = new THREE.Fog(0x0b1d2e, 10, 45);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 6, 14);
+camera.lookAt(0, 0, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const geometry = new THREE.PlaneGeometry(40, 40, 120, 120);
+geometry.rotateX(-Math.PI / 2);
+const material = new THREE.MeshPhongMaterial({ color: 0x1e88e5, shininess: 60, flatShading: true, side: THREE.DoubleSide });
+const water = new THREE.Mesh(geometry, material);
+scene.add(water);
+const wire = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: 0x64b5f6, wireframe: true, transparent: true, opacity: 0.15 }));
+scene.add(wire);
+
+scene.add(new THREE.AmbientLight(0x404060, 1));
+const sun = new THREE.DirectionalLight(0xffeedd, 2);
+sun.position.set(-10, 15, -5);
+scene.add(sun);
+
+const pos = geometry.attributes.position;
+const base = pos.array.slice();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = performance.now() / 1000;
+  for (let i = 0; i < pos.count; i++) {
+    const x = base[i * 3], z = base[i * 3 + 2];
+    pos.setY(i, Math.sin(x * 0.4 + t * 1.5) * 0.6 + Math.cos(z * 0.3 + t) * 0.5 + Math.sin((x + z) * 0.2 + t * 2) * 0.3);
+  }
+  pos.needsUpdate = true;
+  geometry.computeVertexNormals();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

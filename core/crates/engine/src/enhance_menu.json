@@ -1,0 +1,40 @@
+{
+  "format": "appa.enhanceMenu/0",
+  "demo": true,
+  "source": "built-in",
+  "note": "Built-in fallback used when the Enhance helper is not installed. Numbers are estimates (UNVERIFIED) copied from the overnight 2026-11-28 upsell draft; the helper (apps/editor/helpers/enhance) gives the live ones.",
+  "tools": [
+    {"tool": "voice-clean", "label": "Smooth voice", "button": "Smooth voice", "what": "Takes out background noise and evens out the voice level.", "group": "voice", "grade": "free-ok-paid-better", "kind": "free",
+     "providers": [
+       {"id": "local.deepfilternet3", "label": "DeepFilterNet 3 + loudness", "option": "A", "version_name": "Smoothed voice", "note": "Smooth voice: DeepFilterNet 3 noise removal, then loudness to -16 LUFS (local, free)"},
+       {"id": "local.ffmpeg-afftdn", "label": "FFmpeg denoise + loudness", "option": "B", "version_name": "Smoothed voice (light)", "note": "Smooth voice: FFmpeg afftdn denoise, then loudness to -16 LUFS (local, free)"}
+     ],
+     "card": {"laptop": "~1 min", "cloud": "~1 min", "credits": 25, "text": "Your laptop: ~1 min. Send to Assembly Pro: ~1 min, 25 credits", "demo": true}},
+    {"tool": "loudness-normalize", "label": "Even out loudness", "button": "Even out loudness", "what": "Brings the clip to one steady loudness (-16 LUFS).", "group": "voice", "grade": "free-great", "kind": "free",
+     "providers": [{"id": "local.ffmpeg-loudnorm", "label": "FFmpeg loudnorm", "version_name": "Even loudness", "note": "Even out loudness: FFmpeg loudnorm two-pass to -16 LUFS (local, free)"}]},
+    {"tool": "voice-isolate", "label": "Isolate voice", "button": "Isolate voice", "what": "Keeps the voice and drops music and other sounds.", "group": "voice", "grade": "free-great", "kind": "byo",
+     "providers": [{"id": "local.demucs-v4", "label": "Demucs v4 (your own install)", "version_name": "Isolated voice", "note": "Isolate voice: Demucs v4 vocals stem (your own model, local)"}],
+     "byo_note": "Demucs v4 is not bundled (its weights' license is unclear). Bring your own install, or send it to Assembly Pro.",
+     "card": {"laptop": "~4 min", "cloud": "~1 min", "credits": 120, "text": "Your laptop: ~4 min. Send to Assembly Pro: ~1 min, 120 credits", "demo": true}},
+    {"tool": "green-screen-key", "label": "Key out green screen", "button": "Key green screen", "what": "Makes the green background see-through.", "group": "look", "grade": "free-great", "kind": "free",
+     "providers": [{"id": "local.chroma-key", "label": "FFmpeg chroma key", "version_name": "Green screen keyed", "note": "Key green screen: FFmpeg chromakey to ProRes 4444 with alpha (local, free)"}]},
+    {"tool": "bg-blur", "label": "Blur background", "button": "Blur background", "what": "Blurs everything behind the person.", "group": "look", "grade": "free-ok-paid-better", "kind": "free",
+     "providers": [{"id": "local.apple-vision-person-seg", "label": "Apple Vision person matte", "version_name": "Background blurred", "note": "Blur background: Apple Vision person matte + blur behind (local, free)"}]},
+    {"tool": "stabilize", "label": "Stabilize", "button": "Stabilize", "what": "Smooths out camera shake; the edges are cropped a little.", "group": "look", "grade": "free-great", "kind": "free",
+     "providers": [{"id": "local.opencv-stabilize", "label": "OpenCV path smoothing", "version_name": "Stabilized", "note": "Stabilize: OpenCV path smoothing with an 8% crop (local, free)"}]},
+    {"tool": "frame-interpolate", "label": "Slow motion", "button": "Slow motion 2x", "what": "Plays the clip at half speed with new in-between frames.", "group": "look", "grade": "free-great", "kind": "free",
+     "providers": [{"id": "local.ffmpeg-minterpolate", "label": "FFmpeg motion interpolation", "version_name": "Slow motion", "note": "Slow motion: FFmpeg minterpolate to 2x the frames, played at the clip's rate (local, free)"}]},
+    {"tool": "color-match", "label": "Match color", "button": "Match color", "what": "Matches this clip's colors to a second clip you select.", "group": "look", "grade": "free-great", "kind": "free", "needs_ref": true,
+     "providers": [{"id": "local.opencv-colormatch", "label": "Mean/std color transfer", "version_name": "Color matched", "note": "Match color: Lab mean/std transfer to the reference clip (local, free)"}]},
+    {"tool": "upscale", "label": "Upscale", "button": "Upscale 4K", "what": "Rebuilds the picture at a higher resolution.", "group": "look", "grade": "free-ok-paid-better", "kind": "paid",
+     "card": {"laptop": "~2 h", "cloud": "~5 min", "credits": 360, "text": "Your laptop: ~2 h. Send to Assembly Pro: ~5 min, 360 credits", "demo": true}},
+    {"tool": "eye-contact", "label": "Eye contact", "button": "Fix eye contact", "what": "Turns the speaker's eyes toward the camera.", "group": "look", "grade": "paid-only", "kind": "paid",
+     "card": {"laptop": "not possible", "cloud": "~5 min", "credits": 40, "text": "Your laptop: not possible. Send to Assembly Pro: ~5 min, 40 credits", "demo": true}},
+    {"tool": "object-remove", "label": "Remove an object", "button": "Remove object", "what": "Removes something you mark from the shot.", "group": "look", "grade": "paid-only", "kind": "paid",
+     "card": {"laptop": "not possible", "cloud": "~10 min", "credits": 300, "text": "Your laptop: not possible. Send to Assembly Pro: ~10 min, 300 credits", "demo": true}},
+    {"tool": "voice-dereverb", "label": "Remove room echo", "button": "Remove echo", "what": "Takes the room echo out of a voice.", "group": "voice", "grade": "paid-only", "kind": "paid",
+     "card": {"laptop": "not possible", "cloud": "~2 min", "credits": 25, "text": "Your laptop: not possible. Send to Assembly Pro: ~2 min, 25 credits", "demo": true}},
+    {"tool": "dub", "label": "Dub to another language", "button": "Dub", "what": "Voices the clip in another language.", "group": "voice", "grade": "paid-only", "kind": "paid",
+     "card": {"laptop": "not possible", "cloud": "~10 min", "credits": 500, "text": "Your laptop: not possible. Send to Assembly Pro: ~10 min, 500 credits", "demo": true}}
+  ]
+}

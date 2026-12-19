@@ -1,0 +1,8 @@
+asset:        BarlowCondensed-ExtraBoldItalic.ttf
+title:        Barlow Condensed ExtraBoldItalic (bundled font library)
+author:       The Barlow Project Authors (Jeremy Tribby)
+source:       https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/barlowcondensed/BarlowCondensed-ExtraBoldItalic.ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-BarlowCondensed.txt
+added:        2026-11-20 by Claude (agent) for Assembly Pro
+notes:        Unmodified font file. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: condensed sports sans, captions.

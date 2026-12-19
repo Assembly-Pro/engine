@@ -1,0 +1,29 @@
+[package]
+name = "assembly-motion-gpu"
+description = "The GPU compositor (wgpu compute): layer transforms, masks/mattes, the 38 blend modes, motion blur, bit-depth quantisation and GPU effects, with the CPU renderer as the reference"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-time = { workspace = true }
+assembly-motion-geom = { workspace = true }
+assembly-motion-color = { workspace = true }
+assembly-motion-project = { workspace = true }
+assembly-motion-raster = { workspace = true }
+assembly-motion-effects = { workspace = true }
+assembly-motion-render = { workspace = true }
+assembly-motion-keyframe = { workspace = true }
+wgpu = { workspace = true }
+bytemuck = { workspace = true }
+log = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+pollster = { workspace = true }
+
+[dev-dependencies]
+assembly-motion-text = { workspace = true }

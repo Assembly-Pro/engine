@@ -1,0 +1,22 @@
+{
+ "n": 2,
+ "title": "Review arm",
+ "task": "Reattach the forearm so the loupe reviews every frame.",
+ "hints": [
+  "The forearm is not attached, and it turns around its middle instead of its end.",
+  "It needs a parent (Upper arm) and an anchor point on the vermilion crosshair. Its Position keys only followed the elbow until 1.6 s.",
+  "Park at 1.8 s. Select Forearm, press P and click Position's stopwatch to clear its keys. In the Parent column set Forearm to Upper arm. Press Y and drag its anchor onto the vermilion crosshair."
+ ],
+ "check": {
+  "forearm": "Forearm",
+  "upperArm": "Upper arm",
+  "elbow": [0, -165],
+  "anchorAt": [3.0, 5.0, 7.0],
+  "maxAnchorGap": 20,
+  "loupe": "Loupe",
+  "frames": [[960, 470], [1160, 470], [1360, 470]],
+  "reviewBetween": [2.0, 8.5],
+  "step": 0.1,
+  "maxReviewGap": 70
+ }
+}

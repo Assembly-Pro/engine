@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shape Morph</title>
+<style>body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; background: #18181b; }</style>
+</head>
+<body>
+<svg width="640" height="360" viewBox="0 0 640 360">
+  <path id="shape" fill="#a78bfa" />
+  <text id="label" x="320" y="330" text-anchor="middle" fill="#e4e4e7" font-family="system-ui" font-size="22"></text>
+</svg>
+<script>
+  // all shapes use the same number of points so they can be interpolated
+  const N = 60;
+  function polygon(fn) { return Array.from({ length: N }, (_, i) => fn((i / N) * Math.PI * 2)); }
+  const shapes = [
+    { name: 'Circle', pts: polygon((a) => [Math.cos(a) * 110, Math.sin(a) * 110]) },
+    { name: 'Star', pts: polygon((a) => { const r = 70 + 50 * Math.max(0, Math.cos(a * 5)) ** 2; return [Math.cos(a) * r, Math.sin(a) * r]; }) },
+    { name: 'Square', pts: polygon((a) => { const c = Math.cos(a), s = Math.sin(a), m = Math.max(Math.abs(c), Math.abs(s)); return [(c / m) * 95, (s / m) * 95]; }) },
+  ];
+  const colors = ['#a78bfa', '#facc15', '#34d399'];
+  const path = document.getElementById('shape');
+  const label = document.getElementById('label');
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => (1 - Math.cos(Math.PI * t)) / 2;
+  const HOLD = 600, MORPH = 900;
+  const start = performance.now();
+  function tick(now) {
+    const e = now - start;
+    const cycle = HOLD + MORPH;
+    const i = Math.floor(e / cycle) % shapes.length;
+    const j = (i + 1) % shapes.length;
+    const local = e % cycle;
+    const t = local < HOLD ? 0 : ease((local - HOLD) / MORPH);
+    const pts = shapes[i].pts.map((p, k) => [lerp(p[0], shapes[j].pts[k][0], t) + 320, lerp(p[1], shapes[j].pts[k][1], t) + 160]);
+    path.setAttribute('d', 'M' + pts.map((p) => p.join(',')).join('L') + 'Z');
+    path.setAttribute('fill', t < 0.5 ? colors[i] : colors[j]);
+    label.textContent = t < 0.5 ? shapes[i].name : shapes[j].name;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>

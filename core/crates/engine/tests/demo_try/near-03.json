@@ -1,0 +1,15 @@
+{
+ "n": 3,
+ "note": "the line draws on to the end, but the EDIT box is still missing",
+ "commands": [
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Workflow line",
+    "path": "contents/trim/end",
+    "time": 6.0,
+    "value": 100
+   }
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+# Assembly Pro Engine @VERSION@: install for Windows x64 (beta, untested on real PCs; unsigned).
+#
+#   irm https://github.com/Assembly-Pro/engine/releases/latest/download/install.ps1 | iex
+#
+# Downloads this release's portable zip, checks its SHA-256 against SHA256SUMS.txt, and installs it for
+# the current user (no administrator rights) into %LOCALAPPDATA%\Programs\Assembly Pro Engine, on your
+# user PATH. If Claude Code is installed, it also adds the engine's skill.
+# Options (environment variables, set before running): $env:ASSEMBLY_NO_SKILL = '1' (no skill),
+# $env:ASSEMBLY_BASE_URL (download folder; default this release on GitHub).
+# Uninstall: powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\Assembly Pro Engine\install.ps1" -Uninstall
+& {
+  $ErrorActionPreference = 'Stop'
+  $ProgressPreference = 'SilentlyContinue'   # Invoke-WebRequest is much faster without the progress bar
+  $Version = '@VERSION@'
+  $Base = if ($env:ASSEMBLY_BASE_URL) { $env:ASSEMBLY_BASE_URL } else { '@BASE_URL@' }
+  $Zip = "assembly-engine-$Version-windows-x64-portable-unsigned.zip"
+  $InstallDir = Join-Path $env:LOCALAPPDATA 'Programs\Assembly Pro Engine'
+
+  if (-not [Environment]::Is64BitOperatingSystem) { Write-Host 'error: Assembly Pro Engine needs 64-bit Windows.'; return }
+  [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+  Write-Host "Assembly Pro Engine $Version (Windows x64, beta)"
+
+  $tmp = Join-Path ([IO.Path]::GetTempPath()) ("assembly-install-" + [Guid]::NewGuid().ToString('N'))
+  New-Item -ItemType Directory -Path $tmp | Out-Null
+  try {
+    Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Zip" -OutFile (Join-Path $tmp $Zip)
+    Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS.txt" -OutFile (Join-Path $tmp 'SHA256SUMS.txt')
+    $line = Get-Content (Join-Path $tmp 'SHA256SUMS.txt') | Where-Object { $_ -match [Regex]::Escape($Zip) + '$' } | Select-Object -First 1
+    if (-not $line) { Write-Host "error: $Zip is not listed in SHA256SUMS.txt"; return }
+    $want = ($line -split '\s+')[0].ToLowerInvariant()
+    $got = (Get-FileHash -Algorithm SHA256 (Join-Path $tmp $Zip)).Hash.ToLowerInvariant()
+    if ($want -ne $got) { Write-Host "error: checksum mismatch for $Zip"; return }
+
+    Expand-Archive -Path (Join-Path $tmp $Zip) -DestinationPath (Join-Path $tmp 'x') -Force
+    $src = Join-Path $tmp 'x\Assembly Pro Engine'
+    # Files fetched by PowerShell carry no "downloaded from the internet" mark; clear it anyway.
+    Get-ChildItem -LiteralPath $src -Recurse -File | Unblock-File
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $src 'install.ps1')
+    if ($LASTEXITCODE -ne 0) { Write-Host 'error: install.ps1 failed (see above).'; return }
+  } finally {
+    Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
+  }
+
+  $plugin = Join-Path $InstallDir 'claude-code-plugin'
+  if ($env:ASSEMBLY_NO_SKILL -ne '1' -and (Get-Command claude -ErrorAction SilentlyContinue)) {
+    Write-Host 'Adding the Claude Code skill ...'
+    # Windows PowerShell 5.1 turns any stderr line of a native command into an error, and under 'Stop'
+    # that would end this script here; the exit code says whether the skill went in.
+    $ok = $false
+    $ErrorActionPreference = 'Continue'
+    try {
+      & claude plugin marketplace add $plugin 2>$null | Out-Null
+      & claude plugin install assembly-pro-engine@assembly-pro-engine-local 2>$null | Out-Null
+      $ok = ($LASTEXITCODE -eq 0)
+    } catch { $ok = $false } finally { $ErrorActionPreference = 'Stop' }
+    if ($ok) { Write-Host 'Claude Code skill installed (assembly-pro-engine). Restart Claude Code to load it.' }
+    else { Write-Host "Could not add the skill automatically. Run:`n  claude plugin marketplace add `"$plugin`"`n  claude plugin install assembly-pro-engine@assembly-pro-engine-local" }
+  } else {
+    Write-Host "For Claude Code, add the skill:`n  claude plugin marketplace add `"$plugin`"`n  claude plugin install assembly-pro-engine@assembly-pro-engine-local"
+  }
+  Write-Host 'Done. Open a NEW terminal, then try: assembly doctor'
+}

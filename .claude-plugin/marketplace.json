@@ -1,0 +1,14 @@
+{
+  "name": "assembly-pro-engine",
+  "description": "Assembly Pro Engine plugin for Claude Code: video editing, motion graphics and captions.",
+  "owner": {
+    "name": "Assembly Pro"
+  },
+  "plugins": [
+    {
+      "name": "assembly-pro-engine",
+      "source": "./core/packaging/claude-code-plugin",
+      "description": "Assembly Pro Engine: video editing, motion graphics and captions for Claude Code."
+    }
+  ]
+}

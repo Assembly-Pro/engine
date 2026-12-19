@@ -1,0 +1,7 @@
+asset: phone.glb
+title: Generic phone with camera module and a spin animation
+author: FilmCraft contributors
+source: Original work: built with three.js GLTFExporter
+license: CC0-1.0
+added: 2026-11-14
+notes: glTF loaded by URL in drop-in scene w14 (script-engine). Not shipped.

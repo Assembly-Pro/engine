@@ -1,0 +1,7 @@
+asset: t03-phone-screen-ui-texture.png
+title: Browser reference render of drop-in scene t03-phone-screen-ui-texture
+author: FilmCraft contributors
+source: Original work: headless Chromium render of compat/dropin/scenes/t03-phone-screen-ui-texture (compat/dropin/reference.mjs)
+license: CC0-1.0
+added: 2026-11-14
+notes: Test reference for the drop-in corpus scorer (script-engine). Not shipped.

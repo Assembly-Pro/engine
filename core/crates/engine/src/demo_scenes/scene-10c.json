@@ -1,0 +1,974 @@
+{
+ "n": 10,
+ "name": "End card",
+ "duration": 3.5,
+ "seconds": 3.0,
+ "commands": [
+  {
+   "id": "layer.newSolid",
+   "params": {
+    "name": "Bg",
+    "color": "#000000"
+   }
+  },
+  {
+   "id": "effect.apply",
+   "params": {
+    "effect": "Gradient Ramp",
+    "layers": [
+     "Bg"
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/startColor",
+    "value": [
+     0.106,
+     0.102,
+     0.141,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/endColor",
+    "value": [
+     0.051,
+     0.051,
+     0.059,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/start",
+    "value": [
+     960,
+     0
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/end",
+    "value": [
+     960,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket L",
+    "size": [
+     30,
+     330
+    ],
+    "position": [
+     810,
+     430
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket L top",
+    "size": [
+     75,
+     30
+    ],
+    "position": [
+     832.5,
+     280.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket L bottom",
+    "size": [
+     75,
+     30
+    ],
+    "position": [
+     832.5,
+     580.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket R",
+    "size": [
+     30,
+     330
+    ],
+    "position": [
+     1110,
+     430
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket R top",
+    "size": [
+     75,
+     30
+    ],
+    "position": [
+     1087.5,
+     280.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket R bottom",
+    "size": [
+     75,
+     30
+    ],
+    "position": [
+     1087.5,
+     580.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Mark",
+    "size": [
+     120,
+     120
+    ],
+    "position": [
+     960,
+     430
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Mark",
+    "path": "transform/opacity",
+    "expression": "var on = 0;\nfor (var i = 1; i <= 9; i++) {\n  if (thisComp.layer(\"Light \" + i).transform.opacity.valueAtTime(0) > 50) on++;\n}\non == 9 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Mark outline",
+    "size": [
+     120,
+     120
+    ],
+    "position": [
+     960,
+     430
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 3
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Mark outline",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Mark outline",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Mark outline",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Mark outline",
+    "path": "transform/opacity",
+    "expression": "var on = 0;\nfor (var i = 1; i <= 9; i++) {\n  if (thisComp.layer(\"Light \" + i).transform.opacity.valueAtTime(0) > 50) on++;\n}\non == 9 ? 0 : 70"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "Assembly",
+    "name": "Wordmark",
+    "position": [
+     1046,
+     690
+    ],
+    "size": 72,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.984,
+     0.98,
+     0.973
+    ],
+    "tracking": 0,
+    "justify": "right"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "Pro",
+    "name": "Wordmark Pro",
+    "position": [
+     1066,
+     690
+    ],
+    "size": 72,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     1.0,
+     0.361,
+     0.22
+    ],
+    "tracking": 0,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "Edit less. Create more.",
+    "name": "Tagline",
+    "position": [
+     960,
+     762
+    ],
+    "size": 44,
+    "font": "Space Grotesk",
+    "style": "Medium",
+    "fill": [
+     0.85,
+     0.84,
+     0.82
+    ],
+    "tracking": 0,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "Everything you just made stays editable.",
+    "name": "Editable",
+    "position": [
+     960,
+     818
+    ],
+    "size": 28,
+    "font": "Space Grotesk",
+    "style": "Regular",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 0,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Editable",
+    "path": "transform/opacity",
+    "value": 60
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 1",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     824,
+     880
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 1",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 1",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 2",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     858,
+     880
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 2",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 2",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 3",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     892,
+     880
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 3",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 3",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 4",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     926,
+     880
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 4",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 4",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 5",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     960,
+     880
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 5",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 5",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 6",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     994,
+     880
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 6",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 6",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 7",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     1028,
+     880
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 7",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 7",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 8",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     1062,
+     880
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 8",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 8",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 9",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     1096,
+     880
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 9",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 9",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 1",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     824,
+     880
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 1",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 2",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     858,
+     880
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 2",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 3",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     892,
+     880
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 3",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 4",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     926,
+     880
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 4",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 5",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     960,
+     880
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 5",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 6",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     994,
+     880
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 6",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 7",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     1028,
+     880
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 7",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 8",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     1062,
+     880
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 8",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 9",
+    "size": [
+     18,
+     18
+    ],
+    "position": [
+     1096,
+     880
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 9",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "0 OF 9 LESSONS",
+    "name": "Counter",
+    "position": [
+     960,
+     934
+    ],
+    "size": 20,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Counter",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Counter",
+    "path": "text/sourceText",
+    "expression": "var on = 0;\nfor (var i = 1; i <= 9; i++) {\n  if (thisComp.layer(\"Light \" + i).transform.opacity.valueAtTime(0) > 50) on++;\n}\non + \" OF 9 LESSONS\""
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "EDITED BY",
+    "name": "Credit",
+    "position": [
+     948,
+     1004
+    ],
+    "size": 26,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     1.0,
+     0.361,
+     0.22
+    ],
+    "tracking": 260,
+    "justify": "right"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "YOUR NAME",
+    "name": "Name",
+    "position": [
+     972,
+     1004
+    ],
+    "size": 26,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     1.0,
+     0.361,
+     0.22
+    ],
+    "tracking": 260,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Name line",
+    "size": [
+     240,
+     2
+    ],
+    "position": [
+     1092,
+     1018
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Name line",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Name line",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 6
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Name line",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 8
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Name line",
+    "path": "transform/opacity",
+    "value": 50
+   }
+  }
+ ]
+}

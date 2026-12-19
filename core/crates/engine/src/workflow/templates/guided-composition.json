@@ -1,0 +1,141 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "guided-composition",
+  "name": "Guided composition \u00b7 supplied scenes",
+  "nodes": [
+    {
+      "id": "project",
+      "type": "project.context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "scenes",
+      "type": "artifact.supplied",
+      "type_version": "1",
+      "settings": {
+        "path": "",
+        "contract": "scene-bundle"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-artifact",
+      "type": "review.artifact",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "plan",
+      "type": "scene.plan",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "review-native",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "scenes",
+        "port": "artifact"
+      },
+      "to": {
+        "node": "review-artifact",
+        "port": "artifact"
+      }
+    },
+    {
+      "from": {
+        "node": "project",
+        "port": "project"
+      },
+      "to": {
+        "node": "plan",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "review-artifact",
+        "port": "approved"
+      },
+      "to": {
+        "node": "plan",
+        "port": "authored"
+      }
+    },
+    {
+      "from": {
+        "node": "plan",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review-native",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review-native",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply",
+        "port": "reviewed"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "editable_scenes",
+      "node": "apply",
+      "port": "result"
+    }
+  ],
+  "layout": {
+    "positions": {
+      "project": {
+        "x": 40,
+        "y": 80
+      },
+      "scenes": {
+        "x": 40,
+        "y": 270
+      },
+      "review-artifact": {
+        "x": 280,
+        "y": 270
+      },
+      "plan": {
+        "x": 520,
+        "y": 80
+      },
+      "review-native": {
+        "x": 760,
+        "y": 80
+      },
+      "apply": {
+        "x": 1000,
+        "y": 80
+      }
+    }
+  },
+  "skills": {}
+}

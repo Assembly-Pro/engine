@@ -1,0 +1,15 @@
+{
+  "name": "Translated Interview",
+  "tags": ["serious", "documentary", "news", "landscape"],
+  "look": {
+    "background": false,
+    "font": "Roboto",
+    "weight": 700,
+    "size": 50,
+    "color": "#ffe36e",
+    "outline": 3,
+    "shadow_offset": [0, 2],
+    "shadow_blur": 4,
+    "group": {"max_chars": 40, "lines": 2}
+  }
+}

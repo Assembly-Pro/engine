@@ -1,0 +1,116 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "track-gain",
+  "name": "Review track gain",
+  "nodes": [
+    {
+      "id": "source",
+      "type": "project.context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "tracks",
+      "type": "project.tracks",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "gain",
+      "type": "audio.gain.plan",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "review",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "source",
+        "port": "project"
+      },
+      "to": {
+        "node": "tracks",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "tracks",
+        "port": "tracks"
+      },
+      "to": {
+        "node": "gain",
+        "port": "tracks"
+      }
+    },
+    {
+      "from": {
+        "node": "gain",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply",
+        "port": "reviewed"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "edited_track",
+      "node": "apply",
+      "port": "result"
+    }
+  ],
+  "layout": {
+    "positions": {
+      "source": {
+        "x": 40,
+        "y": 80
+      },
+      "tracks": {
+        "x": 280,
+        "y": 80
+      },
+      "gain": {
+        "x": 520,
+        "y": 80
+      },
+      "review": {
+        "x": 760,
+        "y": 80
+      },
+      "apply": {
+        "x": 1000,
+        "y": 80
+      }
+    }
+  }
+}

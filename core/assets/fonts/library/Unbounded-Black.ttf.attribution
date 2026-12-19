@@ -1,0 +1,8 @@
+asset:        Unbounded-Black.ttf
+title:        Unbounded Black (bundled font library)
+author:       The Unbounded Project Authors (NaN)
+source:       https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/unbounded/Unbounded[wght].ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-Unbounded.txt
+added:        2026-11-20 by Claude (agent) for Assembly Pro
+notes:        Static instance (wght=900) cut from the variable source with fontTools varLib.instancer (assets/fonts/library/build.py); outlines unchanged. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: wide rounded display, captions.

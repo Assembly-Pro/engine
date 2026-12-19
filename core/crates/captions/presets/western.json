@@ -1,0 +1,17 @@
+{
+  "name": "Western",
+  "tags": ["retro", "dramatic", "lifestyle", "vertical", "landscape"],
+  "look": {
+    "background": false,
+    "font": "Rye",
+    "weight": 400,
+    "size": 70,
+    "color": "#f4e1b5",
+    "shadow_offset": [3, 4],
+    "shadow_color": "#4a2c12",
+    "outline": 2,
+    "outline_color": "#4a2c12",
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "drop-in", "unit": "word"}}
+  }
+}

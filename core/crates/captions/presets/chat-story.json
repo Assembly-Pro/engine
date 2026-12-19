@@ -1,0 +1,21 @@
+{
+  "name": "Chat Story",
+  "tags": ["playful", "lifestyle", "comedy", "vertical"],
+  "look": {
+    "font": "Inter",
+    "weight": 600,
+    "size": 56,
+    "align": "left",
+    "background_mode": "block",
+    "background_color": "#1e88ff",
+    "background_radius": 0.4,
+    "background_pad": [0.4, 0.25],
+    "y": 0.62,
+    "group": {"max_chars": 18, "lines": 3},
+    "animation": {"in": {"kind": "pop-in", "unit": "caption"}}
+  },
+  "variants": {
+    "grey": {"background_color": "#3a3a3c"},
+    "green": {"background_color": "#30c75a"}
+  }
+}

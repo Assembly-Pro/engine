@@ -1,0 +1,23 @@
+{
+ "n": 3,
+ "title": "Workflow line",
+ "task": "Draw the workflow line to the end and add the missing EDIT box.",
+ "hints": [
+  "The line stops where its trim stops, and one box is missing.",
+  "Workflow line: Contents > Trim Paths 1 > End. The Rounded Rectangle tool draws the box.",
+  "Key End at 100 at 6 s. Drag a rounded rectangle inside the dashed outline next to ASK."
+ ],
+ "check": {
+  "line": "Workflow line",
+  "startAt": 1.0,
+  "maxStart": 50,
+  "endAt": 8.0,
+  "minEnd": 98,
+  "slot": [1100, 560],
+  "slotSize": [180, 96],
+  "maxOffset": 40,
+  "sizeRange": [0.6, 1.4],
+  "boxAt": 8.0,
+  "ignorePrefix": "Hint "
+ }
+}

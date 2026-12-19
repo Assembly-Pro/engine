@@ -1,0 +1,34 @@
+# Default swear words masked by `captions.censor` (spec 097 item 21).
+# Taken from the curse-word beeper's default list (spec 008: standard US broadcast set),
+# plus a few common compounds.
+#
+# One word per line, lowercase letters only. Matching is per run of letters in a caption word,
+# case-insensitive, and allows simple endings (s, es, ed, er, ers, ing, in, y; the last letter
+# may double: "shitty").
+#   word     the whole run is the word (+ ending): "ass" matches "Ass!" and "asses", never "class"
+#   *word*   the word anywhere inside the run: "*fuck*" matches "motherfucking"
+#   !word    never censor this exact run (an exception)
+*fuck*
+*shit*
+bitch
+asshole
+ass
+bastard
+dick
+piss
+cunt
+cock
+goddamn
+goddammit
+goddamnit
+dumbass
+jackass
+dickhead
+!cocky
+!cocker
+!cockers
+!dicker
+!dickers
+!dickered
+!shitake
+!shittim

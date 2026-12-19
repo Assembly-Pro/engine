@@ -1,0 +1,17 @@
+{
+  "name": "Social",
+  "tags": ["bold", "business", "vertical"],
+  "look": {
+    "size": 84,
+    "uppercase": true,
+    "background": false,
+    "outline": 6,
+    "margin": 0.2,
+    "highlight": "#3cff6e",
+    "group": {"max_chars": 16, "lines": 1}
+  },
+  "variants": {
+    "yellow": {"highlight": "#ffd400"},
+    "red": {"highlight": "#ff3b3b"}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "teaser",
+  "name": "Northwind teaser",
+  "nodes": [],
+  "edges": [],
+  "outputs": [],
+  "layout": {
+    "positions": {}
+  }
+}

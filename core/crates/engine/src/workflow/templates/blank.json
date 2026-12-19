@@ -1,0 +1,12 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "blank",
+  "name": "Blank workflow",
+  "nodes": [],
+  "edges": [],
+  "outputs": [],
+  "layout": {
+    "positions": {}
+  }
+}

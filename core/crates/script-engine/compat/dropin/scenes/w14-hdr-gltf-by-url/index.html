@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phone Hero Shot</title>
+<style>body { margin: 0; overflow: hidden; background: #000; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.05, 50);
+camera.position.set(0.8, 0.4, 3.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+new RGBELoader().load('textures/studio_small_09_1k.hdr', (texture) => {
+  texture.mapping = THREE.EquirectangularReflectionMapping;
+  scene.background = texture;
+  scene.environment = texture;
+  scene.backgroundBlurriness = 0.4;
+});
+
+let mixer;
+new GLTFLoader().load('models/phone.glb', (gltf) => {
+  const model = gltf.scene;
+  scene.add(model);
+  mixer = new THREE.AnimationMixer(model);
+  gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
+}, undefined, (err) => console.error(err));
+
+// chrome reference spheres
+[-0.9, 0.9].forEach((x, i) => {
+  const s = new THREE.Mesh(new THREE.SphereGeometry(0.25, 64, 64), new THREE.MeshStandardMaterial({ metalness: 1, roughness: i * 0.4 }));
+  s.position.set(x, -0.5, -0.3);
+  scene.add(s);
+});
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const delta = clock.getDelta();
+  if (mixer) mixer.update(delta);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

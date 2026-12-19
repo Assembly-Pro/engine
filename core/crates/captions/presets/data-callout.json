@@ -1,0 +1,16 @@
+{
+  "name": "Data Callout",
+  "tags": ["techy", "serious", "business", "education", "vertical", "landscape"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "Inter",
+    "weight": 700,
+    "size": 62,
+    "key": {"font": "JetBrains Mono", "weight": 700, "color": "#7cf5ff", "bg": {"color": "#0b1220e6", "pad": [0.08, 0.02], "radius": 0.15}},
+    "group": {"max_chars": 20, "lines": 2, "max_words": 5},
+    "animation": {"in": {"kind": "fade-in", "unit": "word"}, "key": {"kind": "pulse"}}
+  }
+}

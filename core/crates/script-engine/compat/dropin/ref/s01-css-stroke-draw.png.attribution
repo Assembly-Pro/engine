@@ -1,0 +1,7 @@
+asset: s01-css-stroke-draw.png
+title: Browser reference render of drop-in scene s01-css-stroke-draw
+author: FilmCraft contributors
+source: Original work: headless Chromium render of compat/dropin/scenes/s01-css-stroke-draw (compat/dropin/reference.mjs)
+license: CC0-1.0
+added: 2026-11-14
+notes: Test reference for the drop-in corpus scorer (script-engine). Not shipped.

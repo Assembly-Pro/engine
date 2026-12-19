@@ -1,0 +1,138 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "lecture-band",
+  "name": "Lecture band + chapters",
+  "nodes": [
+    {
+      "id": "project",
+      "type": "project.context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "band-scenes",
+      "type": "artifact.supplied",
+      "type_version": "1",
+      "settings": {
+        "path": "",
+        "contract": "scene-bundle"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-band-artifact",
+      "type": "review.artifact",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "plan-band",
+      "type": "lecture.band.plan",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "review-band",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply-band",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "band-context",
+      "type": "native.result_context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "project",
+        "port": "project"
+      },
+      "to": {
+        "node": "plan-band",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "band-scenes",
+        "port": "artifact"
+      },
+      "to": {
+        "node": "review-band-artifact",
+        "port": "artifact"
+      }
+    },
+    {
+      "from": {
+        "node": "review-band-artifact",
+        "port": "approved"
+      },
+      "to": {
+        "node": "plan-band",
+        "port": "authored"
+      }
+    },
+    {
+      "from": {
+        "node": "plan-band",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review-band",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review-band",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply-band",
+        "port": "reviewed"
+      }
+    },
+    {
+      "from": {
+        "node": "apply-band",
+        "port": "result"
+      },
+      "to": {
+        "node": "band-context",
+        "port": "result"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "editable_lecture_band",
+      "node": "apply-band",
+      "port": "result"
+    },
+    {
+      "name": "updated_lecture",
+      "node": "band-context",
+      "port": "project"
+    }
+  ],
+  "layout": {
+    "positions": {}
+  },
+  "skills": {}
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Comedy",
+  "tags": ["playful", "comedy", "vertical"],
+  "look": {
+    "font": "Bangers",
+    "weight": 400,
+    "size": 86,
+    "color": "#111111",
+    "letter_spacing": 0.03,
+    "background_mode": "block",
+    "background_color": "#ffe14d",
+    "background_radius": 0.08,
+    "background_pad": [0.3, 0.1],
+    "y": 0.66,
+    "group": {"max_chars": 16, "lines": 2, "max_words": 4},
+    "animation": {"in": {"kind": "bounce-in", "unit": "word"}, "key": {"kind": "wiggle"}}
+  }
+}

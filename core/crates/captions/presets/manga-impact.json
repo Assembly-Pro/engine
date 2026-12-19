@@ -1,0 +1,18 @@
+{
+  "name": "Manga Impact",
+  "tags": ["dramatic", "bold", "gaming", "comedy", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Unbounded",
+    "weight": 900,
+    "size": 84,
+    "case": "upper",
+    "color": "#111111",
+    "outline": 10,
+    "outline_color": "#ffffff",
+    "y": 0.62,
+    "key": {"color": "#e60012"},
+    "group": {"max_chars": 12, "lines": 2, "max_words": 2},
+    "animation": {"in": {"kind": "scale-in", "unit": "word"}, "key": {"kind": "slam"}}
+  }
+}

@@ -1,0 +1,24 @@
+[package]
+name = "assembly-motion-effects"
+description = "Effect registry (specs, parameters, categories) and CPU implementations of the effects library"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-geom = { workspace = true }
+assembly-motion-color = { workspace = true }
+assembly-motion-keyframe = { workspace = true }
+assembly-motion-project = { workspace = true }
+assembly-motion-raster = { workspace = true }
+assembly-motion-segment = { workspace = true }
+assembly-motion-track = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+

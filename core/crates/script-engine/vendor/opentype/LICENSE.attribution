@@ -1,0 +1,3 @@
+opentype.module.js - opentype.js 1.3.4 (npm opentype.js@1.3.4, dist/opentype.module.js), MIT License - see LICENSE. Vendored unmodified.
+Copyright (c) 2020 Frederik De Bleser. Source: https://github.com/opentypejs/opentype.js
+Used by three/addons/loaders/TTFLoader.js, whose CDN import is mapped to this file by the sandboxed module loader.

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Progress Ring Stat</title>
+<style>html,body{margin:0;height:100%;background:#f8fafc;display:flex;align-items:center;justify-content:center}</style>
+</head>
+<body>
+<canvas id="ring" width="640" height="360"></canvas>
+<script>
+(function () {
+  const canvas = document.getElementById('ring');
+  const ctx = canvas.getContext('2d');
+  const target = 0.87;
+  const duration = 1800;
+  let start = null;
+
+  function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+
+  function draw(timestamp) {
+    if (start === null) start = timestamp;
+    const t = Math.min((timestamp - start) / duration, 1);
+    const value = target * easeOutQuart(t);
+    const cx = 200, cy = 180, r = 110;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 22;
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const grad = ctx.createConicGradient(-Math.PI / 2, cx, cy);
+    grad.addColorStop(0, '#10b981');
+    grad.addColorStop(1, '#3b82f6');
+    ctx.strokeStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + value * Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 56px Helvetica, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(Math.round(value * 100) + '%', cx, cy);
+
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 30px Helvetica, Arial, sans-serif';
+    ctx.fillText('of users', 360, 150);
+    ctx.font = '22px Helvetica, Arial, sans-serif';
+    ctx.fillStyle = '#64748b';
+    ctx.fillText('finish setup in', 360, 190);
+    ctx.fillText('under 5 minutes', 360, 222);
+
+    if (t < 1) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

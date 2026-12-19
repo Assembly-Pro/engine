@@ -1,0 +1,17 @@
+{
+  "name": "Odometer",
+  "tags": ["techy", "bold", "business", "sports", "vertical"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 4],
+    "shadow_blur": 12,
+    "shadow_color": "#000000cc",
+    "font": "Rubik",
+    "weight": 900,
+    "size": 82,
+    "case": "upper",
+    "key": {"color": "#ffd400", "scale": 1.08},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "slide-up", "unit": "letter"}, "key": {"kind": "pulse"}}
+  }
+}

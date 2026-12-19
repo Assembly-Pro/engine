@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Flow Field</title>
+<style>body{margin:0;overflow:hidden;background:#000}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const W = c.width = innerWidth, H = c.height = innerHeight;
+
+// simple value noise
+const perm = new Uint8Array(512);
+for (let i = 0; i < 256; i++) perm[i] = i;
+for (let i = 255; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+for (let i = 0; i < 256; i++) perm[i + 256] = perm[i];
+const fade = (t) => t * t * (3 - 2 * t);
+function noise(x, y) {
+  const xi = Math.floor(x) & 255, yi = Math.floor(y) & 255, xf = x - Math.floor(x), yf = y - Math.floor(y);
+  const r = (a, b) => perm[perm[a] + b] / 255;
+  const u = fade(xf), v = fade(yf);
+  return (r(xi, yi) * (1 - u) + r(xi + 1, yi) * u) * (1 - v) + (r(xi, yi + 1) * (1 - u) + r(xi + 1, yi + 1) * u) * v;
+}
+
+const particles = [];
+for (let i = 0; i < 1500; i++) particles.push({ x: Math.random() * W, y: Math.random() * H, hue: 180 + Math.random() * 80 });
+ctx.fillStyle = '#000';
+ctx.fillRect(0, 0, W, H);
+
+let t = 0;
+function draw() {
+  ctx.fillStyle = 'rgba(0,0,0,0.04)';
+  ctx.fillRect(0, 0, W, H);
+  for (const p of particles) {
+    const a = noise(p.x * 0.004, p.y * 0.004 + t) * Math.PI * 4;
+    const nx = p.x + Math.cos(a) * 1.5, ny = p.y + Math.sin(a) * 1.5;
+    ctx.strokeStyle = `hsla(${p.hue}, 80%, 60%, 0.5)`;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
+    p.x = nx; p.y = ny;
+    if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) { p.x = Math.random() * W; p.y = Math.random() * H; }
+  }
+  t += 0.002;
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

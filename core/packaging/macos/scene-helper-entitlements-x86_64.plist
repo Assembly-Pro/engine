@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hardened-runtime entitlements for the Intel (x86_64) appa-scene-helper only. V8 built for x86_64
+     maps its code pages read-write-execute without MAP_JIT, so allow-jit alone is not enough: under
+     the hardened runtime that mapping fails ("Check failed: 12 == errno", helper stops with SIGTRAP).
+     allow-unsigned-executable-memory permits it. The Apple silicon helper keeps
+     scene-helper-entitlements.plist (allow-jit only). -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+	<key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,22 @@
+# Groups the auto-generated release notes by pull request label.
+# Each release note should open with two plain sentences on what changed for users, written by hand.
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+      - dependencies
+  categories:
+    - title: Breaking changes
+      labels: [breaking-change]
+    - title: Features
+      labels: [enhancement]
+    - title: Fixes
+      labels: [bug]
+    - title: Performance
+      labels: [performance]
+    - title: Docs
+      labels: [documentation]
+    - title: Internal
+      labels: [internal, ci, tests]
+    - title: Other changes
+      labels: ["*"]

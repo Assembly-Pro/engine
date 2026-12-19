@@ -1,0 +1,16 @@
+{
+  "name": "Emoji Explainer",
+  "tags": ["bold", "playful", "education", "lifestyle", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Montserrat",
+    "weight": 900,
+    "size": 78,
+    "case": "upper",
+    "outline": 7,
+    "y": 0.66,
+    "key": {"color": "#ffd400", "scale": 1.08},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "pop-in", "unit": "word"}, "key": {"kind": "pop"}}
+  }
+}

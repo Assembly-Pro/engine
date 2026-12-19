@@ -1,0 +1,20 @@
+{
+  "name": "Motivational Quote",
+  "tags": ["dramatic", "bold", "lifestyle", "vertical"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 4],
+    "shadow_blur": 12,
+    "shadow_color": "#000000cc",
+    "font": "Montserrat",
+    "weight": 600,
+    "size": 50,
+    "case": "upper",
+    "letter_spacing": 0.22,
+    "y": 0.62,
+    "line_spacing": 1.5,
+    "key": {"weight": 900, "color": "#ffe9a8"},
+    "group": {"max_chars": 20, "lines": 3},
+    "animation": {"in": {"kind": "fade-in", "unit": "word", "duration": 0.5}, "key": {"kind": "pop"}}
+  }
+}

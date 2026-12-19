@@ -1,0 +1,42 @@
+[package]
+name = "assembly-codecs"
+description = "Container + codec hub: MP4/MOV, Matroska, MXF, Ogg and MPEG TS/PS sources, image sequences, GOP-aware seeking, decoder registry, audio decoding"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-time = { workspace = true }
+assembly-color = { workspace = true }
+assembly-frame = { workspace = true }
+assembly-media = { workspace = true }
+assembly-isobmff = { workspace = true }
+assembly-matroska = { workspace = true }
+assembly-mxf = { workspace = true }
+assembly-mpegts = { workspace = true }
+assembly-mpeg2v = { workspace = true }
+assembly-ac3 = { workspace = true }
+assembly-ogg = { workspace = true }
+assembly-bitstream = { workspace = true }
+assembly-h264 = { workspace = true }
+assembly-hevc = { workspace = true }
+assembly-vp9 = { workspace = true }
+assembly-prores = { workspace = true }
+assembly-dnx = { workspace = true }
+assembly-av1 = { workspace = true }
+assembly-aac = { workspace = true }
+assembly-opus = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+# Decode timing counters (`gop_stats`); std's Instant panics on wasm32.
+web-time = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+# Bootstrap audio decoding (MPL-2.0, used unmodified); replaced by own decoders over time.
+symphonia = { version = "0.5.5", default-features = false, features = ["aac", "mp1", "mp2", "mp3", "flac", "alac", "pcm", "wav", "aiff", "ogg", "vorbis", "isomp4"] }
+
+[dev-dependencies]
+assembly-testkit = { workspace = true }

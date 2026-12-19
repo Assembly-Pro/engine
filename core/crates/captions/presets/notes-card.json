@@ -1,0 +1,19 @@
+{
+  "name": "Notes Card",
+  "tags": ["calm", "lifestyle", "education", "vertical"],
+  "look": {
+    "font": "Inter",
+    "weight": 600,
+    "size": 54,
+    "color": "#1c1c1e",
+    "align": "left",
+    "background_mode": "block",
+    "background_color": "#fffdf5",
+    "background_radius": 0.12,
+    "background_pad": [0.45, 0.35],
+    "y": 0.62,
+    "key": {"color": "#d4a000"},
+    "group": {"max_chars": 18, "lines": 3},
+    "animation": {"in": {"kind": "fade-in", "unit": "caption"}}
+  }
+}

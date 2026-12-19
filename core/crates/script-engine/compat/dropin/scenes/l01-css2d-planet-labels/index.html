@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Earth and Moon</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #000; }
+  .label { color: #fff; font-family: sans-serif; font-size: 14px; padding: 2px 8px; background: rgba(0, 0, 0, 0.6); border: 1px solid #4af; border-radius: 4px; }
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const EARTH_RADIUS = 1, MOON_RADIUS = 0.27;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(10, 5, 20);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(window.innerWidth, window.innerHeight);
+labelRenderer.domElement.style.position = 'absolute';
+labelRenderer.domElement.style.top = '0px';
+document.body.appendChild(labelRenderer.domElement);
+
+const dirLight = new THREE.DirectionalLight(0xffffff, 3);
+dirLight.position.set(0, 0, 1);
+scene.add(dirLight);
+scene.add(new THREE.AmbientLight(0x222222));
+
+const earth = new THREE.Mesh(new THREE.SphereGeometry(EARTH_RADIUS, 32, 16), new THREE.MeshPhongMaterial({ color: 0x2266ff, specular: 0x333333, shininess: 5 }));
+scene.add(earth);
+const moon = new THREE.Mesh(new THREE.SphereGeometry(MOON_RADIUS, 16, 16), new THREE.MeshPhongMaterial({ color: 0xaaaaaa, shininess: 5 }));
+scene.add(moon);
+
+const earthDiv = document.createElement('div');
+earthDiv.className = 'label';
+earthDiv.textContent = 'Earth';
+const earthLabel = new CSS2DObject(earthDiv);
+earthLabel.position.set(1.5 * EARTH_RADIUS, 0, 0);
+earthLabel.center.set(0, 1);
+earth.add(earthLabel);
+
+const moonDiv = document.createElement('div');
+moonDiv.className = 'label';
+moonDiv.textContent = 'Moon';
+const moonLabel = new CSS2DObject(moonDiv);
+moonLabel.position.set(1.5 * MOON_RADIUS, 0, 0);
+moonLabel.center.set(0, 1);
+moon.add(moonLabel);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const elapsed = clock.getElapsedTime();
+  moon.position.set(Math.sin(elapsed) * 5, 0, Math.cos(elapsed) * 5);
+  earth.rotation.y = elapsed * 0.3;
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

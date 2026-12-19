@@ -1,0 +1,32 @@
+[package]
+name = "assembly-render"
+description = "Sequence evaluation and CPU reference compositor (linear-light premultiplied f32)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-time = { workspace = true }
+assembly-geom = { workspace = true }
+assembly-color = { workspace = true }
+assembly-frame = { workspace = true }
+assembly-media = { workspace = true }
+assembly-project = { workspace = true }
+assembly-scene = { workspace = true }
+assembly-audio-dsp = { workspace = true }
+assembly-captions = { workspace = true }
+assembly-text = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# Thread CPU clock for load-robust performance tests.
+[target.'cfg(unix)'.dev-dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "time"] }

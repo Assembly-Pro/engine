@@ -1,0 +1,16 @@
+{
+  "name": "High-Contrast Accessible",
+  "tags": ["serious", "education", "news", "documentary", "landscape", "vertical"],
+  "look": {
+    "font": "Roboto",
+    "weight": 700,
+    "size": 60,
+    "background_color": "#000000",
+    "background_pad": [0.35, 0.05],
+    "background_radius": 0.08,
+    "group": {"max_chars": 20, "lines": 2}
+  },
+  "variants": {
+    "yellow": {"color": "#ffff00"}
+  }
+}

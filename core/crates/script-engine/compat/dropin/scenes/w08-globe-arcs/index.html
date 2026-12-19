@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Global Connections</title>
+<style>body{margin:0;overflow:hidden;background:#020617}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
+camera.position.z = 3.2;
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const globe = new THREE.Group();
+scene.add(globe);
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), new THREE.MeshPhongMaterial({ color: 0x0f172a, emissive: 0x0b1530, shininess: 10 })));
+
+// dotted surface (fibonacci sphere)
+const N = 4000, dots = [];
+for (let i = 0; i < N; i++) {
+  const phi = Math.acos(1 - 2 * (i + 0.5) / N), theta = Math.PI * (1 + Math.sqrt(5)) * i;
+  dots.push(new THREE.Vector3().setFromSphericalCoords(1.002, phi, theta));
+}
+globe.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(dots), new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.012 })));
+
+function latLon(lat, lon, r = 1) {
+  const phi = (90 - lat) * Math.PI / 180, theta = (lon + 180) * Math.PI / 180;
+  return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
+}
+const cities = [[40.7, -74], [51.5, -0.1], [35.7, 139.7], [-33.9, 151.2], [19.4, -99.1], [1.35, 103.8], [-23.5, -46.6]];
+const arcs = [];
+for (let i = 0; i < cities.length; i++) {
+  const a = latLon(...cities[i]), b = latLon(...cities[(i + 2) % cities.length]);
+  const mid = a.clone().add(b).multiplyScalar(0.5).normalize().multiplyScalar(1 + a.distanceTo(b) * 0.5);
+  const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.006, 8), new THREE.MeshBasicMaterial({ color: 0xf472b6 }));
+  tube.geometry.setDrawRange(0, 0);
+  globe.add(tube);
+  arcs.push(tube);
+  const pin = new THREE.Mesh(new THREE.SphereGeometry(0.02, 12, 12), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+  pin.position.copy(a); globe.add(pin);
+}
+
+// atmosphere
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(1.08, 64, 64), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.08, side: THREE.BackSide })));
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const dir = new THREE.DirectionalLight(0xffffff, 1); dir.position.set(-2, 1, 2); scene.add(dir);
+
+globe.rotation.x = 0.3;
+const clock = new THREE.Clock();
+(function loop() {
+  requestAnimationFrame(loop);
+  const t = clock.getElapsedTime();
+  globe.rotation.y = t * 0.15;
+  arcs.forEach((arc, i) => {
+    const total = arc.geometry.index.count;
+    const p = THREE.MathUtils.clamp((t - i * 0.2) / 1.2, 0, 1);
+    arc.geometry.setDrawRange(0, Math.floor(total * p / 6) * 6);
+  });
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

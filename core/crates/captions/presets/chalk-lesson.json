@@ -1,0 +1,17 @@
+{
+  "name": "Chalk Lesson",
+  "tags": ["calm", "playful", "education", "kids", "landscape", "vertical"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "Gochi Hand",
+    "weight": 400,
+    "size": 72,
+    "color": "#f2f2ea",
+    "key": {"color": "#ffe14d"},
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "fade-in", "unit": "word"}}
+  }
+}

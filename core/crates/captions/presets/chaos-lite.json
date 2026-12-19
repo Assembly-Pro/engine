@@ -1,0 +1,16 @@
+{
+  "name": "Chaos Lite",
+  "tags": ["bold", "playful", "comedy", "gaming", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Montserrat",
+    "weight": 900,
+    "size": 80,
+    "case": "upper",
+    "outline": 7,
+    "active": {"color": "#ffd400"},
+    "key": {"font": "Bangers", "weight": 400, "color": "#ff3b3b"},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "drop-in", "unit": "word"}, "active": {"kind": "wiggle"}, "key": {"kind": "shake"}}
+  }
+}

@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#101820;overflow:hidden}
+#box{position:absolute;left:0;top:40px;width:40px;height:40px;background:#e04040}
+#label{position:absolute;left:20px;top:120px;font:24px sans-serif;color:#fff}
+</style></head><body><div id="box"></div><div id="label">Hello</div>
+<script>
+// moves the box 10 px per frame at 10 fps (driven by the page clock)
+const box = document.getElementById('box');
+function tick(now) { box.style.transform = `translateX(${Math.round(now / 100) * 10}px)`; requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+</script></body></html>

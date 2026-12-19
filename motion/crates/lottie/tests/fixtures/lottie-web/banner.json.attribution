@@ -1,0 +1,7 @@
+asset:        banner.json
+title:        lottie-web test animation "banner"
+author:       Bodymovin / lottie-web contributors (Hernan Torrisi and contributors)
+source:       https://github.com/airbnb/lottie-web/blob/0c56266f75086c1350d12a54ea7ee71d2c1e4076/test/animations/banner.json
+license:      MIT
+added:        2026-11-01 by Assembly Pro motion-parity agent (Lottie interchange)
+notes:        Unmodified copy of lottie-web's test file, used as Lottie import test data only. lottie-web is MIT licensed (Copyright (c) 2015 Bodymovin).

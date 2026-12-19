@@ -1,0 +1,8 @@
+asset:        PlayfairDisplay-Italic.ttf
+title:        Playfair Display Italic (bundled font library)
+author:       The Playfair Display Project Authors (Claus Eggers Sorensen)
+source:       https://github.com/google/fonts/blob/10a708073179c32928eb894e53465fca8106772f/ofl/playfairdisplay/static/PlayfairDisplay-Italic.ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-PlayfairDisplay.txt
+added:        2026-11-20 by Claude (agent) for Assembly Pro
+notes:        Unmodified font file. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: high-contrast display serif, captions.

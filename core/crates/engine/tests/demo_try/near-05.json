@@ -1,0 +1,15 @@
+{
+ "n": 5,
+ "note": "End keyed on, but only to 80: INCLUDED never lights",
+ "commands": [
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Caption",
+    "path": "text/animators/animator/selectors/rangeSelector/end",
+    "time": 5.0,
+    "value": 80
+   }
+  }
+ ]
+}

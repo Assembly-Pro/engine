@@ -1,0 +1,19 @@
+{
+  "name": "Neon Nights",
+  "tags": ["playful", "retro", "music", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Righteous",
+    "weight": 400,
+    "size": 74,
+    "color": "#fff4fd",
+    "glow": {"radius": 18, "color": "#ff3df2"},
+    "active": {"glow": {"radius": 26, "color": "#ff3df2"}},
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "fade-in", "unit": "word"}, "active": {"kind": "pulse"}}
+  },
+  "variants": {
+    "blue": {"glow": {"color": "#2f6bff"}, "active": {"glow": {"color": "#2f6bff"}}},
+    "orange": {"glow": {"color": "#ff7a00"}, "active": {"glow": {"color": "#ff7a00"}}}
+  }
+}

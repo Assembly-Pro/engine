@@ -1,0 +1,7 @@
+<!doctype html><html><body style="margin:0;background:#222">
+<svg width="640" height="360"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff0"/><stop offset="1" stop-color="#00f"/></linearGradient>
+<clipPath id="c"><rect x="0" y="0" width="640" height="330"/></clipPath></defs>
+<rect id="a" x="60" y="60" width="200" height="240" fill="url(#g)"/>
+<g clip-path="url(#c)"><rect id="b" x="360" y="60" width="200" height="240" fill="url(#g)"/></g></svg>
+<script>const s=performance.now();function f(n){const t=Math.min(1,(n-s)/1000);for(const id of ['a','b']){const r=document.getElementById(id);const h=40+260*t;r.setAttribute('y',320-h);r.setAttribute('height',h);}requestAnimationFrame(f)}requestAnimationFrame(f)</script>
+</body></html>

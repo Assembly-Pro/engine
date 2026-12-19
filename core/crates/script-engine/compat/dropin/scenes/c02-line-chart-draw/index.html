@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Line Chart Animation</title>
+<style>body { margin: 0; background: #0f172a; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c" width="640" height="360"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const values = [12, 19, 15, 25, 22, 31, 28, 40, 37, 49, 46, 58];
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const pad = { l: 50, r: 20, t: 40, b: 40 };
+const plotW = c.width - pad.l - pad.r, plotH = c.height - pad.t - pad.b;
+const x = (i) => pad.l + (i / (values.length - 1)) * plotW;
+const y = (v) => pad.t + plotH - (v / 60) * plotH;
+const easeInOut = (t) => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+let startTime;
+
+function frame(ts) {
+  if (!startTime) startTime = ts;
+  const progress = easeInOut(Math.min((ts - startTime) / 2000, 1));
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // grid
+  ctx.strokeStyle = 'rgba(148,163,184,0.2)';
+  ctx.lineWidth = 1;
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '12px sans-serif';
+  for (let v = 0; v <= 60; v += 15) {
+    ctx.beginPath(); ctx.moveTo(pad.l, y(v)); ctx.lineTo(c.width - pad.r, y(v)); ctx.stroke();
+    ctx.fillText(v, 18, y(v) + 4);
+  }
+  months.forEach((m, i) => ctx.fillText(m, x(i) - 10, c.height - 14));
+
+  // line up to progress
+  const maxI = progress * (values.length - 1);
+  ctx.beginPath();
+  ctx.moveTo(x(0), y(values[0]));
+  for (let i = 1; i <= Math.ceil(maxI); i++) {
+    const f = Math.min(1, maxI - (i - 1));
+    const px = x(i - 1) + (x(i) - x(i - 1)) * f;
+    const py = y(values[i - 1]) + (y(values[i]) - y(values[i - 1])) * f;
+    ctx.lineTo(px, py);
+  }
+  const grad = ctx.createLinearGradient(pad.l, 0, c.width - pad.r, 0);
+  grad.addColorStop(0, '#22d3ee'); grad.addColorStop(1, '#a855f7');
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = 4;
+  ctx.lineJoin = 'round';
+  ctx.shadowColor = '#22d3ee';
+  ctx.shadowBlur = 12;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  for (let i = 0; i <= Math.floor(maxI); i++) {
+    ctx.beginPath(); ctx.arc(x(i), y(values[i]), 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff'; ctx.fill();
+  }
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.fillText('Monthly Active Users (k)', pad.l, 26);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

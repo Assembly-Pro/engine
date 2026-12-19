@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bar Chart Race</title>
+<style>html, body { margin: 0; height: 100%; background: #fff; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="chart"></canvas>
+<script>
+const canvas = document.getElementById('chart');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const data = {
+  2019: { Python: 30, JavaScript: 68, Java: 41, Rust: 3, Go: 8 },
+  2020: { Python: 44, JavaScript: 67, Java: 40, Rust: 5, Go: 9 },
+  2021: { Python: 48, JavaScript: 65, Java: 35, Rust: 7, Go: 10 },
+  2022: { Python: 52, JavaScript: 65, Java: 33, Rust: 9, Go: 11 },
+  2023: { Python: 57, JavaScript: 63, Java: 30, Rust: 13, Go: 13 },
+};
+const colors = { Python: '#3776ab', JavaScript: '#f7df1e', Java: '#e76f00', Rust: '#dea584', Go: '#00add8' };
+const years = Object.keys(data);
+const YEAR_MS = 1500;
+const start = performance.now();
+
+function draw(now) {
+  const elapsed = now - start;
+  const yi = Math.min(Math.floor(elapsed / YEAR_MS), years.length - 1);
+  const p = yi === years.length - 1 ? 1 : (elapsed % YEAR_MS) / YEAR_MS;
+  const a = data[years[yi]], b = data[years[Math.min(yi + 1, years.length - 1)]];
+  const rows = Object.keys(a).map((k) => ({ k, v: a[k] + (b[k] - a[k]) * p })).sort((x, y) => y.v - x.v);
+  const W = canvas.width, H = canvas.height, left = 140, top = 70, barH = (H - top - 40) / rows.length;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#111';
+  ctx.font = 'bold 28px system-ui, sans-serif';
+  ctx.fillText('Most used languages (%)', 24, 44);
+  rows.forEach((r, i) => {
+    const y = top + i * barH;
+    const w = (r.v / 70) * (W - left - 80);
+    ctx.fillStyle = colors[r.k];
+    ctx.fillRect(left, y + 6, w, barH - 12);
+    ctx.fillStyle = '#333';
+    ctx.font = '600 18px system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(r.k, left - 12, y + barH / 2 + 6);
+    ctx.textAlign = 'left';
+    ctx.fillText(r.v.toFixed(1), left + w + 8, y + barH / 2 + 6);
+  });
+  ctx.fillStyle = 'rgba(0,0,0,0.12)';
+  ctx.font = 'bold 96px system-ui, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(years[yi], W - 24, H - 30);
+  ctx.textAlign = 'left';
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

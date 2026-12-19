@@ -1,0 +1,3 @@
+deno_web/*.js - deno_web 0.291.0 (crates.io), deno_webidl/00_webidl.js - deno_webidl 0.260.0 (crates.io). MIT License - see LICENSE.md. Vendored unmodified.
+Copyright 2018-2026 the Deno authors. Source: https://github.com/denoland/deno (ext/web, ext/webidl)
+Compiled into appa-scene-helper by src/embedded_js.rs so the helper needs no crate sources on disk; a test checks the copies match the pinned crates.

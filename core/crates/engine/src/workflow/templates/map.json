@@ -1,0 +1,84 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "map",
+  "name": "Editable map \u00b7 reviewed native composition",
+  "nodes": [
+    {
+      "id": "project",
+      "type": "project.context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "prepare",
+      "type": "map.prepare",
+      "type_version": "1",
+      "settings": {
+        "mode": "sample",
+        "objective": "Create an editable map composition",
+        "label": "Map",
+        "fps": 30
+      },
+      "skills": []
+    },
+    {
+      "id": "review",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "project",
+        "port": "project"
+      },
+      "to": {
+        "node": "prepare",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "prepare",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply",
+        "port": "reviewed"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "map",
+      "node": "apply",
+      "port": "result"
+    }
+  ],
+  "layout": {
+    "positions": {}
+  },
+  "skills": {}
+}

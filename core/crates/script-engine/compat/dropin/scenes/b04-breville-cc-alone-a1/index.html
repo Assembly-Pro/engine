@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Inside a Breville Barista Express</title>
+<style>
+  html, body { margin: 0; background: #0d0d0d; overflow: hidden; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  #stage { position: relative; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; }
+  #stage canvas { display: block; }
+  .label { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; }
+  .label .txt { position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 0); white-space: nowrap;
+    background: rgba(18, 18, 20, 0.78); color: #fff; font-weight: 600; font-size: 34px; letter-spacing: 0.3px;
+    padding: 12px 22px; border-radius: 40px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+  .label .txt small { font-weight: 500; color: #f3c58b; margin-left: 10px; }
+  .label .stem { position: absolute; bottom: 0; left: -1.5px; width: 3px; background: rgba(255,255,255,0.9); }
+  .label .dot { position: absolute; left: -9px; top: -9px; width: 12px; height: 12px; border-radius: 50%;
+    background: #f3a64b; border: 3px solid #fff; }
+  #title { position: absolute; left: 0; right: 0; top: 150px; text-align: center; color: #fff; opacity: 0;
+    font-weight: 700; font-size: 74px; line-height: 1.08; text-shadow: 0 4px 30px rgba(0,0,0,0.55); }
+  #title div { font-weight: 500; font-size: 40px; margin-top: 18px; color: #f3d2a8; }
+  #ui { position: fixed; left: 10px; bottom: 10px; color: #ccc; font: 13px sans-serif; z-index: 10; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="title"></div>
+</div>
+<div id="ui"></div>
+<audio id="vo" src="kit/narration.wav" preload="auto"></audio>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

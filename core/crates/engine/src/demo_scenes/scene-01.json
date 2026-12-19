@@ -1,0 +1,934 @@
+{
+ "n": 1,
+ "name": "Bounce",
+ "duration": 9,
+ "commands": [
+  {
+   "id": "layer.newSolid",
+   "params": {
+    "name": "Bg",
+    "color": "#000000"
+   }
+  },
+  {
+   "id": "effect.apply",
+   "params": {
+    "effect": "Gradient Ramp",
+    "layers": [
+     "Bg"
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/startColor",
+    "value": [
+     0.106,
+     0.102,
+     0.141,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/endColor",
+    "value": [
+     0.051,
+     0.051,
+     0.059,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/start",
+    "value": [
+     960,
+     0
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/end",
+    "value": [
+     960,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Floor glow",
+    "size": [
+     1500,
+     90
+    ],
+    "position": [
+     960,
+     790
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Floor glow",
+    "path": "transform/opacity",
+    "value": 5
+   }
+  },
+  {
+   "id": "layer.select",
+   "params": {
+    "layers": []
+   }
+  },
+  {
+   "id": "shape.newPath",
+   "params": {
+    "name": "Floor",
+    "vertices": [
+     [
+      140,
+      784
+     ],
+     [
+      1780,
+      784
+     ]
+    ],
+    "closed": false,
+    "fill": false,
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Floor",
+    "path": "transform/opacity",
+    "value": 18
+   }
+  },
+  {
+   "id": "kit.header",
+   "params": {
+    "n": 1,
+    "label": "KEYFRAMES + EASING"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "WORDS",
+    "name": "Word WORDS",
+    "position": [
+     300,
+     770
+    ],
+    "size": 60,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.984,
+     0.98,
+     0.973
+    ],
+    "tracking": 60,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Word WORDS",
+    "path": "transform/opacity",
+    "expression": "var b = thisComp.layer(\"Ball\");\nvar lit = false;\nfor (var t = 0; t <= time + 0.001 && !lit; t += 0.05) {\n  var p = b.transform.position.valueAtTime(t);\n  if (Math.abs(p[0] - 300) < 45 && Math.abs(p[1] - 678) < 60) lit = true;\n}\nlit ? 100 : 26"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Underline WORDS",
+    "size": [
+     90,
+     6
+    ],
+    "position": [
+     300,
+     800
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Underline WORDS",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Word WORDS\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "TONE",
+    "name": "Word TONE",
+    "position": [
+     630,
+     770
+    ],
+    "size": 60,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.984,
+     0.98,
+     0.973
+    ],
+    "tracking": 60,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Word TONE",
+    "path": "transform/opacity",
+    "expression": "var b = thisComp.layer(\"Ball\");\nvar lit = false;\nfor (var t = 0; t <= time + 0.001 && !lit; t += 0.05) {\n  var p = b.transform.position.valueAtTime(t);\n  if (Math.abs(p[0] - 630) < 45 && Math.abs(p[1] - 678) < 60) lit = true;\n}\nlit ? 100 : 26"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Underline TONE",
+    "size": [
+     90,
+     6
+    ],
+    "position": [
+     630,
+     800
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Underline TONE",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Word TONE\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LAUGHS",
+    "name": "Word LAUGHS",
+    "position": [
+     960,
+     770
+    ],
+    "size": 60,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.984,
+     0.98,
+     0.973
+    ],
+    "tracking": 60,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Word LAUGHS",
+    "path": "transform/opacity",
+    "expression": "var b = thisComp.layer(\"Ball\");\nvar lit = false;\nfor (var t = 0; t <= time + 0.001 && !lit; t += 0.05) {\n  var p = b.transform.position.valueAtTime(t);\n  if (Math.abs(p[0] - 960) < 45 && Math.abs(p[1] - 678) < 60) lit = true;\n}\nlit ? 100 : 26"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Underline LAUGHS",
+    "size": [
+     90,
+     6
+    ],
+    "position": [
+     960,
+     800
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Underline LAUGHS",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Word LAUGHS\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "ENERGY",
+    "name": "Word ENERGY",
+    "position": [
+     1290,
+     770
+    ],
+    "size": 60,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.984,
+     0.98,
+     0.973
+    ],
+    "tracking": 60,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Word ENERGY",
+    "path": "transform/opacity",
+    "expression": "var b = thisComp.layer(\"Ball\");\nvar lit = false;\nfor (var t = 0; t <= time + 0.001 && !lit; t += 0.05) {\n  var p = b.transform.position.valueAtTime(t);\n  if (Math.abs(p[0] - 1290) < 45 && Math.abs(p[1] - 678) < 60) lit = true;\n}\nlit ? 100 : 26"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Underline ENERGY",
+    "size": [
+     90,
+     6
+    ],
+    "position": [
+     1290,
+     800
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Underline ENERGY",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Word ENERGY\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "STYLE",
+    "name": "Word STYLE",
+    "position": [
+     1620,
+     770
+    ],
+    "size": 60,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.984,
+     0.98,
+     0.973
+    ],
+    "tracking": 60,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Word STYLE",
+    "path": "transform/opacity",
+    "expression": "var b = thisComp.layer(\"Ball\");\nvar lit = false;\nfor (var t = 0; t <= time + 0.001 && !lit; t += 0.05) {\n  var p = b.transform.position.valueAtTime(t);\n  if (Math.abs(p[0] - 1620) < 45 && Math.abs(p[1] - 678) < 60) lit = true;\n}\nlit ? 100 : 26"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Underline STYLE",
+    "size": [
+     90,
+     6
+    ],
+    "position": [
+     1620,
+     800
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Underline STYLE",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Word STYLE\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "kit.dotted",
+   "params": {
+    "name": "Hint path",
+    "vertices": [
+     [
+      768.6,
+      426.6
+     ],
+     [
+      780.6,
+      422.0
+     ],
+     [
+      792.5,
+      420.1
+     ],
+     [
+      804.5,
+      420.9
+     ],
+     [
+      816.5,
+      424.4
+     ],
+     [
+      828.4,
+      430.6
+     ],
+     [
+      840.4,
+      439.5
+     ],
+     [
+      852.3,
+      451.2
+     ],
+     [
+      864.3,
+      465.5
+     ],
+     [
+      876.3,
+      482.6
+     ],
+     [
+      888.2,
+      502.4
+     ],
+     [
+      900.2,
+      524.9
+     ],
+     [
+      912.1,
+      550.1
+     ],
+     [
+      924.1,
+      578.0
+     ],
+     [
+      936.1,
+      608.6
+     ],
+     [
+      948.0,
+      641.9
+     ],
+     [
+      960.0,
+      678.0
+     ],
+     [
+      976.5,
+      629.0
+     ],
+     [
+      993.0,
+      585.1
+     ],
+     [
+      1009.5,
+      546.4
+     ],
+     [
+      1026.0,
+      512.9
+     ],
+     [
+      1042.5,
+      484.5
+     ],
+     [
+      1059.0,
+      461.3
+     ],
+     [
+      1075.5,
+      443.2
+     ],
+     [
+      1092.0,
+      430.3
+     ],
+     [
+      1108.5,
+      422.6
+     ],
+     [
+      1125.0,
+      420.0
+     ],
+     [
+      1141.5,
+      422.6
+     ],
+     [
+      1158.0,
+      430.3
+     ],
+     [
+      1174.5,
+      443.2
+     ],
+     [
+      1191.0,
+      461.3
+     ],
+     [
+      1207.5,
+      484.5
+     ],
+     [
+      1224.0,
+      512.9
+     ],
+     [
+      1240.5,
+      546.4
+     ],
+     [
+      1257.0,
+      585.1
+     ],
+     [
+      1273.5,
+      629.0
+     ],
+     [
+      1290.0,
+      678.0
+     ],
+     [
+      1306.5,
+      629.0
+     ],
+     [
+      1323.0,
+      585.1
+     ],
+     [
+      1339.5,
+      546.4
+     ],
+     [
+      1356.0,
+      512.9
+     ],
+     [
+      1372.5,
+      484.5
+     ],
+     [
+      1389.0,
+      461.3
+     ],
+     [
+      1405.5,
+      443.2
+     ],
+     [
+      1422.0,
+      430.3
+     ],
+     [
+      1438.5,
+      422.6
+     ],
+     [
+      1455.0,
+      420.0
+     ],
+     [
+      1471.5,
+      422.6
+     ],
+     [
+      1488.0,
+      430.3
+     ],
+     [
+      1504.5,
+      443.2
+     ],
+     [
+      1521.0,
+      461.3
+     ],
+     [
+      1537.5,
+      484.5
+     ],
+     [
+      1554.0,
+      512.9
+     ],
+     [
+      1570.5,
+      546.4
+     ],
+     [
+      1587.0,
+      585.1
+     ],
+     [
+      1603.5,
+      629.0
+     ],
+     [
+      1620.0,
+      678.0
+     ]
+    ],
+    "from": 1.6
+   }
+  },
+  {
+   "id": "kit.ghost",
+   "params": {
+    "name": "Hint ghost LAUGHS",
+    "kind": "ellipse",
+    "size": [
+     76,
+     76
+    ],
+    "position": [
+     960,
+     678
+    ],
+    "opacity": 75,
+    "hideNear": {
+     "layer": "Ball",
+     "within": 40
+    },
+    "from": 1.6
+   }
+  },
+  {
+   "id": "kit.ghost",
+   "params": {
+    "name": "Hint ghost ENERGY",
+    "kind": "ellipse",
+    "size": [
+     76,
+     76
+    ],
+    "position": [
+     1290,
+     678
+    ],
+    "opacity": 75,
+    "hideNear": {
+     "layer": "Ball",
+     "within": 40
+    },
+    "from": 1.6
+   }
+  },
+  {
+   "id": "kit.ghost",
+   "params": {
+    "name": "Hint ghost STYLE",
+    "kind": "ellipse",
+    "size": [
+     76,
+     76
+    ],
+    "position": [
+     1620,
+     678
+    ],
+    "opacity": 75,
+    "hideNear": {
+     "layer": "Ball",
+     "within": 40
+    },
+    "from": 1.6
+   }
+  },
+  {
+   "id": "kit.ghost",
+   "params": {
+    "name": "Hint next",
+    "kind": "ellipse",
+    "size": [
+     118,
+     118
+    ],
+    "position": [
+     960,
+     678
+    ],
+    "color": "#FF5C38",
+    "width": 3,
+    "dash": [],
+    "opacity": 60,
+    "hideNear": {
+     "layer": "Ball",
+     "within": 40
+    },
+    "from": 1.6
+   }
+  },
+  {
+   "id": "kit.ghost",
+   "params": {
+    "name": "Hint freeze ring",
+    "kind": "ellipse",
+    "size": [
+     102,
+     102
+    ],
+    "position": [
+     768,
+     426
+    ],
+    "color": "#FF5C38",
+    "width": 4,
+    "dash": [
+     6,
+     10
+    ],
+    "showNear": {
+     "layer": "Ball",
+     "within": 20
+    },
+    "from": 1.6
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Hint pause L",
+    "size": [
+     8,
+     30
+    ],
+    "position": [
+     838,
+     374
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Hint pause R",
+    "size": [
+     8,
+     30
+    ],
+    "position": [
+     854,
+     374
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "kit.hint",
+   "params": {
+    "layers": [
+     "Hint pause L",
+     "Hint pause R"
+    ],
+    "opacity": 70,
+    "showNear": {
+     "layer": "Ball",
+     "within": 130
+    },
+    "from": 1.6
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Shadow",
+    "size": [
+     70,
+     12
+    ],
+    "position": [
+     300,
+     790
+    ],
+    "fill": "#000000"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Shadow",
+    "path": "transform/opacity",
+    "value": 40
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Shadow",
+    "path": "transform/position",
+    "expression": "[thisComp.layer(\"Ball\").transform.position[0], 790]"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Shadow",
+    "path": "transform/scale",
+    "expression": "var y = thisComp.layer(\"Ball\").transform.position[1];\nvar k = 1 - 0.7 * Math.min(1, Math.max(0, (678 - y) / 450));\n[100 * k, 100 * k]"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Ball",
+    "size": [
+     68,
+     68
+    ],
+    "position": [
+     -60,
+     200
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 0.0,
+    "value": [
+     -60,
+     200
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     300,
+     678
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 0.8,
+    "value": [
+     465,
+     420
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 1.1,
+    "value": [
+     630,
+     678
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "time": 1.6,
+    "value": [
+     768,
+     426
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Ball",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "kit.payoff",
+   "params": {
+    "line": "Reads every moment.",
+    "pillar": "BETTER RESULTS",
+    "at": 6.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "n": 1,
+ "title": "Bounce",
+ "task": "Finish the bounce: land the ball on LAUGHS, ENERGY and STYLE, and let it rest on STYLE.",
+ "hints": [
+  "The ball stops because its keys stop. The dotted line shows the rest of the trip.",
+  "Select Ball, press P. Add a Position key on every dashed circle, and one at the top of each arc.",
+  "Move to 2.0 s, drag the ball onto LAUGHS; 2.4 s, to the top of the next arc; 2.8 s, onto ENERGY; repeat to STYLE. Select the keys and press F9."
+ ],
+ "check": {
+  "ball": "Ball",
+  "from": 1.6,
+  "to": 8.5,
+  "step": 0.1,
+  "spots": [
+   {"word": "LAUGHS", "at": [960, 678]},
+   {"word": "ENERGY", "at": [1290, 678]},
+   {"word": "STYLE", "at": [1620, 678]}
+  ],
+  "tolX": 45,
+  "tolY": 60,
+  "restAfter": 6.0,
+  "restWithin": 50,
+  "words": [
+   {"layer": "Word WORDS", "at": [300, 770]},
+   {"layer": "Word TONE", "at": [630, 770]},
+   {"layer": "Word LAUGHS", "at": [960, 770]},
+   {"layer": "Word ENERGY", "at": [1290, 770]},
+   {"layer": "Word STYLE", "at": [1620, 770]}
+  ],
+  "wordTolerance": 2
+ }
+}

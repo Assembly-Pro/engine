@@ -1,0 +1,50 @@
+[package]
+name = "assembly-export"
+description = "Export pipeline: parallel render → encode → mux, presets, progress/cancel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-time = { workspace = true }
+assembly-frame = { workspace = true }
+assembly-color = { workspace = true }
+assembly-media = { workspace = true }
+assembly-project = { workspace = true }
+assembly-render = { workspace = true }
+# GPU export: the playback compositor, on a headless device (`gpu` module)
+assembly-gpu = { workspace = true }
+wgpu = { version = "30", default-features = false, features = ["wgsl"] }
+log = { workspace = true }
+assembly-audio-dsp = { workspace = true }
+assembly-geom = { workspace = true }
+assembly-text = { workspace = true }
+assembly-isobmff = { workspace = true }
+assembly-prores = { workspace = true }
+assembly-dnx = { workspace = true }
+assembly-mxf = { workspace = true }
+assembly-aac = { workspace = true }
+assembly-h264enc = { workspace = true }
+# the software HEVC encoder (pure Rust, no dependencies), the fallback of hardware HEVC export
+assembly-motion-hevcenc = { path = "../../../motion/crates/hevcenc" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true }
+web-time = "1"
+pollster = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "tiff", "bmp", "tga"] }
+
+[features]
+# wgpu's native backends, so `gpu::enable_headless` finds an adapter in a host that has no other
+# wgpu user (the CLI); the desktop app gets them from eframe.
+gpu-backends = ["wgpu/metal", "wgpu/dx12", "wgpu/vulkan"]
+
+[dev-dependencies]
+wgpu = { version = "30", features = ["wgsl", "metal", "vulkan", "dx12", "gles"] }
+assembly-testkit = { workspace = true }
+assembly-codecs = { workspace = true }

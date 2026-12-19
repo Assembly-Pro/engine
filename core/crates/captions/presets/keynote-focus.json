@@ -1,0 +1,19 @@
+{
+  "name": "Keynote Focus",
+  "tags": ["techy", "elegant", "business", "education", "landscape", "vertical"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "Inter",
+    "weight": 700,
+    "size": 76,
+    "color": "#f5f5f7",
+    "y": 0.62,
+    "letter_spacing": -0.01,
+    "key": {"gradient": {"from": "#a1c4fd", "to": "#c2a3ff", "angle": 90}},
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "blur-in", "unit": "word", "duration": 0.5}}
+  }
+}

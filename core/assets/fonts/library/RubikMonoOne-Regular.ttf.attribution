@@ -1,0 +1,8 @@
+asset:        RubikMonoOne-Regular.ttf
+title:        Rubik Mono One Regular (bundled font library)
+author:       The Rubik Project Authors (Hubert & Fischer)
+source:       https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/rubikmonoone/RubikMonoOne-Regular.ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-RubikMonoOne.txt
+added:        2026-11-20 by Claude (agent) for Assembly Pro
+notes:        Unmodified font file. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: heavy wide caps display, captions.

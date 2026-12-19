@@ -1,0 +1,23 @@
+{
+  "name": "Die-Cut Sticker",
+  "tags": ["playful", "cute", "lifestyle", "food", "vertical"],
+  "look": {
+    "font": "Lilita One",
+    "weight": 400,
+    "size": 86,
+    "color": "#111111",
+    "background": false,
+    "outline": 7,
+    "outline_color": "#ffffff",
+    "letter_spacing": 0.02,
+    "shadow_offset": [0, 5],
+    "shadow_blur": 10,
+    "shadow_color": "#00000099",
+    "key": {"color": "#ff3d7f"},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "pop-in", "unit": "word"}, "key": {"kind": "wiggle"}}
+  },
+  "variants": {
+    "blue": {"key": {"color": "#2f6bff"}}
+  }
+}

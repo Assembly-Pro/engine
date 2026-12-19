@@ -1,0 +1,21 @@
+{
+  "name": "Puffy",
+  "tags": ["cute", "playful", "kids", "lifestyle", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Lilita One",
+    "weight": 400,
+    "size": 90,
+    "color": "#ff9ad5",
+    "outline": 8,
+    "outline_color": "#ffffff",
+    "shadow_offset": [0, 9],
+    "shadow_color": "#b3478a",
+    "key": {"color": "#8fd3ff"},
+    "group": {"max_chars": 14, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "scale-in", "unit": "word"}, "active": {"kind": "bounce"}}
+  },
+  "variants": {
+    "mint": {"color": "#8ff0c4", "shadow_color": "#2f8f6b"}
+  }
+}

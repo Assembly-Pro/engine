@@ -1,0 +1,14 @@
+{
+  "name": "Journal",
+  "tags": ["calm", "retro", "lifestyle", "vertical", "landscape"],
+  "look": {
+    "font": "Special Elite",
+    "weight": 400,
+    "size": 54,
+    "color": "#222222",
+    "background_color": "#f4ecd8",
+    "background_pad": [0.5, 0.12],
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "type-on", "unit": "letter"}}
+  }
+}

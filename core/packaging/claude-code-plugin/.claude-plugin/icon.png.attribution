@@ -1,0 +1,8 @@
+asset:        icon.png
+title:        Assembly Pro bracket-and-square mark, plugin icon (1024 px square PNG)
+author:       Assembly Pro
+source:       original work: brand mark (assembly-pro-brand exports/github-avatar.svg), rendered at 1024 px on 2026-12-10
+license:      AGPL-3.0-only
+license-file: LICENSE
+added:        2026-12-10 by Claude (agent)
+notes:        Claude Code plugin icon; the listing keeps its first icon, so this is the one to submit.

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tunnel Flythrough</title>
+<style>body { margin: 0; overflow: hidden; background: #000; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x000000, 0.08);
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.01, 100);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const points = [];
+for (let i = 0; i < 12; i++) points.push(new THREE.Vector3(Math.sin(i * 0.9) * 4, Math.cos(i * 0.6) * 2, -i * 6));
+const path = new THREE.CatmullRomCurve3(points);
+const tubeGeo = new THREE.TubeGeometry(path, 400, 1.6, 24, false);
+scene.add(new THREE.Mesh(tubeGeo, new THREE.MeshBasicMaterial({ color: 0xff00aa, wireframe: true })));
+scene.add(new THREE.Mesh(tubeGeo, new THREE.MeshBasicMaterial({ color: 0x110022, side: THREE.BackSide })));
+
+// glowing rings along the path
+for (let i = 0; i < 40; i++) {
+  const u = i / 40;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.03, 8, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(u, 1, 0.6) }));
+  ring.position.copy(path.getPointAt(u));
+  ring.lookAt(path.getPointAt(Math.min(u + 0.001, 1)));
+  scene.add(ring);
+}
+
+const speed = 0.04;
+function animate() {
+  requestAnimationFrame(animate);
+  const t = (performance.now() * 0.001 * speed) % 0.95;
+  const pos = path.getPointAt(t);
+  const look = path.getPointAt(Math.min(t + 0.02, 1));
+  camera.position.copy(pos);
+  camera.lookAt(look);
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

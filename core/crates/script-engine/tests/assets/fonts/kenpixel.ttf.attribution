@@ -1,0 +1,7 @@
+asset: kenpixel.ttf
+title: KenPixel
+author: Kenney (kenney.nl)
+source: https://www.kenney.nl/assets/kenney-fonts (copy from three.js r186 examples/fonts/ttf)
+license: CC0-1.0
+added: 2026-11-11
+notes: Test fixture for TTF 3D text (script-engine).

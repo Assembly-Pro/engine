@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 7c30e905866d1e853f016261337f686664115e239fbf4d3290587c40248700eb # shrinks to cues = [Cue { start: Tick(0), end: Tick(5080320000), text: ",", speaker: None, id: None, settings: "", words: [CaptionWord { text: ",", start: Tick(0), end: Tick(2540160000), key: false, br: false, style: CaptionWordStyle { color: None, gradient: None, scale: None, opacity: None, font: None, weight: None, italic: None, bg: None, glow: None } }], untimed: false }]

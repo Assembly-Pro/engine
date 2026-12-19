@@ -1,0 +1,1 @@
+{ "name": "remotion-audio-fixture", "private": true, "dependencies": { "remotion": "4.0.546", "@remotion/player": "4.0.546", "react": "19.1.0", "react-dom": "19.1.0" } }

@@ -1,0 +1,8 @@
+asset:        NotoSerif-BoldItalic.ttf
+title:        Noto Serif BoldItalic (bundled font library)
+author:       The Noto Project Authors
+source:       https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/notoserif/NotoSerif-Italic[wdth,wght].ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-NotoSerif.txt
+added:        2026-11-19 by Claude (agent) for Assembly Pro
+notes:        Static instance (wght=700, wdth=100) cut from the variable source with fontTools varLib.instancer (assets/fonts/library/build.py); outlines unchanged. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: text serif (Regular is assets/fonts/NotoSerif-Regular.ttf).

@@ -1,0 +1,7 @@
+asset: rounded-box-lit.png
+title: Browser reference render of fidelity scene rounded-box-lit
+author: FilmCraft contributors
+source: Original work: headless Chromium render of crates/script-engine/tests/fidelity/scenes/rounded-box-lit (compat/dropin/reference.mjs with CORPUS=tests/fidelity, three.js 0.186.1)
+license: CC0-1.0
+added: 2026-11-19
+notes: Test reference for tests/code3d_fidelity.rs (script-engine). Not shipped.

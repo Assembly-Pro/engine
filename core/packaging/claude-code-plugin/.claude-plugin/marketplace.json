@@ -1,0 +1,14 @@
+{
+  "name": "assembly-pro-engine-local",
+  "description": "Local install of the Assembly Pro Engine plugin for Claude Code.",
+  "owner": {
+    "name": "Assembly Pro"
+  },
+  "plugins": [
+    {
+      "name": "assembly-pro-engine",
+      "source": ".",
+      "description": "Assembly Pro Engine: video editing, motion graphics and captions for Claude Code."
+    }
+  ]
+}

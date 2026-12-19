@@ -1,0 +1,4 @@
+node_modules/
+test/fixtures/remotion-audio/node_modules
+test/fixtures/remotion-audio/public/
+bin/

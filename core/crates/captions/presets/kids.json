@@ -1,0 +1,19 @@
+{
+  "name": "Kids",
+  "tags": ["cute", "playful", "kids", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Lilita One",
+    "weight": 400,
+    "size": 84,
+    "color": "#ffd23f",
+    "outline": 7,
+    "outline_color": "#3a1a78",
+    "shadow_offset": [0, 5],
+    "shadow_color": "#3a1a78",
+    "active": {"color": "#ff5a8a"},
+    "key": {"color": "#3db8ff"},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "bounce-in", "unit": "word"}, "active": {"kind": "bounce"}}
+  }
+}

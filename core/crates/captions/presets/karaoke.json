@@ -1,0 +1,15 @@
+{
+  "name": "Karaoke",
+  "tags": ["calm", "podcast", "music", "landscape", "vertical"],
+  "look": {
+    "size": 60,
+    "background": false,
+    "outline": 3,
+    "highlight": "#ffd400",
+    "group": {"max_chars": 32, "lines": 2}
+  },
+  "variants": {
+    "green": {"highlight": "#3cff6e"},
+    "pink": {"highlight": "#ff4fa3"}
+  }
+}

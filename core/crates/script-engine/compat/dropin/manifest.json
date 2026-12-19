@@ -1,0 +1,187 @@
+{
+ "fps": 30,
+ "last": 60,
+ "scenes": {
+  "w01-spinning-cube": {
+   "covers": "WebGLRenderer + OrbitControls + rAF loop with += rotation"
+  },
+  "w02-product-turntable": {
+   "covers": "PMREM RoomEnvironment, physical clearcoat, soft shadows, setAnimationLoop + Clock"
+  },
+  "w03-solar-system": {
+   "covers": "Points starfield, Clock.getDelta accumulation, OrbitControls autoRotate"
+  },
+  "w04-dna-helix": {
+   "covers": "Phong spheres + oriented cylinders, rAF timestamp, alpha canvas over CSS gradient"
+  },
+  "w05-galaxy-particles": {
+   "covers": "60k additive vertex-colored Points, canvas from querySelector",
+   "random": true
+  },
+  "w06-wave-plane": {
+   "covers": "per-frame CPU vertex update + computeVertexNormals, performance.now"
+  },
+  "w07-bar-chart-3d": {
+   "covers": "RoundedBoxGeometry addon, ShadowMaterial, GridHelper, HTML title over canvas"
+  },
+  "w08-globe-arcs": {
+   "covers": "fibonacci Points globe, TubeGeometry arcs with setDrawRange"
+  },
+  "w09-exploded-view": {
+   "covers": "exploded parts, transmission glass, rAF timestamp"
+  },
+  "w10-camera-flythrough": {
+   "covers": "CatmullRomCurve3 camera path, TubeGeometry, FogExp2"
+  },
+  "w11-text3d-font-url": {
+   "covers": "FontLoader.load by URL + TextGeometry"
+  },
+  "w12-lineloop-orbits": {
+   "covers": "LineLoop"
+  },
+  "w13-vite-main-js": {
+   "covers": "index.html + external src/main.js + style.css, container sizing, setAnimationLoop"
+  },
+  "w14-hdr-gltf-by-url": {
+   "covers": "RGBELoader + GLTFLoader by URL, AnimationMixer.update(getDelta)"
+  },
+  "w15-texture-loader": {
+   "covers": "TextureLoader.load by URL, RepeatWrapping"
+  },
+  "w16-dom-title-over-webgl": {
+   "covers": "HTML title with CSS keyframe animation over a WebGL canvas",
+   "random": true
+  },
+  "w17-onbeforecompile-twist": {
+   "covers": "onBeforeCompile GLSL patching of a standard material"
+  },
+  "g01-gradient-shader-bg": {
+   "covers": "fullscreen ShaderMaterial gradient, gl_FragColor, OrthographicCamera"
+  },
+  "g02-noise-blob": {
+   "covers": "ShaderMaterial simplex-noise vertex displacement"
+  },
+  "g03-shadertoy-raymarch": {
+   "covers": "Shadertoy-style mainImage raymarcher, #include <common>, autoClearColor=false"
+  },
+  "g04-atmosphere-fresnel": {
+   "covers": "two ShaderMaterials (planet + additive BackSide fresnel atmosphere)"
+  },
+  "g05-shader-points-wave": {
+   "covers": "Points with ShaderMaterial, gl_PointSize, gl_PointCoord discard"
+  },
+  "p01-unreal-bloom-neon": {
+   "covers": "EffectComposer + RenderPass + UnrealBloomPass + OutputPass"
+  },
+  "p02-film-grain-vignette": {
+   "covers": "custom ShaderPass vignette + FilmPass grain"
+  },
+  "p03-outline-selection": {
+   "covers": "OutlinePass + FXAA ShaderPass"
+  },
+  "l01-css2d-planet-labels": {
+   "covers": "CSS2DRenderer + CSS2DObject labels (three.js example)"
+  },
+  "l02-css2d-part-callouts": {
+   "covers": "CSS2D callouts with leader lines (innerHTML + CSS), per-frame style.opacity"
+  },
+  "l03-css3d-cards": {
+   "covers": "CSS3DRenderer HTML cards on a carousel (no WebGL)"
+  },
+  "l04-html-overlay-projected": {
+   "covers": "hand-projected HTML divs (Vector3.project) over WebGL"
+  },
+  "t01-sprite-canvas-labels": {
+   "covers": "canvas 2D roundRect + fillText -> CanvasTexture Sprites"
+  },
+  "t02-canvas-texture-counter": {
+   "covers": "canvas texture redrawn every frame (gradient, toLocaleString), needsUpdate"
+  },
+  "t03-phone-screen-ui-texture": {
+   "covers": "phone-photo brief: camera-app UI drawn on canvas as the screen texture"
+  },
+  "c01-bar-chart-race": {
+   "covers": "Canvas 2D bar race: fillRect, fillText, textAlign, sort per frame"
+  },
+  "c02-line-chart-draw": {
+   "covers": "Canvas 2D line chart: linear gradient stroke, shadowBlur, arc"
+  },
+  "c03-particle-network": {
+   "covers": "Canvas 2D particles with += state and trails (stateful, inherently frame-order dependent)",
+   "random": true
+  },
+  "c04-kinetic-typography": {
+   "covers": "Canvas 2D save/translate/rotate/scale text, devicePixelRatio, globalAlpha"
+  },
+  "c05-progress-ring-stat": {
+   "covers": "Canvas 2D createConicGradient ring + counter, stops its loop when done"
+  },
+  "c06-donut-chart": {
+   "covers": "Canvas 2D donut (arc pairs), Date.now timing, staggered legend"
+  },
+  "c07-flow-field": {
+   "covers": "Canvas 2D noise flow field, translucent trails, hsla strokes (stateful)",
+   "random": true
+  },
+  "c08-typewriter-captions": {
+   "covers": "Canvas 2D typewriter text with measureText + blinking cursor"
+  },
+  "s01-css-stroke-draw": {
+   "covers": "SVG paths drawn with CSS @keyframes stroke-dashoffset"
+  },
+  "s02-smil-orbit-icon": {
+   "covers": "SVG SMIL animate / animateTransform / animateMotion, gradient stroke"
+  },
+  "s03-js-path-draw-map": {
+   "covers": "SVG route drawn by JS (getTotalLength, getPointAtLength, style.strokeDashoffset)"
+  },
+  "s04-svg-morph-shapes": {
+   "covers": "SVG path d morph by JS setAttribute each frame, textContent"
+  },
+  "s05-staggered-icons-css": {
+   "covers": "HTML/flexbox cards with staggered CSS keyframes + inline SVG icon strokes"
+  },
+  "b01-espresso-cc-alone-a1": {
+   "covers": "REAL Claude Code alone run (espresso-v1 A1): 500-line WebGL explainer, clipping planes, canvas textures, 2D overlay canvas; holds t=0 until Play is clicked",
+   "size": {
+    "width": 360,
+    "height": 640
+   }
+  },
+  "b02-espresso-cc-alone-a2": {
+   "covers": "REAL Claude Code alone run (espresso-v1 A2): top-level await fetch(kit/cues.json)",
+   "size": {
+    "width": 360,
+    "height": 640
+   }
+  },
+  "b03-espresso-cc-alone-a3": {
+   "covers": "REAL Claude Code alone run (espresso-v1 A3)",
+   "size": {
+    "width": 360,
+    "height": 640
+   }
+  },
+  "b04-breville-cc-alone-a1": {
+   "covers": "REAL Claude Code alone run (breville-v1 A1): HTML labels with stems over WebGL, src/main.js",
+   "size": {
+    "width": 360,
+    "height": 640
+   }
+  },
+  "b05-breville-cc-alone-a2": {
+   "covers": "REAL Claude Code alone run (breville-v1 A2): inline module importing ./scene.js, live renderer.setSize",
+   "size": {
+    "width": 360,
+    "height": 640
+   }
+  },
+  "b06-phone-photo-brief": {
+   "covers": "phone-photo-v1 brief as Claude Code alone would build it: canvas-texture screen, exploded named parts, HTML/SVG leader-line labels, spec cards, EffectComposer bloom + grade/grain ShaderPass",
+   "size": {
+    "width": 360,
+    "height": 640
+   }
+  }
+ }
+}

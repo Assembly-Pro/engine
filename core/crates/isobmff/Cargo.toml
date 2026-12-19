@@ -1,0 +1,19 @@
+[package]
+name = "assembly-isobmff"
+description = "Clean-room ISO BMFF (MP4) and QuickTime (MOV) demuxer and muxer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-bitstream = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+assembly-testkit = { workspace = true }
+proptest = { workspace = true }
+serde_json = { workspace = true }

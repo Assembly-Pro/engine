@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signature Line Draw</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; background: #0d1117; }
+  svg { width: 80vw; max-height: 90vh; }
+  .path { fill: none; stroke: #58a6ff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
+          stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 2.5s ease-in-out forwards; }
+  .path.two { stroke: #f778ba; animation-delay: 0.4s; }
+  .dot { fill: #f0f6fc; opacity: 0; animation: pop 0.4s ease-out 2s forwards; transform-origin: center; transform-box: fill-box; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+  <path class="path" d="M40 220 C 120 40, 200 40, 240 160 S 360 280, 420 120 S 540 60, 560 200" />
+  <path class="path two" d="M40 250 Q 150 180 300 240 T 560 230" />
+  <circle class="dot" cx="560" cy="200" r="10" />
+</svg>
+</body>
+</html>

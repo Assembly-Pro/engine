@@ -1,0 +1,29 @@
+{
+ "n": 10,
+ "note": "Session commands, not scene commands. \"@Clip\" is the id of the video clip of that name (as \"item\": its composition). The gap before the end card is 87.0-88.0 s on V1. Solved: the gap closed (Ripple Delete) and the end card signed.",
+ "commands": [
+  {
+   "id": "sequence.closeGap",
+   "params": {
+    "track": "V1",
+    "time": 22226400000000
+   }
+  },
+  {
+   "id": "podcast.graphic.command",
+   "params": {
+    "item": "@End card",
+    "timeTicks": 0,
+    "commands": [
+     {
+      "id": "layer.setText",
+      "params": {
+       "layer": "Name",
+       "text": "ADA LANE"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

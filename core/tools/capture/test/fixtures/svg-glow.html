@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:640px;height:360px;overflow:hidden;background:#05070f}</style></head><body>
+<svg width="640" height="360" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#bfe6ff"/><stop offset="0.35" stop-color="#5fb8ff" stop-opacity="0.55"/><stop offset="1" stop-color="#2a6cff" stop-opacity="0"/></radialGradient>
+<radialGradient id="haze"><stop offset="0" stop-color="#3a5bd9" stop-opacity="0.5"/><stop offset="1" stop-color="#3a5bd9" stop-opacity="0"/></radialGradient></defs>
+<ellipse id="h" cx="320" cy="180" rx="260" ry="140" fill="url(#haze)"/>
+<circle id="c" cx="100" cy="180" r="40" fill="url(#g)"/></svg>
+<script>window.renderAt=function(t){document.getElementById('c').setAttribute('cx',(100+440*t/2).toFixed(1));document.getElementById('h').setAttribute('cx',(320+60*Math.sin(t)).toFixed(1));};renderAt(0);</script></body></html>

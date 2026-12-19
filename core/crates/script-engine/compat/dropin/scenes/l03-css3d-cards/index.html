@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Feature Cards</title>
+<style>
+  body { margin: 0; overflow: hidden; background: radial-gradient(#1e293b, #020617); font-family: system-ui, sans-serif; }
+  .card { width: 220px; height: 140px; padding: 18px; box-sizing: border-box; border-radius: 16px; color: #fff;
+          background: linear-gradient(135deg, rgba(99,102,241,0.85), rgba(236,72,153,0.85)); box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+  .card h2 { margin: 0 0 8px; font-size: 22px; }
+  .card p { margin: 0; font-size: 13px; opacity: 0.9; }
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="container"></div>
+<script type="module">
+import * as THREE from 'three';
+import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 1, 5000);
+camera.position.z = 900;
+const scene = new THREE.Scene();
+const renderer = new CSS3DRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.getElementById('container').appendChild(renderer.domElement);
+
+const features = [
+  ['Fast', 'Renders in under 16 ms'],
+  ['Private', 'Runs on your machine'],
+  ['Open', 'Bring your own model'],
+  ['Smart', 'Learns from your edits'],
+  ['Simple', 'One click to export'],
+  ['Shared', 'Invite your team'],
+];
+const group = new THREE.Group();
+scene.add(group);
+features.forEach(([title, body], i) => {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = `<h2>${title}</h2><p>${body}</p>`;
+  const obj = new CSS3DObject(el);
+  const a = (i / features.length) * Math.PI * 2;
+  obj.position.set(Math.sin(a) * 400, 0, Math.cos(a) * 400);
+  obj.rotation.y = a;
+  group.add(obj);
+});
+
+function animate(time) {
+  requestAnimationFrame(animate);
+  group.rotation.y = time * 0.0003;
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+asset:        PressStart2P-Regular.ttf
+title:        Press Start 2P Regular (bundled font library)
+author:       The Press Start 2P Project Authors (CodeMan38)
+source:       https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/pressstart2p/PressStart2P-Regular.ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-PressStart2P.txt
+added:        2026-11-20 by Claude (agent) for Assembly Pro
+notes:        Unmodified font file. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: 8-bit pixel, captions.

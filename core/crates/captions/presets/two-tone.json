@@ -1,0 +1,21 @@
+{
+  "name": "Two-Tone",
+  "tags": ["bold", "playful", "lifestyle", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Poppins",
+    "weight": 900,
+    "size": 78,
+    "case": "upper",
+    "outline": 6,
+    "y": 0.66,
+    "active": {"color": "#ffd400"},
+    "spoken": {"color": "#ffd400"},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 4},
+    "animation": {"in": {"kind": "pop-in", "unit": "word"}}
+  },
+  "variants": {
+    "green": {"active": {"color": "#3cff6e"}, "spoken": {"color": "#3cff6e"}},
+    "pink": {"active": {"color": "#ff6ad5"}, "spoken": {"color": "#ff6ad5"}}
+  }
+}

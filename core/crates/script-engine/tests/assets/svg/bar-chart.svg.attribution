@@ -1,0 +1,7 @@
+asset: bar-chart.svg
+title: bar-chart (animated SVG test fixture)
+author: FilmCraft contributors
+source: Original work: hand-written test fixture
+license: CC0-1.0
+added: 2026-11-14
+notes: SVG lane corpus: animated SVG files rendered frame by frame through ctx.svgAt (script-engine tests/svg.rs).

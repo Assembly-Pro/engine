@@ -1,0 +1,212 @@
+# CI for the Assembly Pro Engine repository (the editing engine and the motion engine in one tree).
+#
+# Layout it expects (the cross-crate paths in Cargo.toml need the two folders side by side):
+#   core/    the engine, the `assembly` command line, the 3D helper in crates/script-engine
+#   motion/  the motion engine
+# If they are renamed, change CORE_DIR / MOTION_DIR below.
+#
+# No secrets, no private forks, no private reference frames: the reference-frame tests find no
+# checkout and print SKIP. Standard GitHub-hosted runners are free on public repos.
+#
+# GPU: hosted runners are virtual machines without a dependable GPU, so the hosted jobs leave
+# out the GPU test crates (assembly-gpu, assembly-motion-gpu) and the 3D helper tests (Three.js
+# through WebGPU; they need a real adapter and one checks timing). Other GPU tests ask wgpu for an
+# adapter, print "no GPU adapter; skipping" and pass when none is found. Only the `gpu` job needs a
+# self-hosted GPU Mac; it is off unless the repository variable APPA_GPU_RUNNER is "true", and it
+# never runs for pull requests, because a self-hosted runner on a public repository would run
+# strangers' code on that Mac.
+#
+# Windows: beta, untested. The job runs but never blocks (continue-on-error).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  RUST_BACKTRACE: 1
+  RUST_TOOLCHAIN: 1.95.0
+  CORE_DIR: core
+  MOTION_DIR: motion
+
+jobs:
+  core:
+    name: Engine (core) fmt + clippy + tests
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      ASSEMBLY_DATA_DIR: ${{ github.workspace }}/ci-data/engine
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg (decoder cross-checks; ASSEMBLY_REQUIRE_ORACLES makes a missing one fail, not skip)
+        run: |
+          brew install ffmpeg
+          echo "ASSEMBLY_REQUIRE_ORACLES=1" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core -> target
+            core/crates/script-engine -> target
+      - name: fmt
+        working-directory: ${{ env.CORE_DIR }}
+        run: cargo fmt --check
+      - name: clippy
+        working-directory: ${{ env.CORE_DIR }}
+        run: cargo clippy --workspace --all-targets --release -- -D warnings
+      - name: tests (GPU crate left to the gpu job)
+        working-directory: ${{ env.CORE_DIR }}
+        run: |
+          mkdir -p "$ASSEMBLY_DATA_DIR"
+          cargo test --workspace --release --no-fail-fast --exclude assembly-gpu
+      - name: command line smoke check
+        working-directory: ${{ env.CORE_DIR }}
+        run: |
+          target/release/assembly --version | tee version.txt
+          grep -q "Assembly Pro Engine" version.txt
+      - name: layering, asset attribution, wasm check
+        working-directory: ${{ env.CORE_DIR }}
+        run: |
+          cargo xtask layers
+          cargo xtask assets
+          cargo xtask wasm
+      - name: 3D helper (fmt, clippy, build; its tests need a GPU)
+        working-directory: ${{ env.CORE_DIR }}/crates/script-engine
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo build --locked --release --bins
+
+  motion:
+    name: Engine (motion) fmt + clippy + tests
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: motion -> target
+      - name: fmt
+        working-directory: ${{ env.MOTION_DIR }}
+        run: cargo fmt --all --check
+      - name: clippy
+        working-directory: ${{ env.MOTION_DIR }}
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: tests (GPU crate left to the gpu job)
+        working-directory: ${{ env.MOTION_DIR }}
+        run: cargo test --workspace --no-fail-fast --exclude assembly-motion-gpu
+
+  # Windows: beta, untested. continue-on-error so a red Windows job cannot block the Mac result at
+  # first. Builds the command line and the 3D helper, runs clippy on the crates with Windows code
+  # and the engine + motion tests that do not need a GPU. Make it blocking once it has gone green
+  # here and the engine has run on a real PC.
+  windows:
+    name: Windows build + tests (beta, untested)
+    continue-on-error: true
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      ASSEMBLY_DATA_DIR: ${{ github.workspace }}\ci-data\engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core -> target
+            core/crates/script-engine -> target
+            motion -> target
+      - name: Visual Studio developer environment (rc.exe for the exe version info)
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: build the command line (assembly.exe)
+        env:
+          ASSEMBLY_REQUIRE_WINRES: "1"
+        working-directory: ${{ env.CORE_DIR }}
+        run: |
+          cargo build --release --locked -p assembly
+          target\release\assembly.exe --version
+      - name: build the 3D helper (appa-scene-helper.exe)
+        working-directory: ${{ env.CORE_DIR }}/crates/script-engine
+        run: |
+          cargo build --release --locked --bin appa-scene-helper
+          if (-not (Test-Path target\release\appa-scene-helper.exe)) { exit 1 }
+      - name: clippy (command line and the crates with Windows code)
+        working-directory: ${{ env.CORE_DIR }}
+        run: cargo clippy --locked -p assembly -p assembly-engine -p assembly-platform -p assembly-export -p assembly-media -p assembly-project --all-targets -- -D warnings
+      - name: clippy (3D helper)
+        working-directory: ${{ env.CORE_DIR }}/crates/script-engine
+        run: cargo clippy --locked --all-targets -- -D warnings
+      # The tests that must pass on Windows. Skipped here, no real GPU or hardware encoder
+      # on a hosted runner: assembly-gpu, assembly-golden, assembly-engine --test app_export_gpu,
+      # assembly-motion-gpu; mf_encode / mf_encode_stop print SKIPPED without a hardware encoder; vt_encode and
+      # zero_copy are macOS only. Tests that need ffmpeg skip themselves without it.
+      - name: core tests without a GPU
+        working-directory: ${{ env.CORE_DIR }}
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:ASSEMBLY_DATA_DIR | Out-Null
+          cargo test --locked --no-fail-fast -p assembly -p assembly-platform -p assembly-export -p assembly-project -p assembly-media -p assembly-isobmff -p assembly-matroska -p assembly-text -p assembly-scene -p assembly-format
+          cargo test --locked --no-fail-fast -p assembly-engine --lib
+          python -m unittest packaging/windows/test_engine_layout.py
+      - name: Command line smoke check
+        working-directory: ${{ env.CORE_DIR }}
+        run: |
+          target\release\assembly.exe --version
+          target\release\assembly.exe doctor
+      # Lists the remaining Unix assumptions (fake /bin/sh helpers, /tmp); never blocks.
+      - name: full engine + motion workspace tests (informational)
+        continue-on-error: true
+        working-directory: ${{ env.CORE_DIR }}
+        run: |
+          cargo test --locked --workspace --no-fail-fast --exclude assembly-gpu --exclude assembly-golden
+          cd ../motion
+          cargo test --locked --workspace --no-fail-fast --exclude assembly-motion-gpu
+
+  # NEEDS A SELF-HOSTED GPU MAC: an Apple-silicon Mac registered as a runner with the labels below.
+  gpu:
+    name: GPU tests (self-hosted Mac)
+    if: vars.APPA_GPU_RUNNER == 'true' && github.event_name != 'pull_request'
+    runs-on: [self-hosted, macOS, ARM64, gpu]
+    timeout-minutes: 180
+    env:
+      ASSEMBLY_DATA_DIR: ${{ github.workspace }}/ci-data/engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - name: core GPU tests
+        working-directory: ${{ env.CORE_DIR }}
+        run: |
+          mkdir -p "$ASSEMBLY_DATA_DIR"
+          cargo test --release -p assembly-gpu --no-fail-fast
+      - name: motion GPU tests
+        working-directory: ${{ env.MOTION_DIR }}
+        run: cargo test -p assembly-motion-gpu --no-fail-fast
+      - name: 3D helper tests
+        working-directory: ${{ env.CORE_DIR }}/crates/script-engine
+        run: |
+          cargo test --no-fail-fast
+          # The readback timing check is ignored in debug builds; run it in release.
+          cargo test --release --test wgpu30_readback

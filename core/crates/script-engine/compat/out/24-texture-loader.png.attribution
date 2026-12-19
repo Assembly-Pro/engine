@@ -1,0 +1,8 @@
+asset:        24-texture-loader.png
+title:        three.js compatibility corpus renders, see crates/script-engine/compat/COMPAT.md
+author:       FilmCraft contributors (renders and screenshots)
+source:       original work: frames rendered by appa-scene-helper from the original compat scenes in crates/script-engine/compat/scenes; scenes that load a model use the bundled CC0 Avocado model (Microsoft, Khronos glTF-Sample-Assets)
+license:      MIT OR Apache-2.0; Avocado model CC0-1.0
+license-file:
+added:        2026-11-14 by Claude (agent) for Assembly Pro
+notes:        No third-party image, font or footage files beyond the model named above. Contains no Adobe artwork.

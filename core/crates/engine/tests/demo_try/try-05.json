@@ -1,0 +1,14 @@
+{
+ "n": 5,
+ "commands": [
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Caption",
+    "path": "text/animators/animator/selectors/rangeSelector/end",
+    "time": 5.0,
+    "value": 100
+   }
+  }
+ ]
+}

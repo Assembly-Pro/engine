@@ -1,0 +1,16 @@
+{
+ "n": 7,
+ "title": "Neon sign",
+ "task": "Light the sign and let the light leak warm the room.",
+ "hints": [
+  "Two things: the sign lost its glow, and the light layer covers the wall.",
+  "Effect > Stylize > Glow on Sign. Shift+= cycles the light layer's blend modes.",
+  "Glow radius 30, intensity 1.5. Set Leak to Screen."
+ ],
+ "check": {
+  "sign": "Sign",
+  "leak": "Leak",
+  "at": 8.0,
+  "minIntensity": 0.5
+ }
+}

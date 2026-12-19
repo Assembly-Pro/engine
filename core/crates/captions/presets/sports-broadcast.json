@@ -1,0 +1,21 @@
+{
+  "name": "Sports Broadcast",
+  "tags": ["bold", "sports", "news", "landscape", "vertical"],
+  "look": {
+    "font": "Barlow Condensed",
+    "weight": 800,
+    "italic": true,
+    "size": 70,
+    "case": "upper",
+    "background_mode": "block",
+    "background_color": "#0a1f44",
+    "background_pad": [0.4, 0.12],
+    "letter_spacing": 0.02,
+    "active": {"color": "#111111", "bg": {"color": "#ffc400", "pad": [0.12, 0.04]}},
+    "group": {"max_chars": 20, "lines": 1, "max_words": 5},
+    "animation": {"in": {"kind": "slide-right", "unit": "caption"}, "active": {"kind": "pop"}}
+  },
+  "variants": {
+    "red": {"background_color": "#7a0010"}
+  }
+}

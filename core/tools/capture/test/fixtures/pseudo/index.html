@@ -1,0 +1,10 @@
+<!doctype html><html><head><style>
+body{margin:0;background:#223}
+.a{position:absolute;left:60px;top:60px;width:200px;height:60px;background:#fff}
+.a::before{content:"";position:absolute;left:-30px;top:20px;width:20px;height:20px;border-radius:50%;background:#f33}
+.a::after{content:"after";position:absolute;left:0;top:80px;color:#4f4;font:bold 30px sans-serif}
+.b{position:absolute;left:360px;top:60px;color:#fff;font:bold 40px sans-serif}
+.b::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:6px;background:#fa0}
+.c::before{content:"x";color:#fff}
+.d::after{content:"";display:table;clear:both}
+</style></head><body><div class="a"></div><div class="b">Underline</div><div class="c">inline</div><div class="d"></div></body></html>

@@ -1,0 +1,20 @@
+{
+  "name": "Swiss Grid",
+  "tags": ["serious", "business", "education", "vertical", "landscape"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "Inter",
+    "weight": 700,
+    "size": 72,
+    "align": "left",
+    "letter_spacing": -0.02,
+    "line_spacing": 1.05,
+    "y": 0.68,
+    "key": {"color": "#ff3b30"},
+    "group": {"max_chars": 14, "lines": 3, "max_words": 5},
+    "animation": {"in": {"kind": "slide-up", "unit": "word"}}
+  }
+}

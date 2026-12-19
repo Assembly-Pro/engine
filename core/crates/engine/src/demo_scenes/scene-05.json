@@ -1,0 +1,671 @@
+{
+ "n": 5,
+ "name": "Captions",
+ "duration": 9,
+ "commands": [
+  {
+   "id": "layer.newSolid",
+   "params": {
+    "name": "Background",
+    "color": "#000000"
+   }
+  },
+  {
+   "id": "effect.apply",
+   "params": {
+    "effect": "Gradient Ramp",
+    "layers": [
+     "Background"
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Background",
+    "path": "effects/#1/startColor",
+    "value": [
+     0.1059,
+     0.0902,
+     0.1412,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Background",
+    "path": "effects/#1/endColor",
+    "value": [
+     0.051,
+     0.051,
+     0.0588,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Background",
+    "path": "effects/#1/start",
+    "value": [
+     960,
+     0
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Background",
+    "path": "effects/#1/end",
+    "value": [
+     960,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Eyebrow mark",
+    "size": [
+     16,
+     16
+    ],
+    "position": [
+     104,
+     92
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "05   TEXT ANIMATORS",
+    "name": "Eyebrow",
+    "position": [
+     128,
+     100
+    ],
+    "size": 26,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.9569,
+     0.949,
+     0.9333
+    ],
+    "tracking": 160,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Eyebrow",
+    "path": "transform/opacity",
+    "value": 70
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "Clips, thumbnails and captions included.",
+    "name": "Headline",
+    "position": [
+     960,
+     200
+    ],
+    "size": 68,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.9843,
+     0.9804,
+     0.9725
+    ],
+    "tracking": -10,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "ANYONE CAN EDIT",
+    "name": "Pillar",
+    "position": [
+     960,
+     262
+    ],
+    "size": 26,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     1.0,
+     0.3608,
+     0.2196
+    ],
+    "tracking": 260,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Headline",
+    "path": "transform/opacity",
+    "time": 5.6,
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Headline",
+    "path": "transform/opacity",
+    "time": 6.2,
+    "value": 100
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Headline",
+    "path": "transform/opacity",
+    "selectKeys": true,
+    "add": false
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Pillar",
+    "path": "transform/opacity",
+    "time": 5.6,
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Pillar",
+    "path": "transform/opacity",
+    "time": 6.2,
+    "value": 100
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Pillar",
+    "path": "transform/opacity",
+    "selectKeys": true,
+    "add": false
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Frame",
+    "size": [
+     1000,
+     470
+    ],
+    "position": [
+     960,
+     560
+    ],
+    "fill": "#2a2140"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Halo",
+    "size": [
+     440,
+     440
+    ],
+    "position": [
+     960,
+     560
+    ],
+    "fill": "#3a2d5a"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Halo",
+    "path": "transform/opacity",
+    "value": 60
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Body",
+    "size": [
+     360,
+     150
+    ],
+    "position": [
+     960,
+     720
+    ],
+    "fill": "#5a4a86"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Head",
+    "size": [
+     170,
+     200
+    ],
+    "position": [
+     960,
+     520
+    ],
+    "fill": "#d9cdf2"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Eye L",
+    "size": [
+     16,
+     20
+    ],
+    "position": [
+     928,
+     505
+    ],
+    "fill": "#2a2140"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Eye R",
+    "size": [
+     16,
+     20
+    ],
+    "position": [
+     992,
+     505
+    ],
+    "fill": "#2a2140"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Mouth",
+    "size": [
+     46,
+     18
+    ],
+    "position": [
+     960,
+     566
+    ],
+    "fill": "#2a2140"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Mouth",
+    "path": "transform/scale",
+    "expression": "[100, 40 + 90 * Math.abs(Math.sin(time * 11))]"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Caption box",
+    "size": [
+     1500,
+     110
+    ],
+    "position": [
+     960,
+     900
+    ],
+    "fill": "#000000"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption box",
+    "path": "transform/opacity",
+    "value": 60
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "CLIPS, THUMBNAILS AND CAPTIONS INCLUDED",
+    "name": "Caption",
+    "position": [
+     960,
+     921
+    ],
+    "size": 60,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.4314,
+     0.4078,
+     0.502
+    ],
+    "tracking": 20,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "layer.addTextAnimator",
+   "params": {
+    "layer": "Caption",
+    "properties": [
+     "fillColor"
+    ],
+    "name": "Highlight"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption",
+    "path": "text/animators/animator/properties/fillColor",
+    "value": [
+     1.0,
+     0.8471,
+     0.302,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption",
+    "path": "text/animators/animator/selectors/rangeSelector/advanced/basedOn",
+    "value": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption",
+    "path": "text/animators/animator/selectors/rangeSelector/advanced/smoothness",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Caption",
+    "path": "text/animators/animator/selectors/rangeSelector/end",
+    "time": 0.4,
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Caption",
+    "path": "text/animators/animator/selectors/rangeSelector/end",
+    "time": 2.0,
+    "value": 40
+   }
+  },
+  {
+   "id": "layer.select",
+   "params": {
+    "layers": []
+   }
+  },
+  {
+   "id": "shape.newPath",
+   "params": {
+    "name": "Hint bracket",
+    "vertices": [
+     [
+      879,
+      850
+     ],
+     [
+      879,
+      828
+     ],
+     [
+      1688,
+      828
+     ],
+     [
+      1688,
+      850
+     ]
+    ],
+    "closed": false,
+    "fill": false,
+    "stroke": "#FBFAF8",
+    "strokeWidth": 4
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint bracket",
+    "path": "contents/group/contents/stroke/join",
+    "value": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint bracket",
+    "path": "transform/opacity",
+    "value": 85
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint bracket",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 14
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint bracket",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint bracket",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : Math.min(1, (time - 2.0) / 0.3)) * (0.65 + 0.35 * Math.sin(time * 5))"
+   }
+  },
+  {
+   "id": "layer.select",
+   "params": {
+    "layers": []
+   }
+  },
+  {
+   "id": "shape.newPath",
+   "params": {
+    "name": "Hint ghost bar",
+    "vertices": [
+     [
+      879,
+      974
+     ],
+     [
+      1688,
+      974
+     ]
+    ],
+    "closed": false,
+    "fill": false,
+    "stroke": "#ffd84d",
+    "strokeWidth": 7
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint ghost bar",
+    "path": "contents/group/contents/stroke/join",
+    "value": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint ghost bar",
+    "path": "transform/opacity",
+    "value": 80
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint ghost bar",
+    "path": "contents/group/contents/stroke/cap",
+    "value": 1
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint ghost bar",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint ghost bar",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 18
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint ghost bar",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : Math.min(1, (time - 2.0) / 0.3)) * (0.65 + 0.35 * Math.sin(time * 5))"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Hint stop tick",
+    "size": [
+     6,
+     96
+    ],
+    "position": [
+     869,
+     900
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint stop tick",
+    "path": "transform/opacity",
+    "expression": "value * (time < 2.0 ? 0 : Math.min(1, (time - 2.0) / 0.3)) * (0.65 + 0.35 * Math.sin(time * 5))"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Hint freeze ring",
+    "size": [
+     150,
+     150
+    ],
+    "position": [
+     869,
+     900
+    ],
+    "stroke": "#FF5C38",
+    "strokeWidth": 4
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint freeze ring",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint freeze ring",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 8
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Hint freeze ring",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Hint freeze ring",
+    "path": "transform/opacity",
+    "expression": "value * Math.max(0, 1 - Math.abs(time - 2.25) / 0.25)"
+   }
+  }
+ ]
+}

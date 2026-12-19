@@ -1,0 +1,18 @@
+{
+  "name": "Camcorder",
+  "tags": ["retro", "lifestyle", "vertical", "landscape"],
+  "look": {
+    "background": false,
+    "font": "VT323",
+    "weight": 400,
+    "size": 72,
+    "case": "upper",
+    "color": "#ffb02e",
+    "glow": {"radius": 6, "color": "#ff8a00aa"},
+    "shadow_offset": [2, 2],
+    "shadow_color": "#000000b3",
+    "align": "right",
+    "margin": 0.06,
+    "group": {"max_chars": 20, "lines": 2}
+  }
+}

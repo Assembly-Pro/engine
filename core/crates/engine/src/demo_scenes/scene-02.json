@@ -1,0 +1,2677 @@
+{
+ "n": 2,
+ "name": "Review arm",
+ "duration": 9,
+ "commands": [
+  [
+   {
+    "id": "layer.newSolid",
+    "params": {
+     "name": "Bg",
+     "color": "#000000"
+    }
+   },
+   {
+    "id": "effect.apply",
+    "params": {
+     "effect": "Gradient Ramp",
+     "layers": [
+      "Bg"
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/startColor",
+     "value": [
+      0.09411764705882353,
+      0.12549019607843137,
+      0.17254901960784313,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/endColor",
+     "value": [
+      0.043137254901960784,
+      0.054901960784313725,
+      0.0784313725490196,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/start",
+     "value": [
+      960,
+      0
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/end",
+     "value": [
+      960,
+      1080
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Eyebrow mark",
+     "size": [
+      16,
+      16
+     ],
+     "position": [
+      104,
+      92
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "02   ANCHOR POINT + PARENTING",
+     "name": "Eyebrow",
+     "position": [
+      128,
+      100
+     ],
+     "size": 26,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9568627450980393,
+      0.9490196078431372,
+      0.9333333333333333
+     ],
+     "tracking": 160,
+     "justify": "left"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Eyebrow",
+     "path": "transform/opacity",
+     "value": 70
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Strip",
+     "size": [
+      1080,
+      190
+     ],
+     "position": [
+      960,
+      470
+     ],
+     "fill": "#05070a"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 1a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      450,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 1b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      450,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 2a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      528,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 2b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      528,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 3a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      606,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 3b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      606,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 4a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      684,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 4b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      684,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 5a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      762,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 5b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      762,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 6a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      840,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 6b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      840,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 7a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      918,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 7b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      918,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 8a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      996,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 8b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      996,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 9a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1074,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 9b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1074,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 10a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1152,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 10b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1152,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 11a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1230,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 11b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1230,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 12a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1308,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 12b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1308,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 13a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1386,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 13b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1386,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 14a",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1464,
+      390
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hole 14b",
+     "size": [
+      26,
+      14
+     ],
+     "position": [
+      1464,
+      550
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Frame 1",
+     "size": [
+      168,
+      120
+     ],
+     "position": [
+      560,
+      470
+     ],
+     "fill": "#2e6f8e"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Frame 1",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [560, 470]) < 40) { on = 1; break; } } on; 45 + 55 * on"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Head 1",
+     "size": [
+      34,
+      34
+     ],
+     "position": [
+      560,
+      460
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Head 1",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Body 1",
+     "size": [
+      70,
+      40
+     ],
+     "position": [
+      560,
+      510
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Body 1",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Tick 1",
+     "size": [
+      22,
+      22
+     ],
+     "position": [
+      622,
+      432
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Tick 1",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [560, 470]) < 40) { on = 1; break; } } on; 100 * on"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Frame 2",
+     "size": [
+      168,
+      120
+     ],
+     "position": [
+      760,
+      470
+     ],
+     "fill": "#7a4e8c"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Frame 2",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [760, 470]) < 40) { on = 1; break; } } on; 45 + 55 * on"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Head 2",
+     "size": [
+      34,
+      34
+     ],
+     "position": [
+      760,
+      460
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Head 2",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Body 2",
+     "size": [
+      70,
+      40
+     ],
+     "position": [
+      760,
+      510
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Body 2",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Tick 2",
+     "size": [
+      22,
+      22
+     ],
+     "position": [
+      822,
+      432
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Tick 2",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [760, 470]) < 40) { on = 1; break; } } on; 100 * on"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Frame 3",
+     "size": [
+      168,
+      120
+     ],
+     "position": [
+      960,
+      470
+     ],
+     "fill": "#3f7d5b"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Frame 3",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [960, 470]) < 40) { on = 1; break; } } on; 45 + 55 * on"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Head 3",
+     "size": [
+      34,
+      34
+     ],
+     "position": [
+      960,
+      460
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Head 3",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Body 3",
+     "size": [
+      70,
+      40
+     ],
+     "position": [
+      960,
+      510
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Body 3",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Tick 3",
+     "size": [
+      22,
+      22
+     ],
+     "position": [
+      1022,
+      432
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Tick 3",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [960, 470]) < 40) { on = 1; break; } } on; 100 * on"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Frame 4",
+     "size": [
+      168,
+      120
+     ],
+     "position": [
+      1160,
+      470
+     ],
+     "fill": "#8c6a3a"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Frame 4",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [1160, 470]) < 40) { on = 1; break; } } on; 45 + 55 * on"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Head 4",
+     "size": [
+      34,
+      34
+     ],
+     "position": [
+      1160,
+      460
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Head 4",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Body 4",
+     "size": [
+      70,
+      40
+     ],
+     "position": [
+      1160,
+      510
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Body 4",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Tick 4",
+     "size": [
+      22,
+      22
+     ],
+     "position": [
+      1222,
+      432
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Tick 4",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [1160, 470]) < 40) { on = 1; break; } } on; 100 * on"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Frame 5",
+     "size": [
+      168,
+      120
+     ],
+     "position": [
+      1360,
+      470
+     ],
+     "fill": "#8c3f4e"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Frame 5",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [1360, 470]) < 40) { on = 1; break; } } on; 45 + 55 * on"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Head 5",
+     "size": [
+      34,
+      34
+     ],
+     "position": [
+      1360,
+      460
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Head 5",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Body 5",
+     "size": [
+      70,
+      40
+     ],
+     "position": [
+      1360,
+      510
+     ],
+     "fill": "#e8e2d8"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Body 5",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Tick 5",
+     "size": [
+      22,
+      22
+     ],
+     "position": [
+      1422,
+      432
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Tick 5",
+     "path": "transform/opacity",
+     "expression": "var L = thisComp.layer(\"Loupe\"), on = 0; for (var s = 0; s <= time + 0.001; s += 0.1) { if (length(L.toComp([0, 0], s), [1360, 470]) < 40) { on = 1; break; } } on; 100 * on"
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint sweep",
+     "vertices": [
+      [
+       960.0,
+       342.0
+      ],
+      [
+       976.7,
+       337.8
+      ],
+      [
+       993.3,
+       333.7
+      ],
+      [
+       1010.0,
+       329.8
+      ],
+      [
+       1026.7,
+       326.0
+      ],
+      [
+       1043.3,
+       322.5
+      ],
+      [
+       1060.0,
+       319.4
+      ],
+      [
+       1076.7,
+       316.6
+      ],
+      [
+       1093.3,
+       314.3
+      ],
+      [
+       1110.0,
+       312.4
+      ],
+      [
+       1126.7,
+       311.1
+      ],
+      [
+       1143.3,
+       310.3
+      ],
+      [
+       1160.0,
+       310.0
+      ],
+      [
+       1176.7,
+       310.3
+      ],
+      [
+       1193.3,
+       311.1
+      ],
+      [
+       1210.0,
+       312.4
+      ],
+      [
+       1226.7,
+       314.3
+      ],
+      [
+       1243.3,
+       316.6
+      ],
+      [
+       1260.0,
+       319.4
+      ],
+      [
+       1276.7,
+       322.5
+      ],
+      [
+       1293.3,
+       326.0
+      ],
+      [
+       1310.0,
+       329.8
+      ],
+      [
+       1326.7,
+       333.7
+      ],
+      [
+       1343.3,
+       337.8
+      ],
+      [
+       1360.0,
+       342.0
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint sweep",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint sweep",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint sweep",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 0.5
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint sweep",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 22
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint sweep",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint sweep",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 70
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint sweep",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint stop 4",
+     "size": [
+      150,
+      150
+     ],
+     "position": [
+      1160,
+      470
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint stop 4",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint stop 4",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 8
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint stop 4",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 12
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint stop 4",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint stop 4",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 35
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint stop 4",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint stop 5",
+     "size": [
+      150,
+      150
+     ],
+     "position": [
+      1360,
+      470
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint stop 5",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint stop 5",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 8
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint stop 5",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 12
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint stop 5",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint stop 5",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 35
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint stop 5",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint ghost loupe",
+     "size": [
+      150,
+      150
+     ],
+     "position": [
+      960,
+      470
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint ghost loupe",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint ghost loupe",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 12
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint ghost loupe",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint ghost loupe",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint ghost loupe",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 80
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint ghost loupe",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5)) * (length(thisComp.layer(\"Loupe\").toComp([0, 0]), [960, 470]) < 40 ? 0 : 1)"
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint ghost forearm",
+     "vertices": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint ghost forearm",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint ghost forearm",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint ghost forearm",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint ghost forearm",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint ghost forearm",
+     "path": "contents/group/contents/path/path",
+     "expression": "createPath([fromComp(thisComp.layer(\"Upper arm\").toComp([0, -165.0])), fromComp([960, 545])], [], [], false)"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint ghost forearm",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint ghost forearm",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 55
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint ghost forearm",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Rail",
+     "size": [
+      1000,
+      6
+     ],
+     "position": [
+      960,
+      1072
+     ],
+     "fill": "#2a3240"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Base",
+     "size": [
+      240,
+      40
+     ],
+     "position": [
+      752,
+      1040
+     ],
+     "fill": "#c9ccd4"
+    }
+   }
+  ],
+  [
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Base joint",
+     "size": [
+      56,
+      56
+     ],
+     "position": [
+      752,
+      1010
+     ],
+     "fill": "#e9ebf0"
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Base joint"
+     ],
+     "parent": "Base",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Base joint",
+     "path": "transform/position",
+     "value": [
+      0,
+      -30
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Upper arm",
+     "size": [
+      34,
+      364
+     ],
+     "position": [
+      752,
+      1010
+     ],
+     "fill": "#e9ebf0"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/anchor",
+     "value": [
+      0,
+      165.0
+     ]
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Upper arm"
+     ],
+     "parent": "Base",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/position",
+     "value": [
+      0,
+      -30
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Elbow",
+     "size": [
+      46,
+      46
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "fill": "#e9ebf0"
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Elbow"
+     ],
+     "parent": "Upper arm",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Elbow",
+     "path": "transform/position",
+     "value": [
+      0,
+      -165.0
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Base",
+     "path": "transform/position",
+     "time": 0.2,
+     "value": [
+      752,
+      1040
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Base",
+     "path": "transform/position",
+     "time": 1.6,
+     "value": [
+      1052,
+      1040
+     ]
+    }
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Base",
+     "path": "transform/position",
+     "selectKeys": true,
+     "add": false
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Forearm",
+     "size": [
+      28,
+      318
+     ],
+     "position": [
+      634.2,
+      595.4
+     ],
+     "fill": "#c9ccd4"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/position",
+     "time": 0.2,
+     "value": [
+      634.23,
+      595.42
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/position",
+     "time": 1.6,
+     "value": [
+      934.23,
+      595.42
+     ]
+    }
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/position",
+     "selectKeys": true,
+     "add": false
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/rotation",
+     "time": 0.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/rotation",
+     "time": 0.0,
+     "value": -54.315
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/rotation",
+     "time": 1.8,
+     "value": 0.0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/rotation",
+     "time": 1.8,
+     "value": -54.315
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/rotation",
+     "time": 2.8,
+     "value": -49.07
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/rotation",
+     "time": 2.8,
+     "value": 74.983
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/rotation",
+     "time": 3.2,
+     "value": -49.07
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/rotation",
+     "time": 3.2,
+     "value": 74.983
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/rotation",
+     "time": 4.0,
+     "value": -27.664
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/rotation",
+     "time": 4.0,
+     "value": 74.182
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/rotation",
+     "time": 4.4,
+     "value": -27.664
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/rotation",
+     "time": 4.4,
+     "value": 74.182
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/rotation",
+     "time": 5.2,
+     "value": 2.757
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/rotation",
+     "time": 5.2,
+     "value": 51.483
+    }
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Upper arm",
+     "path": "transform/rotation",
+     "selectKeys": true,
+     "add": false
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Forearm",
+     "path": "transform/rotation",
+     "selectKeys": true,
+     "add": false
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Lens",
+     "size": [
+      130,
+      130
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "fill": "#9fd3ff"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Lens",
+     "path": "transform/opacity",
+     "value": 20
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Lens"
+     ],
+     "parent": "Forearm",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Lens",
+     "path": "transform/position",
+     "value": [
+      0,
+      -215.0
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Loupe",
+     "size": [
+      150,
+      150
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "stroke": "#e9ebf0",
+     "strokeWidth": 14
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Loupe",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Loupe"
+     ],
+     "parent": "Forearm",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Loupe",
+     "path": "transform/position",
+     "value": [
+      0,
+      -215.0
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint spin",
+     "size": [
+      430.0,
+      430.0
+     ],
+     "position": [
+      934.2,
+      595.4
+     ],
+     "stroke": "#F4F2EE",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint spin",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint spin",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 0.5
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint spin",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 16
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint spin",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint spin",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint spin",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 40
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint spin",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint freeze ring",
+     "size": [
+      120,
+      120
+     ],
+     "position": [
+      934.2,
+      595.4
+     ],
+     "stroke": "#FF5C38",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 1.79,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 1.95,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 2.3,
+     "value": 30
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 2.6,
+     "value": 90
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 3.4,
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint link",
+     "vertices": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 5
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint link",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint link",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint link",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint link",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 12
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint link",
+     "path": "contents/group/contents/path/path",
+     "expression": "createPath([fromComp(thisComp.layer(\"Forearm\").toComp([0, 145.0])), fromComp(thisComp.layer(\"Upper arm\").toComp([0, -165.0]))], [], [], false)"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint link",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint link",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 75
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint link",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint crosshair pulse",
+     "size": [
+      110,
+      110
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "stroke": "#FF5C38",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint crosshair pulse",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Hint crosshair pulse"
+     ],
+     "parent": "Upper arm",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint crosshair pulse",
+     "path": "transform/position",
+     "value": [
+      0,
+      -165.0
+     ]
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint crosshair pulse",
+     "path": "transform/rotation",
+     "expression": "-thisComp.layer(\"Upper arm\").transform.rotation"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crosshair pulse",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crosshair pulse",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 45
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint crosshair pulse",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint crosshair ring",
+     "size": [
+      64,
+      64
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "stroke": "#FF5C38",
+     "strokeWidth": 5
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint crosshair ring",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Hint crosshair ring"
+     ],
+     "parent": "Upper arm",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint crosshair ring",
+     "path": "transform/position",
+     "value": [
+      0,
+      -165.0
+     ]
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint crosshair ring",
+     "path": "transform/rotation",
+     "expression": "-thisComp.layer(\"Upper arm\").transform.rotation"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crosshair ring",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crosshair ring",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint crosshair ring",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Hint crosshair H",
+     "size": [
+      100,
+      4
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Hint crosshair H"
+     ],
+     "parent": "Upper arm",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint crosshair H",
+     "path": "transform/position",
+     "value": [
+      0,
+      -165.0
+     ]
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint crosshair H",
+     "path": "transform/rotation",
+     "expression": "-thisComp.layer(\"Upper arm\").transform.rotation"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crosshair H",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crosshair H",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint crosshair H",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Hint crosshair V",
+     "size": [
+      4,
+      100
+     ],
+     "position": [
+      0,
+      0
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Hint crosshair V"
+     ],
+     "parent": "Upper arm",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint crosshair V",
+     "path": "transform/position",
+     "value": [
+      0,
+      -165.0
+     ]
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint crosshair V",
+     "path": "transform/rotation",
+     "expression": "-thisComp.layer(\"Upper arm\").transform.rotation"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crosshair V",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crosshair V",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint crosshair V",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint crosshair pulse",
+     "path": "transform/scale",
+     "expression": "var k = 100 + 18 * Math.sin(time * 5); [k, k]"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "Reviews and fixes its own edit.",
+     "name": "Headline",
+     "position": [
+      960,
+      220
+     ],
+     "size": 76,
+     "font": "Space Grotesk",
+     "style": "Bold",
+     "fill": [
+      0.984313725490196,
+      0.9803921568627451,
+      0.9725490196078431
+     ],
+     "tracking": -10,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "BETTER RESULTS",
+     "name": "Pillar",
+     "position": [
+      960,
+      280
+     ],
+     "size": 26,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      1.0,
+      0.3607843137254902,
+      0.2196078431372549
+     ],
+     "tracking": 260,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "time": 6.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "time": 6.6,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "expression": "value * ((thisComp.layer(\"Tick 5\").transform.opacity.value > 50) ? 1 : 0)"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "time": 6.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "time": 6.6,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "expression": "value * ((thisComp.layer(\"Tick 5\").transform.opacity.value > 50) ? 1 : 0)"
+    }
+   }
+  ]
+ ]
+}

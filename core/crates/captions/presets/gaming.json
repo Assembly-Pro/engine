@@ -1,0 +1,23 @@
+{
+  "name": "Gaming",
+  "tags": ["techy", "bold", "gaming", "vertical", "landscape"],
+  "look": {
+    "background": false,
+    "font": "Space Mono",
+    "weight": 700,
+    "size": 64,
+    "case": "upper",
+    "color": "#39ff14",
+    "glow": {"radius": 14, "color": "#00aa55"},
+    "shadow_offset": [0, 3],
+    "shadow_blur": 6,
+    "shadow_color": "#000000cc",
+    "active": {"color": "#eaffe0", "glow": {"radius": 20, "color": "#39ff14"}},
+    "group": {"max_chars": 20, "lines": 2, "max_words": 4},
+    "animation": {"in": {"kind": "glitch-in", "unit": "word"}, "active": {"kind": "shake"}}
+  },
+  "variants": {
+    "purple": {"color": "#c77dff", "glow": {"color": "#7b2cbf"}, "active": {"color": "#f3e8ff", "glow": {"color": "#c77dff"}}},
+    "cyan": {"color": "#38e1ff", "glow": {"color": "#0077b6"}, "active": {"color": "#e0fbff", "glow": {"color": "#38e1ff"}}}
+  }
+}

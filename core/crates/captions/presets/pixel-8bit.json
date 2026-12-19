@@ -1,0 +1,17 @@
+{
+  "name": "Pixel 8-Bit",
+  "tags": ["retro", "playful", "gaming", "vertical", "landscape"],
+  "look": {
+    "background": false,
+    "font": "Press Start 2P",
+    "weight": 400,
+    "size": 42,
+    "case": "upper",
+    "line_spacing": 1.6,
+    "shadow_offset": [4, 4],
+    "shadow_color": "#000000",
+    "active": {"color": "#ffd400"},
+    "group": {"max_chars": 18, "lines": 2},
+    "animation": {"in": {"kind": "type-on", "unit": "letter"}, "active": {"kind": "bounce"}}
+  }
+}

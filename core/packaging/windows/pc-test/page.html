@@ -1,0 +1,10 @@
+<!doctype html>
+<html><body style="margin:0;background:#101820">
+<div id="t" style="position:absolute;left:100px;top:440px;font:bold 120px sans-serif;color:#fff">Replay test</div>
+<script>
+// PC test page for `assembly replay`: one text line sliding right over 2 s.
+const t = document.getElementById('t');
+function f(ts) { t.style.left = (100 + ((ts / 1000) % 2) * 400) + 'px'; requestAnimationFrame(f); }
+requestAnimationFrame(f);
+</script>
+</body></html>

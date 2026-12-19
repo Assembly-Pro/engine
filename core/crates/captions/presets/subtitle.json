@@ -1,0 +1,7 @@
+{
+  "name": "Subtitle",
+  "tags": ["calm", "serious", "documentary", "education", "landscape"],
+  "look": {
+    "group": {"max_chars": 42, "lines": 2}
+  }
+}

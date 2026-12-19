@@ -1,0 +1,7 @@
+asset: checker.png
+title: Four-colour quadrant test texture
+author: FilmCraft contributors
+source: Original work: generated test fixture (red/green/blue/white quadrants)
+license: CC0-1.0
+added: 2026-11-11
+notes: Orientation test for sandboxed texture loading (script-engine).

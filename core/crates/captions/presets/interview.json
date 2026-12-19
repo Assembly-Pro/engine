@@ -1,0 +1,15 @@
+{
+  "name": "Interview",
+  "tags": ["calm", "serious", "podcast", "documentary", "landscape"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "Inter",
+    "weight": 600,
+    "size": 50,
+    "group": {"max_chars": 40, "lines": 2},
+    "animation": {"in": {"kind": "fade-in", "unit": "caption"}}
+  }
+}

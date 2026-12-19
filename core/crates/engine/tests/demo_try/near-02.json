@@ -1,0 +1,23 @@
+{
+ "n": 2,
+ "note": "parented to Upper arm, but the anchor is still in the middle: the forearm follows, turning round its centre",
+ "commands": [
+  {
+   "id": "prop.toggleAnimation",
+   "params": {
+    "layer": "Forearm",
+    "path": "transform/position",
+    "value": false
+   }
+  },
+  {
+   "id": "layer.setParent",
+   "params": {
+    "layers": [
+     "Forearm"
+    ],
+    "parent": "Upper arm"
+   }
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Gradient Key Words",
+  "tags": ["bold", "dramatic", "business", "vertical"],
+  "look": {
+    "font": "Anton",
+    "weight": 400,
+    "size": 92,
+    "case": "upper",
+    "letter_spacing": 0.02,
+    "background": false,
+    "outline": 5,
+    "key": {"gradient": {"from": "#ffe259", "to": "#ff7a3d", "angle": 180}, "scale": 1.15},
+    "y": 0.62,
+    "animation": {"in": {"kind": "fade-in", "unit": "caption"}, "key": {"kind": "slam"}},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 4}
+  },
+  "variants": {
+    "cool": {"key": {"gradient": {"from": "#7af7ff", "to": "#3d7bff"}}}
+  }
+}

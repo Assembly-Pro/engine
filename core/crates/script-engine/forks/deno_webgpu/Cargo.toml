@@ -1,0 +1,36 @@
+# Copyright 2018-2026 the Deno authors. MIT license.
+# APPA fork of deno_webgpu 0.227.0 (deno commit fe7ed012, ext/webgpu), ported to wgpu 30.0.1.
+# See FORK.md for every change made against upstream.
+
+[package]
+name = "deno_webgpu"
+version = "0.227.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "WebGPU implementation for Deno (APPA fork on wgpu 30)"
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+wgpu-core = { version = "=30.0.1", features = ["trace", "replay", "serde", "strict_asserts", "wgsl", "gles"] }
+wgpu-types = { version = "=30.0.1", features = ["serde", "std"] }
+deno_core = { version = "0.413.0", default-features = false, features = ["reactor-tokio", "v8_use_custom_libcxx"] }
+deno_error = "=0.7.1"
+serde = { version = "1.0.149", features = ["derive"] }
+tokio = { version = "1.47.1", features = ["full"] }
+raw-window-handle = "0.6.0"
+thiserror = "2.0.12"
+indexmap = { version = "2", features = ["serde"] }
+serde_json = { version = "1.0.85", features = ["raw_value"] }
+deno_image = "0.36.0"
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+wgpu-core = { version = "=30.0.1", features = ["metal"] }
+
+[target.'cfg(windows)'.dependencies]
+wgpu-core = { version = "=30.0.1", features = ["dx12"] }
+
+[target.'cfg(any(windows, all(unix, not(target_os = "emscripten"))))'.dependencies]
+wgpu-core = { version = "=30.0.1", features = ["vulkan"] }

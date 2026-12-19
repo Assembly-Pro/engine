@@ -1,0 +1,35 @@
+{
+ "n": 9,
+ "title": "Three screens",
+ "task": "The badge is missing on all three screens. Fix it once, inside the card they share.",
+ "hints": [
+  "All three screens show one comp. Fix it inside and every screen changes.",
+  "Select any screen, Tools > Enter selected composition.",
+  "Turn on Badge (the eye), check it sits on the dashed slot, step back out."
+ ],
+ "check": {
+  "comp": "Card",
+  "screens": [
+   "Monitor",
+   "Post",
+   "Phone"
+  ],
+  "badge": "Badge",
+  "cardLayers": [
+   "Card face",
+   "Card header",
+   "Line 1",
+   "Line 2",
+   "Slot ring"
+  ],
+  "slot": [
+   960,
+   500
+  ],
+  "slotTolerance": 30,
+  "at": 6.0,
+  "minOpacity": 50,
+  "minSize": 55,
+  "maxSize": 220
+ }
+}

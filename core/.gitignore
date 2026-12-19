@@ -1,0 +1,15 @@
+*~
+plan/
+/target
+/dist
+/log
+.DS_Store
+.claude/worktrees/
+/target-spike
+/spike-out
+# Marketplace preview stills generated locally; never commit
+crates/ui-egui/src/workflows_preview/marketplace-local-stills.js
+crates/ui-egui/src/workflows_preview/marketplace-real-previews.js
+# Manim writes its renders and Python its bytecode next to the capture fixtures when the test runs
+__pycache__/
+tools/capture/test/fixtures/manim/media/

@@ -1,0 +1,8 @@
+asset:        Bangers-Regular.ttf
+title:        Bangers Regular (bundled font library)
+author:       The Bangers Project Authors (Vernon Adams)
+source:       https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/bangers/Bangers-Regular.ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-Bangers.txt
+added:        2026-11-20 by Claude (agent) for Assembly Pro
+notes:        Unmodified font file. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: comic display, captions.

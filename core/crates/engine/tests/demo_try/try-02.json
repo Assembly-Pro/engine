@@ -1,0 +1,44 @@
+{
+ "n": 2,
+ "commands": [
+  {
+   "id": "prop.toggleAnimation",
+   "params": {
+    "layer": "Forearm",
+    "path": "transform/position",
+    "value": false
+   }
+  },
+  {
+   "id": "layer.setParent",
+   "params": {
+    "layers": [
+     "Forearm"
+    ],
+    "parent": "Upper arm"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Forearm",
+    "path": "transform/anchor",
+    "value": [
+     0,
+     145
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Forearm",
+    "path": "transform/position",
+    "value": [
+     0,
+     -165
+    ]
+   }
+  }
+ ]
+}

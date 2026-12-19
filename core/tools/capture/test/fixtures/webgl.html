@@ -1,0 +1,19 @@
+<!doctype html><html><head><style>html,body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="gl"></canvas><script>
+// The shape of a three.js page without three.js: a transparent WebGL canvas at twice the CSS size
+// (setPixelRatio(2)), one square placed by the clock (performance.now) and one moved a step per frame.
+const c = document.getElementById('gl');
+c.width = innerWidth * 2; c.height = innerHeight * 2;
+const gl = c.getContext('webgl', { alpha: true, antialias: false });
+gl.enable(gl.SCISSOR_TEST);
+let step = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  const t = performance.now() / 1000;
+  gl.scissor(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.scissor(Math.round(t * 200), 0, 20, 20); gl.clearColor(1, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.scissor(step * 4, c.height - 20, 20, 20); gl.clearColor(0, 0, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  step++;
+}
+animate();
+</script></body></html>

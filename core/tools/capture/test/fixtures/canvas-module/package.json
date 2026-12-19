@@ -1,0 +1,1 @@
+{ "name": "canvas-module-fixture", "private": true, "dependencies": { "@napi-rs/canvas": "*" } }

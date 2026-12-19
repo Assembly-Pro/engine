@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DNA Double Helix</title>
+<style>* { margin: 0; padding: 0; } body { background: radial-gradient(circle at center, #0f2027, #000); overflow: hidden; } canvas { display: block; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 22);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(devicePixelRatio);
+document.body.appendChild(renderer.domElement);
+
+const helix = new THREE.Group();
+scene.add(helix);
+const PAIRS = 40, HEIGHT = 30, TURNS = 3, RADIUS = 3;
+const colorsA = [0xff6b6b, 0x4ecdc4], colorsB = [0xffe66d, 0x5f27cd];
+const sphereGeo = new THREE.SphereGeometry(0.35, 24, 24);
+const rungGeo = new THREE.CylinderGeometry(0.08, 0.08, 1, 8);
+
+for (let i = 0; i < PAIRS; i++) {
+  const t = i / PAIRS;
+  const angle = t * TURNS * Math.PI * 2;
+  const y = (t - 0.5) * HEIGHT;
+  const a = new THREE.Vector3(Math.cos(angle) * RADIUS, y, Math.sin(angle) * RADIUS);
+  const b = new THREE.Vector3(Math.cos(angle + Math.PI) * RADIUS, y, Math.sin(angle + Math.PI) * RADIUS);
+  const sa = new THREE.Mesh(sphereGeo, new THREE.MeshPhongMaterial({ color: colorsA[i % 2], shininess: 80 }));
+  sa.position.copy(a); helix.add(sa);
+  const sb = new THREE.Mesh(sphereGeo, new THREE.MeshPhongMaterial({ color: colorsB[i % 2], shininess: 80 }));
+  sb.position.copy(b); helix.add(sb);
+  const rung = new THREE.Mesh(rungGeo, new THREE.MeshPhongMaterial({ color: 0xcccccc }));
+  rung.position.copy(a).add(b).multiplyScalar(0.5);
+  rung.scale.y = a.distanceTo(b);
+  rung.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+  helix.add(rung);
+}
+helix.rotation.z = 0.35;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+const dl = new THREE.DirectionalLight(0xffffff, 1.5); dl.position.set(5, 10, 7); scene.add(dl);
+
+function animate(time) {
+  requestAnimationFrame(animate);
+  const t = time * 0.001;
+  helix.rotation.y = t * 0.5;
+  helix.position.y = Math.sin(t) * 0.5;
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

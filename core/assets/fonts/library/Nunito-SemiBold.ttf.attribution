@@ -1,0 +1,8 @@
+asset:        Nunito-SemiBold.ttf
+title:        Nunito SemiBold (bundled font library)
+author:       The Nunito Project Authors (Vernon Adams, Jacques Le Bailly)
+source:       https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/nunito/Nunito[wght].ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-Nunito.txt
+added:        2026-11-19 by Claude (agent) for Assembly Pro
+notes:        Static instance (wght=600) cut from the variable source with fontTools varLib.instancer (assets/fonts/library/build.py); outlines unchanged. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: rounded sans.

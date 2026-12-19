@@ -1,0 +1,1321 @@
+{
+ "n": 10,
+ "name": "Squeeze",
+ "duration": 2.0,
+ "seconds": 1.5,
+ "commands": [
+  {
+   "id": "layer.newSolid",
+   "params": {
+    "name": "Bg",
+    "color": "#000000"
+   }
+  },
+  {
+   "id": "effect.apply",
+   "params": {
+    "effect": "Gradient Ramp",
+    "layers": [
+     "Bg"
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/startColor",
+    "value": [
+     0.106,
+     0.102,
+     0.141,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/endColor",
+    "value": [
+     0.051,
+     0.051,
+     0.059,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/start",
+    "value": [
+     960,
+     0
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/end",
+    "value": [
+     960,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket L",
+    "size": [
+     30,
+     330
+    ],
+    "position": [
+     810,
+     430
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     170,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L",
+    "path": "transform/position",
+    "time": 1.5,
+    "value": [
+     810,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket L",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket L top",
+    "size": [
+     75,
+     30
+    ],
+    "position": [
+     832.5,
+     280.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L top",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     192.5,
+     280.0
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L top",
+    "path": "transform/position",
+    "time": 1.5,
+    "value": [
+     832.5,
+     280.0
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket L top",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket L bottom",
+    "size": [
+     75,
+     30
+    ],
+    "position": [
+     832.5,
+     580.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L bottom",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     192.5,
+     580.0
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L bottom",
+    "path": "transform/position",
+    "time": 1.5,
+    "value": [
+     832.5,
+     580.0
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket L bottom",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket R",
+    "size": [
+     30,
+     330
+    ],
+    "position": [
+     1110,
+     430
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1750,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R",
+    "path": "transform/position",
+    "time": 1.5,
+    "value": [
+     1110,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket R",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket R top",
+    "size": [
+     75,
+     30
+    ],
+    "position": [
+     1087.5,
+     280.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R top",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1727.5,
+     280.0
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R top",
+    "path": "transform/position",
+    "time": 1.5,
+    "value": [
+     1087.5,
+     280.0
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket R top",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket R bottom",
+    "size": [
+     75,
+     30
+    ],
+    "position": [
+     1087.5,
+     580.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R bottom",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1727.5,
+     580.0
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R bottom",
+    "path": "transform/position",
+    "time": 1.5,
+    "value": [
+     1087.5,
+     580.0
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket R bottom",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 1",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     784,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 1",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 2",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     828,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 2",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 3",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     872,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 3",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 4",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     916,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 4",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 5",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     960,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 5",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 6",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1004,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 6",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 7",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1048,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 7",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 8",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1092,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 8",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 9",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1136,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 9",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 1",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     784,
+     1030
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 1",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     960,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Light 1",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 1",
+    "path": "transform/scale",
+    "time": 0.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 1",
+    "path": "transform/scale",
+    "time": 1.4,
+    "value": [
+     545,
+     545
+    ]
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Light 1",
+    "path": "transform/opacity",
+    "expression": "time < 1.4 ? value : value * Math.max(0, 1 - (time - 1.4) / 0.3)"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 2",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     828,
+     1030
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 2",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     960,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Light 2",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 2",
+    "path": "transform/scale",
+    "time": 0.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 2",
+    "path": "transform/scale",
+    "time": 1.4,
+    "value": [
+     545,
+     545
+    ]
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Light 2",
+    "path": "transform/opacity",
+    "expression": "time < 1.4 ? value : value * Math.max(0, 1 - (time - 1.4) / 0.3)"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 3",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     872,
+     1030
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 3",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     960,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Light 3",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 3",
+    "path": "transform/scale",
+    "time": 0.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 3",
+    "path": "transform/scale",
+    "time": 1.4,
+    "value": [
+     545,
+     545
+    ]
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Light 3",
+    "path": "transform/opacity",
+    "expression": "time < 1.4 ? value : value * Math.max(0, 1 - (time - 1.4) / 0.3)"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 4",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     916,
+     1030
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 4",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     960,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Light 4",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 4",
+    "path": "transform/scale",
+    "time": 0.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 4",
+    "path": "transform/scale",
+    "time": 1.4,
+    "value": [
+     545,
+     545
+    ]
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Light 4",
+    "path": "transform/opacity",
+    "expression": "time < 1.4 ? value : value * Math.max(0, 1 - (time - 1.4) / 0.3)"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 5",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     960,
+     1030
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 5",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     960,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Light 5",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 5",
+    "path": "transform/scale",
+    "time": 0.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 5",
+    "path": "transform/scale",
+    "time": 1.4,
+    "value": [
+     545,
+     545
+    ]
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Light 5",
+    "path": "transform/opacity",
+    "expression": "time < 1.4 ? value : value * Math.max(0, 1 - (time - 1.4) / 0.3)"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 6",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1004,
+     1030
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 6",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     960,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Light 6",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 6",
+    "path": "transform/scale",
+    "time": 0.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 6",
+    "path": "transform/scale",
+    "time": 1.4,
+    "value": [
+     545,
+     545
+    ]
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Light 6",
+    "path": "transform/opacity",
+    "expression": "time < 1.4 ? value : value * Math.max(0, 1 - (time - 1.4) / 0.3)"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 7",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1048,
+     1030
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 7",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     960,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Light 7",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 7",
+    "path": "transform/scale",
+    "time": 0.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 7",
+    "path": "transform/scale",
+    "time": 1.4,
+    "value": [
+     545,
+     545
+    ]
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Light 7",
+    "path": "transform/opacity",
+    "expression": "time < 1.4 ? value : value * Math.max(0, 1 - (time - 1.4) / 0.3)"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 8",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1092,
+     1030
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 8",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     960,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Light 8",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 8",
+    "path": "transform/scale",
+    "time": 0.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 8",
+    "path": "transform/scale",
+    "time": 1.4,
+    "value": [
+     545,
+     545
+    ]
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Light 8",
+    "path": "transform/opacity",
+    "expression": "time < 1.4 ? value : value * Math.max(0, 1 - (time - 1.4) / 0.3)"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 9",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1136,
+     1030
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 9",
+    "path": "transform/position",
+    "time": 1.4,
+    "value": [
+     960,
+     430
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Light 9",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 9",
+    "path": "transform/scale",
+    "time": 0.5,
+    "value": [
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Light 9",
+    "path": "transform/scale",
+    "time": 1.4,
+    "value": [
+     545,
+     545
+    ]
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Light 9",
+    "path": "transform/opacity",
+    "expression": "time < 1.4 ? value : value * Math.max(0, 1 - (time - 1.4) / 0.3)"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Mark",
+    "size": [
+     120,
+     120
+    ],
+    "position": [
+     960,
+     430
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Mark",
+    "path": "transform/opacity",
+    "time": 1.4,
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Mark",
+    "path": "transform/opacity",
+    "time": 1.7,
+    "value": 100
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Mark",
+    "path": "transform/opacity",
+    "expression": "var on = 0;\nfor (var i = 1; i <= 9; i++) {\n  if (thisComp.layer(\"Light \" + i).transform.opacity.valueAtTime(0) > 50) on++;\n}\non == 9 ? value : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Mark outline",
+    "size": [
+     120,
+     120
+    ],
+    "position": [
+     960,
+     430
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 3
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Mark outline",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Mark outline",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Mark outline",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Mark outline",
+    "path": "transform/opacity",
+    "time": 1.4,
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Mark outline",
+    "path": "transform/opacity",
+    "time": 1.7,
+    "value": 70
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Mark outline",
+    "path": "transform/opacity",
+    "expression": "var on = 0;\nfor (var i = 1; i <= 9; i++) {\n  if (thisComp.layer(\"Light \" + i).transform.opacity.valueAtTime(0) > 50) on++;\n}\non == 9 ? 0 : value"
+   }
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "footage-to-rough-cut",
+  "name": "Footage to rough cut",
+  "nodes": [
+    {
+      "id": "footage",
+      "type": "footage.log",
+      "type_version": "1",
+      "settings": {
+        "folder": "",
+        "analysis_dir": ""
+      },
+      "skills": []
+    },
+    {
+      "id": "pick",
+      "type": "moments.pick",
+      "type_version": "1",
+      "settings": {
+        "format": "interview",
+        "brief": "",
+        "target_seconds": 210,
+        "path": ""
+      },
+      "skills": []
+    },
+    {
+      "id": "project",
+      "type": "project.context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "plan",
+      "type": "assemble.sequence",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "review",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "footage",
+        "port": "footage_log"
+      },
+      "to": {
+        "node": "pick",
+        "port": "footage_log"
+      }
+    },
+    {
+      "from": {
+        "node": "footage",
+        "port": "sync_map"
+      },
+      "to": {
+        "node": "plan",
+        "port": "sync_map"
+      }
+    },
+    {
+      "from": {
+        "node": "pick",
+        "port": "paper_edit"
+      },
+      "to": {
+        "node": "plan",
+        "port": "paper_edit"
+      }
+    },
+    {
+      "from": {
+        "node": "project",
+        "port": "project"
+      },
+      "to": {
+        "node": "plan",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "plan",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply",
+        "port": "reviewed"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "rough_cut",
+      "node": "apply",
+      "port": "result"
+    }
+  ],
+  "layout": {
+    "positions": {
+      "footage": {
+        "x": 40,
+        "y": 80
+      },
+      "pick": {
+        "x": 280,
+        "y": 80
+      },
+      "project": {
+        "x": 280,
+        "y": 240
+      },
+      "plan": {
+        "x": 520,
+        "y": 80
+      },
+      "review": {
+        "x": 760,
+        "y": 80
+      },
+      "apply": {
+        "x": 1000,
+        "y": 80
+      }
+    }
+  },
+  "groups": [
+    {
+      "id": "pick",
+      "name": "Pick moments",
+      "kind": "director",
+      "nodes": [
+        "pick"
+      ],
+      "root": "pick"
+    },
+    {
+      "id": "assemble",
+      "name": "Assemble",
+      "kind": "stage",
+      "nodes": [
+        "plan",
+        "review",
+        "apply"
+      ],
+      "root": "plan"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Comic SFX",
+  "tags": ["playful", "bold", "comedy", "kids", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Bangers",
+    "weight": 400,
+    "size": 112,
+    "case": "upper",
+    "letter_spacing": 0.03,
+    "gradient": {"from": "#fff35c", "to": "#ff8a00", "angle": 180},
+    "outline": 7,
+    "outline_color": "#111111",
+    "shadow_offset": [6, 6],
+    "shadow_color": "#111111",
+    "group": {"max_chars": 12, "lines": 2, "max_words": 2},
+    "animation": {"in": {"kind": "pop-in", "unit": "word"}, "key": {"kind": "shake"}}
+  }
+}

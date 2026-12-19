@@ -1,0 +1,24 @@
+{
+ "n": 4,
+ "note": "The user's own title, cream, sized to the frame",
+ "commands": [
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "Best bits",
+    "position": [
+     1400,
+     598
+    ],
+    "size": 110,
+    "font": "Space Grotesk",
+    "style": "Bold",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ]
+   }
+  }
+ ]
+}

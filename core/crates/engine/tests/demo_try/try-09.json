@@ -1,0 +1,23 @@
+{
+ "n": 9,
+ "note": "commands is an array of batches; compPaths[i] is the podcast.graphic.command compPath for batch i (root-to-child layer ids: Monitor=842, the Card instance on the left screen; deterministic for a fresh scene build). [] = top level.",
+ "compPaths": [
+  [
+   842
+  ]
+ ],
+ "commands": [
+  [
+   {
+    "id": "layer.setSwitch",
+    "params": {
+     "layers": [
+      "Badge"
+     ],
+     "switch": "video",
+     "value": true
+    }
+   }
+  ]
+ ]
+}

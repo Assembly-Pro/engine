@@ -1,0 +1,17 @@
+{
+  "name": "Redacted",
+  "tags": ["dramatic", "serious", "news", "documentary", "vertical", "landscape"],
+  "look": {
+    "font": "Space Mono",
+    "weight": 700,
+    "size": 54,
+    "case": "upper",
+    "background": false,
+    "shadow_offset": [0, 2],
+    "shadow_blur": 6,
+    "shadow_color": "#000000b3",
+    "upcoming": {"color": "#2b2b2b", "bg": {"color": "#2b2b2b", "pad": [0.06, 0.06]}},
+    "active": {"color": "#111111", "bg": {"color": "#ffffff", "pad": [0.06, 0.06]}},
+    "group": {"max_chars": 20, "lines": 2, "max_words": 5}
+  }
+}

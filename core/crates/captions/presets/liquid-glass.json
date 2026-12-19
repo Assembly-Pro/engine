@@ -1,0 +1,21 @@
+{
+  "name": "Liquid Glass",
+  "tags": ["calm", "techy", "lifestyle", "vertical"],
+  "look": {
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "TikTok Sans",
+    "weight": 700,
+    "size": 58,
+    "background_mode": "block",
+    "background_color": "#ffffff38",
+    "background_radius": 0.5,
+    "background_pad": [0.6, 0.18],
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "blur-in", "unit": "caption"}, "out": {"kind": "blur-out"}}
+  },
+  "variants": {
+    "dark": {"background_color": "#00000059"}
+  }
+}

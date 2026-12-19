@@ -1,0 +1,8 @@
+asset:        space-mono-700.ttf
+title:        Original Assembly Pro panel font
+author:       Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
+source:       https://cdn.jsdelivr.net/fontsource/fonts/space-mono@latest/latin-700-normal.woff2
+license:      OFL-1.1
+license-file: crates/ui-egui/src/web_panel/assets/fonts/spacemono-OFL.txt
+added:        2026-10-07 by Codex for Assembly Pro
+notes:        Lossless WOFF2-to-SFNT decompression of the original bundled panel font using fontTools; glyph design/name unchanged. Source SHA256 2d46bd159b53f55c41167a4f1540a074649464194fd1e416f5b4694a6c0f282c.

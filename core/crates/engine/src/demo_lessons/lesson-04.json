@@ -1,0 +1,25 @@
+{
+ "n": 4,
+ "title": "The prompt",
+ "task": "Give the preview card a title: type your own words into the dashed frame and make them read on the card.",
+ "hints": [
+  "The card is waiting for a title. Anything you type works.",
+  "Press T, click inside the dashed frame and type. Size and colour are in Window > Properties.",
+  "Font Size about 110, Fill cream, then drag it to sit in the frame."
+ ],
+ "check": {
+  "card": "Card",
+  "at": 8.0,
+  "frame": [
+   1400,
+   560
+  ],
+  "frameWidth": 680,
+  "maxOffset": 80,
+  "minWidth": 0.5,
+  "minOpacity": 50,
+  "placeholder": "YOUR TITLE",
+  "minContrast": 3.0,
+  "minStroke": 4
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Dim Karaoke",
+  "tags": ["calm", "podcast", "education", "landscape", "vertical"],
+  "look": {
+    "font": "Poppins",
+    "weight": 700,
+    "size": 62,
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b0",
+    "upcoming": {"opacity": 0.45},
+    "active": {"scale": 1.05},
+    "group": {"max_chars": 28, "lines": 2}
+  },
+  "variants": {
+    "warm": {"active": {"color": "#ffcf70"}}
+  }
+}

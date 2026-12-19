@@ -1,0 +1,6 @@
+asset: crates/html/vendor/blitz/packages/blitz-dom/assets/moz-bullet-font.otf
+title: Mozilla Bullet (list-marker glyphs)
+author: Mozilla
+source: DioxusLabs/blitz aae6e816, packages/blitz-dom/assets (from Mozilla Firefox), unmodified; compiled into the no-browser page renderer for list bullets
+license: MPL-2.0
+added: 2026-12-02

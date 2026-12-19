@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hardened-runtime entitlements for appa-scene-helper only (the app's own stay empty, see
+     entitlements.plist). The helper hosts V8, which compiles JavaScript to machine code at run
+     time: allow-jit lets it map MAP_JIT memory. Nothing else: no unsigned code, no library
+     validation exception, no sandbox (the helper reads the clip script and assets by path). -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+</dict>
+</plist>

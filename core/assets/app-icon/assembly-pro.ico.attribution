@@ -1,0 +1,8 @@
+asset:        assembly-pro.ico
+title:        Assembly Pro app icon, Windows .ico (16-256 px)
+author:       Assembly Pro
+source:       original Assembly Pro brand mark, website/site/favicon.svg
+license:      Assembly Pro first-party brand asset; owner-authorized for Assembly Pro product use, not relicensed
+license-file: none
+added:        2026-11-21 by Claude (agent) for Assembly Pro
+notes:        assembly-pro-512.png resized with sips to 16, 24, 32, 48, 64, 128 and 256 px and packed by cargo xtask ico. Used by the Windows installer (Start menu shortcut, Apps list) and the filmcraft.exe icon resource.

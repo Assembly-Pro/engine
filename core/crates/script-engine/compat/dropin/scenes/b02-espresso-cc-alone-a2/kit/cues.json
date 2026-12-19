@@ -1,0 +1,71 @@
+{
+ "voice": "macOS say -v Samantha -r 185",
+ "sample_rate": 48000,
+ "gap_between_lines_s": 0.25,
+ "duration_s": 27.276,
+ "cues": [
+  {
+   "id": "hook",
+   "start_s": 0.0,
+   "end_s": 3.807,
+   "line": "This is what happens inside an espresso machine the moment you press the button.",
+   "must_show": "Hero shot of the machine on the counter; a finger/press on the brew button at the cue."
+  },
+  {
+   "id": "pump",
+   "start_s": 4.057,
+   "end_s": 6.11,
+   "line": "A pump pulls cold water from the tank,",
+   "must_show": "Cutaway: water visibly moves from the tank toward the pump."
+  },
+  {
+   "id": "boiler",
+   "start_s": 6.36,
+   "end_s": 9.468,
+   "line": "and forces it into a boiler heated to ninety-three degrees.",
+   "must_show": "Water enters the boiler; boiler reads as hot (glow/heat)."
+  },
+  {
+   "id": "pressure",
+   "start_s": 9.718,
+   "end_s": 13.665,
+   "line": "Then the pressure climbs to nine bars. That's nine times the air around you.",
+   "must_show": "Pressure gauge needle rises to 9 bar."
+  },
+  {
+   "id": "puck",
+   "start_s": 13.915,
+   "end_s": 16.9,
+   "line": "The hot water slams into a puck of tightly packed coffee,",
+   "must_show": "Water hits the coffee puck in the portafilter (cutaway)."
+  },
+  {
+   "id": "extract",
+   "start_s": 17.15,
+   "end_s": 19.639,
+   "line": "squeezing through it for about twenty-five seconds,",
+   "must_show": "Water percolates through the puck."
+  },
+  {
+   "id": "crema",
+   "start_s": 19.889,
+   "end_s": 22.824,
+   "line": "pulling out the oils and sugars that become the golden crema.",
+   "must_show": "Golden crema forms / is visible."
+  },
+  {
+   "id": "pour",
+   "start_s": 23.074,
+   "end_s": 25.235,
+   "line": "Two thin streams drip into the cup below.",
+   "must_show": "Two streams flow from the spouts into the cup."
+  },
+  {
+   "id": "end",
+   "start_s": 25.485,
+   "end_s": 27.026,
+   "line": "And that's your shot of espresso.",
+   "must_show": "Final hero shot: full cup on the counter."
+  }
+ ]
+}

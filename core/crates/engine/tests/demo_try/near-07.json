@@ -1,0 +1,24 @@
+{
+ "n": 7,
+ "note": "the leak in Screen, but the glow only comes back to 0.3",
+ "commands": [
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Sign",
+    "path": "effects/#1/intensity",
+    "time": 3.0,
+    "value": 0.3
+   }
+  },
+  {
+   "id": "layer.setBlendMode",
+   "params": {
+    "layers": [
+     "Leak"
+    ],
+    "mode": "Screen"
+   }
+  }
+ ]
+}

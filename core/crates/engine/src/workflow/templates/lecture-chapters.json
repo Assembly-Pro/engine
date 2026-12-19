@@ -1,0 +1,138 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "lecture-chapters",
+  "name": "Full chapter cards",
+  "nodes": [
+    {
+      "id": "project",
+      "type": "project.context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "chapter-scenes",
+      "type": "artifact.supplied",
+      "type_version": "1",
+      "settings": {
+        "path": "",
+        "contract": "scene-bundle"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-chapters-artifact",
+      "type": "review.artifact",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "plan-chapters",
+      "type": "lecture.chapters.plan",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "review-chapters",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply-chapters",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "chapters-context",
+      "type": "native.result_context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "project",
+        "port": "project"
+      },
+      "to": {
+        "node": "plan-chapters",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "chapter-scenes",
+        "port": "artifact"
+      },
+      "to": {
+        "node": "review-chapters-artifact",
+        "port": "artifact"
+      }
+    },
+    {
+      "from": {
+        "node": "review-chapters-artifact",
+        "port": "approved"
+      },
+      "to": {
+        "node": "plan-chapters",
+        "port": "authored"
+      }
+    },
+    {
+      "from": {
+        "node": "plan-chapters",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review-chapters",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review-chapters",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply-chapters",
+        "port": "reviewed"
+      }
+    },
+    {
+      "from": {
+        "node": "apply-chapters",
+        "port": "result"
+      },
+      "to": {
+        "node": "chapters-context",
+        "port": "result"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "editable_chapter_cards",
+      "node": "apply-chapters",
+      "port": "result"
+    },
+    {
+      "name": "updated_lecture",
+      "node": "chapters-context",
+      "port": "project"
+    }
+  ],
+  "layout": {
+    "positions": {}
+  },
+  "skills": {}
+}

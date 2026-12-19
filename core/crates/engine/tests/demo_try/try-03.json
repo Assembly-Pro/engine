@@ -1,0 +1,37 @@
+{
+ "n": 3,
+ "commands": [
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Workflow line",
+    "path": "contents/trim/end",
+    "time": 6.0,
+    "value": 100
+   }
+  },
+  {
+   "id": "layer.select",
+   "params": {
+    "layers": []
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "size": [
+     176,
+     92
+    ],
+    "position": [
+     1104,
+     562
+    ],
+    "fill": "#22304a",
+    "stroke": "#FBFAF8",
+    "strokeWidth": 4
+   }
+  }
+ ]
+}

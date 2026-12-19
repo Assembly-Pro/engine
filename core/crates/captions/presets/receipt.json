@@ -1,0 +1,17 @@
+{
+  "name": "Receipt",
+  "tags": ["retro", "playful", "food", "lifestyle", "vertical"],
+  "look": {
+    "font": "Space Mono",
+    "weight": 700,
+    "size": 46,
+    "case": "upper",
+    "color": "#1a1a1a",
+    "background_mode": "block",
+    "background_color": "#f7f4ec",
+    "background_pad": [0.6, 0.35],
+    "line_spacing": 1.35,
+    "group": {"max_chars": 20, "lines": 3},
+    "animation": {"in": {"kind": "type-on", "unit": "letter"}}
+  }
+}

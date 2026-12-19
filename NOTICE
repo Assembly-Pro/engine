@@ -1,0 +1,30 @@
+Assembly Pro Engine
+Copyright (c) 2026 the Assembly Pro contributors.
+Licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). See LICENSE.
+With an additional permission for plug-ins (AGPL section 7): see LICENSE-PLUGIN-EXCEPTION.
+
+The project file format specification (core/docs/format/) is licensed separately under the Apache
+License, Version 2.0, so anyone may implement the format (core/docs/format/LICENSE).
+
+Contributions are submitted under MIT OR Apache-2.0 (see CONTRIBUTING.md).
+
+This repository combines two projects, each with its own NOTICE and ATTRIBUTION.md:
+
+  core/    based on FilmCraft
+           Copyright (c) 2026 ArtCraft Team and the FilmCraft contributors.
+           See core/NOTICE and core/ATTRIBUTION.md.
+  motion/  based on EffectCraft
+           Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors.
+           See motion/NOTICE and motion/ATTRIBUTION.md.
+
+FilmCraft and EffectCraft are open-source projects by the ArtCraft Team and their contributors,
+licensed under the MIT License or the Apache License, Version 2.0, at your option. Their license
+texts and copyright notices are kept unchanged in LICENSE-MIT-upstream and LICENSE-APACHE-upstream
+(and in core/ and motion/). The upstream code stays available under MIT OR Apache-2.0 at its origin;
+the changes and additions made in this repository are copyright (c) 2026 the Assembly Pro
+contributors and are released here under AGPL-3.0-only. Assembly Pro Engine is an independent
+project and is not affiliated with or endorsed by the ArtCraft Team, and it contains none of their
+trademarks or logos.
+
+Third-party material (fonts, icons, sample frames, vendored code) keeps its own licenses, listed in
+core/NOTICE, motion/NOTICE and the two ATTRIBUTION.md files.

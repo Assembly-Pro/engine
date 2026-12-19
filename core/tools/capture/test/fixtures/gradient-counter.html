@@ -1,0 +1,4 @@
+<!doctype html><html><body style="margin:0;background:#111">
+<div style="position:absolute;left:40px;top:100px"><span id="n" style="display:inline-block;font:900 120px sans-serif;background:linear-gradient(90deg,#ff0,#f0f);-webkit-background-clip:text;background-clip:text;color:transparent">0</span></div>
+<script>const s=performance.now();function f(t){const k=Math.min(1,(t-s)/800);document.getElementById('n').textContent=Math.round(25000*k).toLocaleString('en-US');requestAnimationFrame(f)}requestAnimationFrame(f)</script>
+</body></html>

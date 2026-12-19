@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Twisting Tower</title>
+<style>body { margin: 0; overflow: hidden; background: #222; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x222222);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 2, 10);
+camera.lookAt(0, 1, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const uniforms = { uTime: { value: 0 } };
+const material = new THREE.MeshStandardMaterial({ color: 0xffa94d, roughness: 0.3, metalness: 0.2 });
+material.onBeforeCompile = (shader) => {
+  shader.uniforms.uTime = uniforms.uTime;
+  shader.vertexShader = 'uniform float uTime;\n' + shader.vertexShader;
+  shader.vertexShader = shader.vertexShader.replace(
+    '#include <begin_vertex>',
+    `#include <begin_vertex>
+     float angle = sin(uTime) * position.y * 0.5;
+     float c = cos(angle), s = sin(angle);
+     transformed.xz = mat2(c, -s, s, c) * transformed.xz;`
+  );
+};
+const tower = new THREE.Mesh(new THREE.BoxGeometry(1.5, 5, 1.5, 8, 64, 8), material);
+tower.position.y = 1;
+scene.add(tower);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+const key = new THREE.DirectionalLight(0xffffff, 2);
+key.position.set(4, 6, 5);
+scene.add(key);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  uniforms.uTime.value = clock.getElapsedTime() * 1.5;
+  tower.rotation.y = clock.getElapsedTime() * 0.3;
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

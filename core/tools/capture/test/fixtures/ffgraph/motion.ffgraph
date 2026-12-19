@@ -1,0 +1,5 @@
+color=c=0x101820:s=320x180:r=10:d=1,
+sendcmd=f=boxes.cmd,
+drawbox@grow=x=20:y=120:w=2:h=10:color=0xFF6A3D:t=fill,
+drawbox=x=0:y=0:w=320:h=180:color=white@0.5:t=4:enable='gte(t,0.5)',
+drawtext=text='Hello':fontsize=24:fontcolor=white:x=(w-tw)/2:y='40+20*(1-clip(t/0.5\,0\,1))':alpha='clip(t/0.5,0,1)'

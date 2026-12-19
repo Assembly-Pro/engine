@@ -1,0 +1,12 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "northwind-cuts",
+  "name": "Northwind · saved cuts",
+  "nodes": [],
+  "edges": [],
+  "outputs": [],
+  "layout": {
+    "positions": {}
+  }
+}

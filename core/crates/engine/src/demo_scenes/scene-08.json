@@ -1,0 +1,2042 @@
+{
+ "n": 8,
+ "name": "Dot ring",
+ "duration": 9,
+ "commands": [
+  [
+   {
+    "id": "layer.newSolid",
+    "params": {
+     "name": "Background",
+     "color": "#000000"
+    }
+   },
+   {
+    "id": "effect.apply",
+    "params": {
+     "effect": "Gradient Ramp",
+     "layers": [
+      "Background"
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Background",
+     "path": "effects/#1/startColor",
+     "value": [
+      0.102,
+      0.0824,
+      0.1569,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Background",
+     "path": "effects/#1/endColor",
+     "value": [
+      0.051,
+      0.051,
+      0.0588,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Background",
+     "path": "effects/#1/start",
+     "value": [
+      960,
+      0
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Background",
+     "path": "effects/#1/end",
+     "value": [
+      960,
+      1080
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Ring glow",
+     "size": [
+      640,
+      640
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Ring glow",
+     "path": "transform/opacity",
+     "value": 3
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "OPEN AND",
+     "name": "Center 1",
+     "position": [
+      960,
+      628
+     ],
+     "size": 48,
+     "font": "Space Grotesk",
+     "style": "Bold",
+     "fill": [
+      0.9843,
+      0.9804,
+      0.9725
+     ],
+     "tracking": 60,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "CHANGE",
+     "name": "Center 2",
+     "position": [
+      960,
+      682
+     ],
+     "size": 48,
+     "font": "Space Grotesk",
+     "style": "Bold",
+     "fill": [
+      0.4863,
+      0.8784,
+      0.7647
+     ],
+     "tracking": 60,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 1",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 1",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 2",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 2",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 3",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 3",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 4",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 4",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 5",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 5",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 6",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 6",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 7",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 7",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 8",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 8",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 9",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 9",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 10",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 10",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 11",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 11",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 12",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 12",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 13",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 13",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 14",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 14",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 15",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 15",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 16",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 16",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 17",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 17",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 18",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Dot 18",
+     "path": "transform/position",
+     "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 19",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 19",
+     "path": "transform/position",
+     "time": 0.0,
+     "value": [
+      960.0,
+      640.0
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 19",
+     "path": "transform/position",
+     "time": 0.3,
+     "value": [
+      961.1,
+      609.1
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 19",
+     "path": "transform/position",
+     "time": 0.6,
+     "value": [
+      970.8,
+      490.7
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 19",
+     "path": "transform/position",
+     "time": 0.9,
+     "value": [
+      985.7,
+      402.5
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 19",
+     "path": "transform/position",
+     "time": 1.2,
+     "value": [
+      995.9,
+      392.7
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 19",
+     "path": "transform/position",
+     "time": 1.6,
+     "value": [
+      875,
+      746
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 20",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 20",
+     "path": "transform/position",
+     "time": 0.0,
+     "value": [
+      960.0,
+      640.0
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 20",
+     "path": "transform/position",
+     "time": 0.3,
+     "value": [
+      969.3,
+      609.6
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 20",
+     "path": "transform/position",
+     "time": 0.6,
+     "value": [
+      1007.8,
+      502.2
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 20",
+     "path": "transform/position",
+     "time": 0.9,
+     "value": [
+      1042.7,
+      426.8
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 20",
+     "path": "transform/position",
+     "time": 1.2,
+     "value": [
+      1057.9,
+      412.0
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 20",
+     "path": "transform/position",
+     "time": 1.6,
+     "value": [
+      909,
+      746
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 21",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 21",
+     "path": "transform/position",
+     "time": 0.0,
+     "value": [
+      960.0,
+      640.0
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 21",
+     "path": "transform/position",
+     "time": 0.3,
+     "value": [
+      977.6,
+      611.8
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 21",
+     "path": "transform/position",
+     "time": 0.6,
+     "value": [
+      1041.6,
+      519.5
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 21",
+     "path": "transform/position",
+     "time": 0.9,
+     "value": [
+      1089.2,
+      463.3
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 21",
+     "path": "transform/position",
+     "time": 1.2,
+     "value": [
+      1109.5,
+      450.4
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 21",
+     "path": "transform/position",
+     "time": 1.6,
+     "value": [
+      943,
+      746
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 22",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 22",
+     "path": "transform/position",
+     "time": 0.0,
+     "value": [
+      960.0,
+      640.0
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 22",
+     "path": "transform/position",
+     "time": 0.3,
+     "value": [
+      985.4,
+      616.3
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 22",
+     "path": "transform/position",
+     "time": 0.6,
+     "value": [
+      1072.5,
+      542.6
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 22",
+     "path": "transform/position",
+     "time": 0.9,
+     "value": [
+      1125.2,
+      507.1
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 22",
+     "path": "transform/position",
+     "time": 1.2,
+     "value": [
+      1145.7,
+      501.3
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 22",
+     "path": "transform/position",
+     "time": 1.6,
+     "value": [
+      977,
+      746
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 23",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 23",
+     "path": "transform/position",
+     "time": 0.0,
+     "value": [
+      960.0,
+      640.0
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 23",
+     "path": "transform/position",
+     "time": 0.3,
+     "value": [
+      991.8,
+      623.1
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 23",
+     "path": "transform/position",
+     "time": 0.6,
+     "value": [
+      1099.3,
+      572.4
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 23",
+     "path": "transform/position",
+     "time": 0.9,
+     "value": [
+      1152.2,
+      555.2
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 23",
+     "path": "transform/position",
+     "time": 1.2,
+     "value": [
+      1165.8,
+      557.9
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 23",
+     "path": "transform/position",
+     "time": 1.6,
+     "value": [
+      1011,
+      746
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Dot 24",
+     "size": [
+      30,
+      30
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#7CE0C3"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 24",
+     "path": "transform/position",
+     "time": 0.0,
+     "value": [
+      960.0,
+      640.0
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 24",
+     "path": "transform/position",
+     "time": 0.3,
+     "value": [
+      995.6,
+      631.8
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 24",
+     "path": "transform/position",
+     "time": 0.6,
+     "value": [
+      1119.1,
+      609.4
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 24",
+     "path": "transform/position",
+     "time": 0.9,
+     "value": [
+      1170.8,
+      607.3
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 24",
+     "path": "transform/position",
+     "time": 1.2,
+     "value": [
+      1172.1,
+      614.9
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Dot 24",
+     "path": "transform/position",
+     "time": 1.6,
+     "value": [
+      1045,
+      746
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Eyebrow mark",
+     "size": [
+      16,
+      16
+     ],
+     "position": [
+      104,
+      92
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "08   EXPRESSIONS",
+     "name": "Eyebrow",
+     "position": [
+      128,
+      100
+     ],
+     "size": 26,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9569,
+      0.949,
+      0.9333
+     ],
+     "tracking": 160,
+     "justify": "left"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Eyebrow",
+     "path": "transform/opacity",
+     "value": 70
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint path",
+     "vertices": [
+      [
+       -72.5,
+       -270.5
+      ],
+      [
+       -61.1,
+       -273.3
+      ],
+      [
+       -49.6,
+       -275.6
+      ],
+      [
+       -38.0,
+       -277.4
+      ],
+      [
+       -26.4,
+       -278.8
+      ],
+      [
+       -14.7,
+       -279.6
+      ],
+      [
+       -2.9,
+       -280.0
+      ],
+      [
+       8.8,
+       -279.9
+      ],
+      [
+       20.5,
+       -279.2
+      ],
+      [
+       32.2,
+       -278.1
+      ],
+      [
+       43.8,
+       -276.6
+      ],
+      [
+       55.3,
+       -274.5
+      ],
+      [
+       66.8,
+       -271.9
+      ],
+      [
+       78.1,
+       -268.9
+      ],
+      [
+       89.3,
+       -265.4
+      ],
+      [
+       100.3,
+       -261.4
+      ],
+      [
+       111.2,
+       -257.0
+      ],
+      [
+       121.9,
+       -252.1
+      ],
+      [
+       132.3,
+       -246.8
+      ],
+      [
+       142.5,
+       -241.0
+      ],
+      [
+       152.5,
+       -234.8
+      ],
+      [
+       162.2,
+       -228.2
+      ],
+      [
+       171.6,
+       -221.2
+      ],
+      [
+       180.7,
+       -213.9
+      ],
+      [
+       189.5,
+       -206.1
+      ],
+      [
+       198.0,
+       -198.0
+      ],
+      [
+       206.1,
+       -189.5
+      ],
+      [
+       213.9,
+       -180.7
+      ],
+      [
+       221.2,
+       -171.6
+      ],
+      [
+       228.2,
+       -162.2
+      ],
+      [
+       234.8,
+       -152.5
+      ],
+      [
+       241.0,
+       -142.5
+      ],
+      [
+       246.8,
+       -132.3
+      ],
+      [
+       252.1,
+       -121.9
+      ],
+      [
+       257.0,
+       -111.2
+      ],
+      [
+       261.4,
+       -100.3
+      ],
+      [
+       265.4,
+       -89.3
+      ],
+      [
+       268.9,
+       -78.1
+      ],
+      [
+       271.9,
+       -66.8
+      ],
+      [
+       274.5,
+       -55.3
+      ],
+      [
+       276.6,
+       -43.8
+      ]
+     ],
+     "space": "layer",
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "transform/position",
+     "value": [
+      960,
+      640
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 0.5
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 22
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "transform/opacity",
+     "value": 80
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint path",
+     "path": "transform/rotation",
+     "expression": "time * 0.12 * 180 / Math.PI"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint path",
+     "path": "transform/opacity",
+     "expression": "value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint slot 19",
+     "size": [
+      40,
+      40
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 19",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 19",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 19",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 19",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 19",
+     "path": "transform/position",
+     "expression": "var k = 18;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 19",
+     "path": "transform/opacity",
+     "expression": "length(thisComp.layer(\"Dot 19\").transform.position, transform.position) < 12 ? 0 : value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint slot 20",
+     "size": [
+      40,
+      40
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 20",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 20",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 20",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 20",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 20",
+     "path": "transform/position",
+     "expression": "var k = 19;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 20",
+     "path": "transform/opacity",
+     "expression": "length(thisComp.layer(\"Dot 20\").transform.position, transform.position) < 12 ? 0 : value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint slot 21",
+     "size": [
+      40,
+      40
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 21",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 21",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 21",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 21",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   }
+  ],
+  [
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 21",
+     "path": "transform/position",
+     "expression": "var k = 20;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 21",
+     "path": "transform/opacity",
+     "expression": "length(thisComp.layer(\"Dot 21\").transform.position, transform.position) < 12 ? 0 : value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint slot 22",
+     "size": [
+      40,
+      40
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 22",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 22",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 22",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 22",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 22",
+     "path": "transform/position",
+     "expression": "var k = 21;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 22",
+     "path": "transform/opacity",
+     "expression": "length(thisComp.layer(\"Dot 22\").transform.position, transform.position) < 12 ? 0 : value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint slot 23",
+     "size": [
+      40,
+      40
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 23",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 23",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 23",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 23",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 23",
+     "path": "transform/position",
+     "expression": "var k = 22;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 23",
+     "path": "transform/opacity",
+     "expression": "length(thisComp.layer(\"Dot 23\").transform.position, transform.position) < 12 ? 0 : value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint slot 24",
+     "size": [
+      40,
+      40
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 3
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 24",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 24",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 24",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint slot 24",
+     "path": "transform/opacity",
+     "value": 85
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 24",
+     "path": "transform/position",
+     "expression": "var k = 23;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint slot 24",
+     "path": "transform/opacity",
+     "expression": "length(thisComp.layer(\"Dot 24\").transform.position, transform.position) < 12 ? 0 : value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint source ring",
+     "size": [
+      64,
+      64
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "stroke": "#FF5C38",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint source ring",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Hint grab H",
+     "size": [
+      96,
+      4
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Hint grab V",
+     "size": [
+      4,
+      96
+     ],
+     "position": [
+      960,
+      640
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint source ring",
+     "path": "transform/position",
+     "expression": "thisComp.layer(\"Dot 18\").transform.position"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint source ring",
+     "path": "transform/opacity",
+     "expression": "value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint grab H",
+     "path": "transform/position",
+     "expression": "thisComp.layer(\"Dot 18\").transform.position"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint grab H",
+     "path": "transform/opacity",
+     "expression": "value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint grab V",
+     "path": "transform/position",
+     "expression": "thisComp.layer(\"Dot 18\").transform.position"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint grab V",
+     "path": "transform/opacity",
+     "expression": "value * linear(time, 1.6, 1.9000000000000001, 0, 1) * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint freeze ring",
+     "size": [
+      270,
+      74
+     ],
+     "position": [
+      960,
+      746
+     ],
+     "stroke": "#FF5C38",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "expression": "value * linear(time, 1.6, 1.75, 0, 1) * linear(time, 2.2, 3.0, 1, 0.3)"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "Workflows you can open and change.",
+     "name": "Headline",
+     "position": [
+      960,
+      250
+     ],
+     "size": 92,
+     "font": "Space Grotesk",
+     "style": "Bold",
+     "fill": [
+      0.9843,
+      0.9804,
+      0.9725
+     ],
+     "tracking": -10,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "CONTROL UNDERNEATH",
+     "name": "Pillar",
+     "position": [
+      960,
+      316
+     ],
+     "size": 26,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      1.0,
+      0.3608,
+      0.2196
+     ],
+     "tracking": 260,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "time": 6.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "time": 6.6,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "selectKeys": true
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "time": 6.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "time": 6.6,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "selectKeys": true
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   }
+  ]
+ ]
+}

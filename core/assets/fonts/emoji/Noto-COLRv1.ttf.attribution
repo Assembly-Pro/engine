@@ -1,0 +1,8 @@
+asset:        Noto-COLRv1.ttf
+title:        Noto Color Emoji, COLRv1 vector build (bundled colour emoji font)
+author:       Google LLC / The Noto Project Authors
+source:       https://github.com/googlefonts/noto-emoji/blob/1ffdd21391dd1f25c081fa93a9dea0c7c029442b/2D/fonts/Noto-COLRv1.ttf
+license:      OFL-1.1
+license-file: assets/fonts/emoji/OFL-NotoColorEmoji.txt
+added:        2026-11-20 by Claude (agent) for Assembly Pro
+notes:        Unmodified (sha256 b8e25ea68db82f9e4d0aee921f4420be2be39887bd5c893a2ad98710531f9d0c, 5.0 MB). Vector colour glyphs (COLRv1 paint graphs + CPAL palette), so emoji stay sharp at any caption size; ZWJ sequences, skin tones, flags and keycaps are GSUB ligatures. Bundled via include_bytes! in the text engine (crates/text/src/fonts.rs, EMOJI), native builds only; drawn by crates/text/src/color.rs.

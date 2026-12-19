@@ -1,0 +1,124 @@
+#!/bin/sh
+# Assembly Pro Engine @VERSION@: install for macOS (Apple silicon or Intel) and Linux (beta, x86_64 or ARM64).
+#
+#   curl -fsSL https://github.com/Assembly-Pro/engine/releases/latest/download/install.sh | sh
+#
+# Downloads this release's package for this machine, checks its SHA-256, and installs the `assembly`
+# command into ~/.local (no sudo). If Claude Code is installed, it also adds the engine's skill.
+# Options (environment variables):
+#   ASSEMBLY_PREFIX=DIR   install somewhere else (default ~/.local)
+#   ASSEMBLY_3D=1         also install the optional 3D helper (macOS; for 3D scenes and models)
+#   ASSEMBLY_NO_SKILL=1   do not add the Claude Code skill
+#   ASSEMBLY_NO_MODIFY_PATH=1  do not add ~/.local/bin to the PATH in your shell's startup file
+#   ASSEMBLY_BASE_URL=URL download folder (default: this release on GitHub)
+#   ASSEMBLY_ALLOW_ROOT=1 install as root (refused otherwise: the install belongs in a user's home)
+# Uninstall: ~/.local/libexec/assembly-engine/install.sh --uninstall
+set -eu
+
+# Everything runs from main, called on the last line: a download cut short runs nothing.
+main() {
+VERSION="@VERSION@"
+BASE="${ASSEMBLY_BASE_URL:-@BASE_URL@}"
+PREFIX="${ASSEMBLY_PREFIX:-$HOME/.local}"
+
+say() { printf '%s\n' "$*"; }
+fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
+
+[ "$(id -u)" != 0 ] || [ "${ASSEMBLY_ALLOW_ROOT:-0}" = 1 ] || fail "run this as your own user, not root (no sudo); to install as root anyway set ASSEMBLY_ALLOW_ROOT=1"
+
+case "$(uname -s)" in
+  Darwin)
+    OS=macos
+    # hw.optional.arm64 is 1 on Apple silicon, also in a Rosetta shell (where uname -m says x86_64).
+    if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then ARCH=arm64; else ARCH=x86_64; fi ;;
+  Linux)
+    OS=linux
+    case "$(uname -m)" in
+      x86_64 | amd64) ARCH=x86_64 ;;
+      aarch64 | arm64) ARCH=aarch64 ;;
+      *) fail "no Linux package for $(uname -m) (x86_64 and aarch64 only)" ;;
+    esac ;;
+  *) fail "this installer is for macOS and Linux. On Windows run in PowerShell: irm https://github.com/Assembly-Pro/engine/releases/latest/download/install.ps1 | iex" ;;
+esac
+
+command -v curl >/dev/null 2>&1 || fail "curl not found"
+command -v tar >/dev/null 2>&1 || fail "tar not found"
+if command -v shasum >/dev/null 2>&1; then SHA="shasum -a 256"; elif command -v sha256sum >/dev/null 2>&1; then SHA="sha256sum"; else fail "shasum or sha256sum not found"; fi
+
+TMP=$(mktemp -d 2>/dev/null || mktemp -d -t assembly)
+trap 'rm -rf "$TMP"' EXIT INT TERM
+
+# Fetch one package and its .sha256, check it, unpack it into $TMP/<name>.
+fetch() {
+  name="$1"
+  curl -fsSL "$BASE/$name.tar.gz" -o "$TMP/$name.tar.gz" || fail "download failed: $BASE/$name.tar.gz"
+  curl -fsSL "$BASE/$name.tar.gz.sha256" -o "$TMP/$name.tar.gz.sha256" || fail "download failed: $BASE/$name.tar.gz.sha256"
+  (cd "$TMP" && $SHA -c "$name.tar.gz.sha256" >/dev/null) || fail "checksum mismatch for $name.tar.gz"
+  tar -xzf "$TMP/$name.tar.gz" -C "$TMP"
+  # The release is not notarized yet. curl does not mark downloads as quarantined, so macOS runs it
+  # without a prompt; clear the mark anyway in case this folder was copied from a browser download.
+  [ "$OS" != macos ] || xattr -dr com.apple.quarantine "$TMP/$name" 2>/dev/null || true
+}
+
+ENGINE="assembly-engine-$VERSION-$OS-$ARCH"
+say "Assembly Pro Engine $VERSION ($OS-$ARCH)"
+fetch "$ENGINE"
+# The package's own install script prints manual next steps; this script does them, so keep it quiet.
+"$TMP/$ENGINE/install.sh" --prefix "$PREFIX" </dev/null >"$TMP/install.log" 2>&1 || { cat "$TMP/install.log" >&2; fail "install failed"; }
+say "Installed into $PREFIX (command: $PREFIX/bin/assembly)."
+
+if [ "${ASSEMBLY_3D:-0}" = 1 ]; then
+  if [ "$OS" = macos ]; then
+    HELPER="assembly-engine-3d-helper-$VERSION-$OS-$ARCH"
+    fetch "$HELPER"
+    "$TMP/$HELPER/install.sh" --prefix "$PREFIX" </dev/null >"$TMP/install-3d.log" 2>&1 || { cat "$TMP/install-3d.log" >&2; fail "3D helper install failed (the engine itself is installed)"; }
+    say "Installed the 3D helper."
+  else
+    say "The 3D helper is not packaged for Linux yet; 3D scene clips show a placeholder."
+  fi
+fi
+
+if [ "$OS" = linux ] && command -v ldconfig >/dev/null 2>&1 && ! ldconfig -p 2>/dev/null | grep -q libfontconfig; then
+  say "Note: fontconfig not found, so the engine sees only its built-in fonts. For your system fonts:"
+  say "  Ubuntu/Debian: sudo apt install libfontconfig1    Fedora/RHEL: sudo dnf install fontconfig"
+fi
+
+PLUGIN="$PREFIX/share/assembly-engine/claude-code-plugin"
+if [ "${ASSEMBLY_NO_SKILL:-0}" != 1 ] && command -v claude >/dev/null 2>&1; then
+  say "Adding the Claude Code skill ..."
+  if claude plugin marketplace add "$PLUGIN" </dev/null >/dev/null 2>&1 || claude plugin marketplace update assembly-pro-engine-local </dev/null >/dev/null 2>&1; then :; fi
+  if claude plugin install assembly-pro-engine@assembly-pro-engine-local </dev/null >/dev/null 2>&1; then
+    say "Claude Code skill installed (assembly-pro-engine). Restart Claude Code to load it."
+  else
+    say "Could not add the skill automatically. Run:"
+    say "  claude plugin marketplace add $PLUGIN"
+    say "  claude plugin install assembly-pro-engine@assembly-pro-engine-local"
+  fi
+else
+  say "For Claude Code, add the skill:"
+  say "  claude plugin marketplace add $PLUGIN"
+  say "  claude plugin install assembly-pro-engine@assembly-pro-engine-local"
+fi
+
+say "Optional, for graphics that need a browser (WebGL, video, code projects; needs Node.js 20+), once:"
+say "  $PREFIX/libexec/assembly-engine/install.sh --setup-replay"
+case ":$PATH:" in
+  *":$PREFIX/bin:"*) say "Done. Try: assembly doctor" ;;
+  *)
+    # Put the command on the PATH of new terminals (one line in the shell's startup file, added once).
+    case "${SHELL:-}" in
+      */zsh) RC="$HOME/.zprofile" ;;
+      */bash) if [ "$OS" = macos ]; then RC="$HOME/.bash_profile"; else RC="$HOME/.bashrc"; fi ;;
+      *) RC="$HOME/.profile" ;;
+    esac
+    LINE="export PATH=\"$PREFIX/bin:\$PATH\""
+    if [ "${ASSEMBLY_NO_MODIFY_PATH:-0}" != 1 ]; then
+      if ! grep -qsF "$LINE" "$RC"; then printf '\n# Assembly Pro Engine\n%s\n' "$LINE" >> "$RC"; say "Added $PREFIX/bin to your PATH in $RC."; fi
+      say "Done. Open a new terminal (or run: $LINE), then try: assembly doctor"
+    else
+      say "Done. Add $PREFIX/bin to your PATH ($LINE), then try: assembly doctor"
+    fi ;;
+esac
+}
+
+main "$@"

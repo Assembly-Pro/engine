@@ -1,0 +1,8 @@
+asset:        space-grotesk-700.ttf
+title:        Original Assembly Pro panel font
+author:       Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+source:       https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-700-normal.woff2
+license:      OFL-1.1
+license-file: crates/ui-egui/src/web_panel/assets/fonts/spacegrotesk-OFL.txt
+added:        2026-10-07 by Codex for Assembly Pro
+notes:        Lossless WOFF2-to-SFNT decompression of the original bundled panel font using fontTools; glyph design/name unchanged. Source SHA256 35f8aec56cfd5cbfdb03cc68733a54a0b05bb3617ffcd5fd332badc0b045ca55.

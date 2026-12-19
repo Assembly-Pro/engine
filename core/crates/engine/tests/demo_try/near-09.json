@@ -1,0 +1,22 @@
+{
+ "n": 9,
+ "note": "a badge painted over the Monitor screen at the top level: the Card the screens share still has its badge off, so Post and Phone stay empty",
+ "commands": [
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Badge",
+    "size": [
+     70,
+     70
+    ],
+    "fill": "#FF5C38",
+    "position": [
+     555,
+     594
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+asset:        spectral-500.ttf
+title:        Original Assembly Pro panel font
+author:       Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)
+source:       https://cdn.jsdelivr.net/fontsource/fonts/spectral@latest/latin-500-normal.woff2
+license:      OFL-1.1
+license-file: crates/ui-egui/src/web_panel/assets/fonts/spectral-OFL.txt
+added:        2026-10-07 by Codex for Assembly Pro
+notes:        Lossless WOFF2-to-SFNT decompression of the original bundled panel font using fontTools; glyph design/name unchanged. Source SHA256 2b70215ed40f2c73bbc7bb53cff9c8975a244c8462569e60989c77b8c5a87a00.

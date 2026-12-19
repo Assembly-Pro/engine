@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Highlight the Component</title>
+<style>body { margin: 0; overflow: hidden; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfe6ee);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(4, 4, 6);
+camera.lookAt(0, 0, 0);
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2));
+const parts = [];
+const grid = [[-1.5, 0], [0, 0], [1.5, 0], [-0.75, 1.4], [0.75, 1.4], [0, -1.4]];
+grid.forEach(([x, z], i) => {
+  const m = new THREE.Mesh(i % 2 ? new THREE.CylinderGeometry(0.5, 0.5, 1, 32) : new THREE.BoxGeometry(0.9, 0.9, 0.9), new THREE.MeshStandardMaterial({ color: 0x8fa3b8 }));
+  m.position.set(x, 0, z);
+  scene.add(m);
+  parts.push(m);
+});
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const outline = new OutlinePass(new THREE.Vector2(innerWidth, innerHeight), scene, camera);
+outline.edgeStrength = 5;
+outline.edgeGlow = 0.5;
+outline.edgeThickness = 2;
+outline.visibleEdgeColor.set('#ff6600');
+composer.addPass(outline);
+composer.addPass(new OutputPass());
+const fxaa = new ShaderPass(FXAAShader);
+fxaa.material.uniforms['resolution'].value.set(1 / innerWidth, 1 / innerHeight);
+composer.addPass(fxaa);
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = performance.now() / 1000;
+  const idx = Math.floor(t / 1.5) % parts.length;
+  outline.selectedObjects = [parts[idx]];
+  parts.forEach((p, i) => (p.position.y = i === idx ? 0.3 : 0));
+  composer.render();
+}
+animate();
+</script>
+</body>
+</html>

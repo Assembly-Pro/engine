@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work the way it should
+labels: ["bug", "triage/needs-triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest set of commands, MCP calls or project file that shows the problem. Attach a small file if you can.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Paste the output of `assembly doctor`, plus how you drive the engine (command line, which MCP client, control channel).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else

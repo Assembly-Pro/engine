@@ -1,0 +1,20 @@
+{
+  "name": "Clean Podcast",
+  "tags": ["calm", "podcast", "education", "vertical", "landscape"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "Nunito",
+    "weight": 800,
+    "size": 64,
+    "key": {"color": "#5cf08f"},
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "fade-in", "unit": "caption"}}
+  },
+  "variants": {
+    "blue": {"key": {"color": "#5cc8ff"}},
+    "coral": {"key": {"color": "#ff8a65"}}
+  }
+}

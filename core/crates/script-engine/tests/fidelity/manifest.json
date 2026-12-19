@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "last": 60,
+  "scenes": {
+    "rounded-box-lit": { "covers": ["RoundedBoxGeometry", "MeshStandardMaterial lighting on its normals"] },
+    "bloompass-legacy": { "covers": ["BloomPass (the pre-Unreal one)", "OutputPass"] },
+    "outline-pass-params": { "covers": ["OutlinePass", "hidden edges", "edgeThickness", "edgeGlow", "pulsePeriod"] }
+  }
+}

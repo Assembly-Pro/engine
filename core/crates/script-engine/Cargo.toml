@@ -1,0 +1,38 @@
+[package]
+name = "appa-script-engine"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+description = "SPIKE (2026-11-11): embedded JS (deno_core/V8) + WebGPU (deno_webgpu) + Canvas-2D-like API for code layers."
+
+# ponytail: spike crate, intentionally not using workspace lints/deps so it can be dropped cleanly.
+[dependencies]
+deno_core = "=0.413.0"
+deno_web = "=0.291.0"
+deno_webidl = "=0.260.0"
+deno_webgpu = { path = "forks/deno_webgpu" }  # APPA fork on wgpu 30.0.1 (same as the app); see forks/deno_webgpu/FORK.md
+tokio = { version = "1", features = ["rt"] }
+tiny-skia = "0.12"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+deno_error = "=0.7.1"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+libc = "0.2"
+# GLSL ShaderMaterial -> WGSL (src/glsl.rs); same version wgpu already uses.
+naga = { version = "=30.0.1", features = ["glsl-in", "wgsl-out"] }
+# Protocol, client and scene data types shared with the app (pure Rust, root workspace).
+assembly-scene = { path = "../scene" }
+# Canvas 2D text (shaping, the app's fonts) and CSS colors / SVG path data (Path2D strings).
+assembly-motion-text = { path = "../../../motion/crates/text" }
+# DOM labels (src/dom.rs): bundled fonts, shaping and glyph outlines (pure Rust, root workspace).
+assembly-text = { path = "../text" }
+# DOM labels: the full CSS color parser. SVG output and animated SVG files: The motion engine's SVG
+# importer/rasterizer (roxmltree for the XML).
+assembly-motion-svg = { path = "../../../motion/crates/svg" }
+roxmltree = "0.21"
+kurbo = "0.13"
+
+[workspace]
+# The deno_webgpu fork is a plain path dependency, not a member: it keeps upstream style and lints.
+exclude = ["forks/deno_webgpu"]

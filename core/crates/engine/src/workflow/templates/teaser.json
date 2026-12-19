@@ -1,0 +1,182 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "teaser",
+  "name": "Podcast Teaser Intro",
+  "nodes": [
+    {
+      "id": "footage",
+      "type": "footage.log",
+      "type_version": "1",
+      "settings": {
+        "folder": "",
+        "analysis_dir": ""
+      },
+      "skills": []
+    },
+    {
+      "id": "pick",
+      "type": "moments.pick",
+      "type_version": "1",
+      "settings": {
+        "format": "teaser",
+        "brief": "A short teaser that opens the episode: the strongest hook first, rising tension, and an open question that makes people watch.",
+        "target_seconds": 45,
+        "path": ""
+      },
+      "skills": []
+    },
+    {
+      "id": "project",
+      "type": "project.context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "assembly",
+      "type": "assemble.sequence",
+      "type_version": "1",
+      "settings": {
+        "name": "Teaser",
+        "target_seconds": 45,
+        "transitions": "cut"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-assembly",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply-assembly",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "footage",
+        "port": "footage_log"
+      },
+      "to": {
+        "node": "pick",
+        "port": "footage_log"
+      }
+    },
+    {
+      "from": {
+        "node": "footage",
+        "port": "sync_map"
+      },
+      "to": {
+        "node": "assembly",
+        "port": "sync_map"
+      }
+    },
+    {
+      "from": {
+        "node": "pick",
+        "port": "paper_edit"
+      },
+      "to": {
+        "node": "assembly",
+        "port": "paper_edit"
+      }
+    },
+    {
+      "from": {
+        "node": "project",
+        "port": "project"
+      },
+      "to": {
+        "node": "assembly",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "assembly",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review-assembly",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review-assembly",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply-assembly",
+        "port": "reviewed"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "editable_teaser",
+      "node": "apply-assembly",
+      "port": "result"
+    }
+  ],
+  "layout": {
+    "positions": {
+      "footage": {
+        "x": 40,
+        "y": 80
+      },
+      "pick": {
+        "x": 280,
+        "y": 80
+      },
+      "project": {
+        "x": 280,
+        "y": 240
+      },
+      "assembly": {
+        "x": 520,
+        "y": 80
+      },
+      "review-assembly": {
+        "x": 760,
+        "y": 80
+      },
+      "apply-assembly": {
+        "x": 1000,
+        "y": 80
+      }
+    }
+  },
+  "skills": {},
+  "groups": [
+    {
+      "id": "pick",
+      "name": "Pick moments",
+      "kind": "director",
+      "nodes": [
+        "pick"
+      ],
+      "root": "pick"
+    },
+    {
+      "id": "assemble",
+      "name": "Assemble",
+      "kind": "stage",
+      "nodes": [
+        "assembly",
+        "review-assembly",
+        "apply-assembly"
+      ],
+      "root": "assembly"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Karaoke Classic",
+  "tags": ["calm", "podcast", "music", "vertical", "landscape"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "Inter",
+    "weight": 700,
+    "size": 62,
+    "active": {"color": "#ffd400"},
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"active": {"kind": "pulse"}}
+  },
+  "variants": {
+    "green": {"active": {"color": "#3cff6e"}},
+    "pink": {"active": {"color": "#ff4fa3"}},
+    "cyan": {"active": {"color": "#38e1ff"}}
+  }
+}

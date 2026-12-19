@@ -1,0 +1,27 @@
+[package]
+name = "assembly-media"
+description = "Media sources: probing, decoding traits, frame cache, generators, stills"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-time = { workspace = true }
+assembly-color = { workspace = true }
+assembly-frame = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "tiff", "bmp", "tga", "exr"] }
+
+# JSON Schema of the saved project format (see docs/format). Off by default; no effect on normal builds.
+[dependencies.schemars]
+version = "1.2"
+optional = true
+
+[features]
+schema = ["dep:schemars", "assembly-time/schema", "assembly-color/schema"]

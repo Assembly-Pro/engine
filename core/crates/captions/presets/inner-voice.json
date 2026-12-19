@@ -1,0 +1,19 @@
+{
+  "name": "Inner Voice",
+  "tags": ["calm", "elegant", "dramatic", "lifestyle", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Playfair Display",
+    "weight": 400,
+    "italic": true,
+    "size": 62,
+    "color": "#e6e1ff",
+    "glow": {"radius": 12, "color": "#7a6cff99"},
+    "shadow_offset": [0, 2],
+    "shadow_blur": 6,
+    "shadow_color": "#000000b3",
+    "y": 0.62,
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "fade-in", "unit": "word", "duration": 0.6}}
+  }
+}

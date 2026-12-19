@@ -1,0 +1,29 @@
+{
+  "name": "Clean Bold",
+  "tags": ["bold", "serious", "documentary", "education", "landscape"],
+  "look": {
+    "background": false,
+    "font": "Inter",
+    "weight": 700,
+    "size": 60,
+    "color": "#ffffff",
+    "outline": 2,
+    "outline_color": "#000000cc",
+    "shadow_offset": [0, 3],
+    "shadow_blur": 10,
+    "shadow_color": "#000000b3",
+    "letter_spacing": 0.01,
+    "margin": 0.08,
+    "group": {"max_chars": 38, "lines": 2}
+  },
+  "variants": {
+    "boxed": {
+      "outline": 0,
+      "background": true,
+      "background_color": "#000000b8",
+      "background_radius": 0.22,
+      "background_pad": [0.32, 0.1]
+    },
+    "highlight": {"active": {"color": "#ffd400"}}
+  }
+}

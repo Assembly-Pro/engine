@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exploded View - Smartwatch</title>
+<style>body { margin: 0; overflow: hidden; background: linear-gradient(180deg, #e9edf2, #c9d1db); }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture;
+const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(5, 3.5, 7);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.2, 0);
+controls.update();
+
+const layers = [
+  { name: 'Glass', geo: new THREE.BoxGeometry(2, 0.06, 2.4), mat: new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 0.9, roughness: 0.05, thickness: 0.1 }), offset: 1.6 },
+  { name: 'Display', geo: new THREE.BoxGeometry(1.9, 0.08, 2.3), mat: new THREE.MeshStandardMaterial({ color: 0x111827, emissive: 0x2563eb, emissiveIntensity: 0.4 }), offset: 1.0 },
+  { name: 'Logic board', geo: new THREE.BoxGeometry(1.6, 0.1, 1.9), mat: new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.6 }), offset: 0.4 },
+  { name: 'Battery', geo: new THREE.BoxGeometry(1.5, 0.25, 1.7), mat: new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.6, roughness: 0.3 }), offset: -0.2 },
+  { name: 'Case', geo: new THREE.BoxGeometry(2.1, 0.5, 2.5), mat: new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 1, roughness: 0.25 }), offset: -0.9 },
+];
+const parts = layers.map((l) => {
+  const m = new THREE.Mesh(l.geo, l.mat);
+  m.name = l.name;
+  m.userData.offset = l.offset;
+  scene.add(m);
+  return m;
+});
+// chips on the logic board
+for (let i = 0; i < 3; i++) {
+  const chip = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.06, 0.35), new THREE.MeshStandardMaterial({ color: 0x111111 }));
+  chip.position.set(-0.5 + i * 0.5, 0.08, 0);
+  parts[2].add(chip);
+}
+
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+let startTime = null;
+function animate(now) {
+  requestAnimationFrame(animate);
+  if (startTime === null) startTime = now;
+  const t = (now - startTime) / 1000;
+  const cycle = (t % 6) / 6;
+  const k = easeInOutCubic(cycle < 0.5 ? cycle * 2 : 2 - cycle * 2);
+  parts.forEach((p) => { p.position.y = p.userData.offset * k * 1.2; });
+  scene.rotation.y = t * 0.25;
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

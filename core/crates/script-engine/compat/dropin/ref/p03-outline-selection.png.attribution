@@ -1,0 +1,7 @@
+asset: p03-outline-selection.png
+title: Browser reference render of drop-in scene p03-outline-selection
+author: FilmCraft contributors
+source: Original work: headless Chromium render of compat/dropin/scenes/p03-outline-selection (compat/dropin/reference.mjs)
+license: CC0-1.0
+added: 2026-11-14
+notes: Test reference for the drop-in corpus scorer (script-engine). Not shipped.

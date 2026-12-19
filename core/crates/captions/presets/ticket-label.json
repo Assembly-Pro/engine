@@ -1,0 +1,18 @@
+{
+  "name": "Ticket Labels",
+  "tags": ["playful", "retro", "food", "lifestyle", "vertical"],
+  "look": {
+    "font": "Barlow Condensed",
+    "weight": 800,
+    "size": 68,
+    "case": "upper",
+    "letter_spacing": 0.04,
+    "background_mode": "word",
+    "background_color": "#ff5a36",
+    "background_radius": 0.12,
+    "background_pad": [0.18, 0.06],
+    "active": {"color": "#111111", "bg": {"color": "#ffe14d", "pad": [0.18, 0.06], "radius": 0.12}},
+    "group": {"max_chars": 18, "lines": 2, "max_words": 4},
+    "animation": {"in": {"kind": "drop-in", "unit": "word"}}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Retro 80s",
+  "tags": ["retro", "bold", "music", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Barlow Condensed",
+    "weight": 800,
+    "italic": true,
+    "size": 96,
+    "case": "upper",
+    "letter_spacing": 0.02,
+    "gradient": {"from": "#ffffff", "to": "#8fb3ff", "angle": 180},
+    "outline": 2,
+    "outline_color": "#1b1446",
+    "shadow_offset": [4, 4],
+    "shadow_color": "#ff2bd6",
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "slide-up", "unit": "word"}}
+  }
+}

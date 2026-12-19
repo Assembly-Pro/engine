@@ -1,0 +1,29 @@
+{
+ "n": 6,
+ "title": "Vertical clip",
+ "task": "Crop the recording to a tall phone frame around the guest.",
+ "hints": [
+  "The crop is a mask, and it is the wrong shape.",
+  "Select Recording and draw a tall rectangle with the Rectangle tool (Q) over the dashed frame.",
+  "Match the dashed corners; delete the old mask (Mask 1) if it is still there."
+ ],
+ "check": {
+  "layer": "Recording",
+  "at": 8.0,
+  "frameCentre": [
+   1280,
+   560
+  ],
+  "frameSize": [
+   432,
+   768
+  ],
+  "maxOffset": 60,
+  "aspect": [
+   0.45,
+   0.65
+  ],
+  "minHeightShare": 0.7,
+  "minOpacity": 50
+ }
+}

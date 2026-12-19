@@ -1,0 +1,33 @@
+[package]
+name = "assembly-motion-render"
+description = "The CPU compositor: property evaluation, layer sources (solids, footage, text, shapes, precomps), masks, effects, track mattes, 2D/3D transforms, motion blur and blending"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-time = { workspace = true }
+assembly-motion-geom = { workspace = true }
+assembly-motion-color = { workspace = true }
+assembly-motion-keyframe = { workspace = true }
+assembly-motion-project = { workspace = true }
+assembly-motion-raster = { workspace = true }
+assembly-motion-path = { workspace = true }
+assembly-motion-text = { workspace = true }
+assembly-motion-effects = { workspace = true }
+lz4_flex = { version = "0.11", default-features = false, features = ["std", "safe-encode", "safe-decode", "checked-decode"] }
+assembly-motion-model = { workspace = true }
+kurbo = { workspace = true }
+rayon = { workspace = true }
+web-time = { workspace = true }
+serde = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+# The reference motion graphics app frame oracle (src/tests_ae_frames.rs): spec + PNG fixtures.
+image = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,8 @@
+asset:        DMSerifDisplay-Italic.ttf
+title:        DM Serif Display Italic (bundled font library)
+author:       Colophon Foundry, Frank Grießhammer (Adobe Source Serif)
+source:       https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/dmserifdisplay/DMSerifDisplay-Italic.ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-DMSerifDisplay.txt
+added:        2026-11-19 by Claude (agent) for Assembly Pro
+notes:        Unmodified font file. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: high-contrast display serif.

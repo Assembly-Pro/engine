@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Turntable</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#f2efe9}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf2efe9);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 1.6, 6);
+camera.lookAt(0, 0.6, 0);
+
+// pedestal
+const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.7, 0.3, 64), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }));
+pedestal.position.y = -0.15; pedestal.receiveShadow = true; scene.add(pedestal);
+
+// "product": a speaker
+const product = new THREE.Group();
+const body = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 1.6, 64), new THREE.MeshPhysicalMaterial({ color: 0x2b2d42, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.1 }));
+body.position.y = 0.8; body.castShadow = true; product.add(body);
+const grille = new THREE.Mesh(new THREE.TorusGeometry(0.61, 0.03, 16, 100), new THREE.MeshStandardMaterial({ color: 0xd4a373, metalness: 1, roughness: 0.25 }));
+grille.rotation.x = Math.PI / 2; grille.position.y = 1.55; product.add(grille);
+const top = new THREE.Mesh(new THREE.CircleGeometry(0.58, 64), new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.9 }));
+top.rotation.x = -Math.PI / 2; top.position.y = 1.601; product.add(top);
+for (let i = 0; i < 4; i++) {
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 24), new THREE.MeshStandardMaterial({ color: 0xd4a373, metalness: 1, roughness: 0.3 }));
+  b.position.set(-0.24 + i * 0.16, 1.615, 0.2); product.add(b);
+}
+scene.add(product);
+
+const key = new THREE.DirectionalLight(0xffffff, 2.5);
+key.position.set(3, 6, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 4;
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cfc0, 0.6));
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime();
+  product.rotation.y = t * 0.6;
+  product.position.y = Math.sin(t * 1.5) * 0.05;
+  renderer.render(scene, camera);
+});
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+</script>
+</body>
+</html>

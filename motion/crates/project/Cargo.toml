@@ -1,0 +1,27 @@
+[package]
+name = "assembly-motion-project"
+description = "The Assembly Pro Engine document: project items, compositions, layers and the After-Effects-style property tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-time = { workspace = true }
+assembly-motion-geom = { workspace = true }
+assembly-motion-color = { workspace = true }
+assembly-motion-keyframe = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+# JSON Schema of the saved project format (see docs/format). Off by default; no effect on normal builds.
+[dependencies.schemars]
+version = "1.2"
+optional = true
+
+[features]
+schema = ["dep:schemars", "assembly-motion-time/schema", "assembly-motion-geom/schema", "assembly-motion-color/schema", "assembly-motion-keyframe/schema"]

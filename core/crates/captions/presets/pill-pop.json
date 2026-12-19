@@ -1,0 +1,22 @@
+{
+  "name": "Pill Pop",
+  "tags": ["bold", "playful", "business", "lifestyle", "vertical"],
+  "look": {
+    "font": "Montserrat",
+    "weight": 800,
+    "size": 76,
+    "case": "upper",
+    "background": false,
+    "shadow_offset": [0, 4],
+    "shadow_blur": 10,
+    "shadow_color": "#000000a0",
+    "active": {"bg": {"color": "#7c3aed", "radius": 0.5, "pad": [0.24, 0.06]}},
+    "y": 0.68,
+    "animation": {"in": {"kind": "pop-in", "unit": "caption"}, "active": {"kind": "pop"}},
+    "group": {"max_chars": 18, "lines": 1, "max_words": 3}
+  },
+  "variants": {
+    "yellow": {"active": {"color": "#111111", "bg": {"color": "#ffd400"}}},
+    "green": {"active": {"color": "#0b1f10", "bg": {"color": "#3cff6e"}}}
+  }
+}

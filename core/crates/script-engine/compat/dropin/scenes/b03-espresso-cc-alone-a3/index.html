@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Inside an espresso machine</title>
+<style>
+  html, body { margin: 0; background: #111; height: 100%; overflow: hidden; }
+  canvas { display: block; height: 100vh; width: calc(100vh * 9 / 16); margin: 0 auto; }
+  body.still canvas { width: 1080px; height: 1920px; margin: 0; }
+  #ui { position: fixed; left: 10px; top: 10px; color: #eee; font: 13px sans-serif; }
+  body.still #ui { display: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui"><button id="play">Play with narration</button> <span id="time"></span></div>
+<audio id="vo" src="kit/narration.wav" preload="auto"></audio>
+<script type="module">
+  import { renderAt, DURATION } from './scene.js';
+  const params = new URLSearchParams(location.search);
+  window.renderAt = renderAt;
+  if (params.has('still')) {
+    document.body.classList.add('still');
+    renderAt(Number(params.get('t') || 0));
+    window.ready = true;
+  } else {
+    // Preview: picture follows the narration clock (piece = narration + 1 s).
+    const vo = document.getElementById('vo'), label = document.getElementById('time');
+    let start = null;
+    document.getElementById('play').onclick = () => { vo.currentTime = 0; vo.play(); start = performance.now(); };
+    const loop = () => {
+      const t = start === null ? 0 : Math.min((performance.now() - start) / 1000, DURATION);
+      renderAt(t); label.textContent = t.toFixed(2) + ' s';
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+</script>
+</body>
+</html>

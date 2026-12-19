@@ -1,0 +1,37 @@
+[package]
+name = "assembly"
+description = "Assembly Pro Engine headless CLI and MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "assembly"
+path = "src/main.rs"
+
+[dependencies]
+assembly-engine = { workspace = true }
+assembly-project = { workspace = true }
+assembly-media = { workspace = true }
+assembly-codecs = { workspace = true }
+assembly-platform = { workspace = true }
+assembly-mxf = { workspace = true }
+assembly-mpegts = { workspace = true }
+assembly-ogg = { workspace = true }
+assembly-time = { workspace = true }
+assembly-automation = { workspace = true }
+# exports composite on a headless GPU when the machine has one (`--gpu off`: the CPU)
+assembly-export = { workspace = true, features = ["gpu-backends"] }
+serde_json = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[dev-dependencies]
+# writes the OpenEXR fixture of the still-formats probe test
+image = { version = "0.25", default-features = false, features = ["exr"] }
+# writes the JPEG XL fixture of the photo probe test (test only; already a platform test dependency)
+zune-core = "0.5"
+zune-jpegxl = "0.5.2"
+assembly-color = { workspace = true }

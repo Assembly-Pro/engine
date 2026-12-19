@@ -1,0 +1,17 @@
+{
+ "n": 10,
+ "title": "Assembled",
+ "task": "Close the gap before the end card, then sign the finale: put your name on the end card.",
+ "hints": [
+  "Two things are left: a black gap before the end card (the dashed frame with two arrows), and the credit still says YOUR NAME.",
+  "Select the gap on V1 and ripple delete it so the end card snaps onto the cut. The credit is the Name layer inside the End card clip's composition.",
+  "Click the empty space on V1 under the dashed frame and press Delete (or right-click it, Ripple Delete). Then select the End card clip, Tools > Enter selected composition, double-click YOUR NAME with the Type tool (T), type your name and step back out."
+ ],
+ "check": {
+  "endCard": "End card",
+  "nameLayer": "Name",
+  "placeholder": "YOUR NAME",
+  "squares": "Assembled",
+  "maxGap": 0.02
+ }
+}

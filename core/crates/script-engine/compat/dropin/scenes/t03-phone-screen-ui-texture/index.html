@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phone with Camera UI</title>
+<style>body { margin: 0; overflow: hidden; background: #e7e2da; }</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe7e2da);
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 9);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+// screen UI drawn on a canvas
+const ui = document.createElement('canvas');
+ui.width = 540; ui.height = 1170;
+const g = ui.getContext('2d');
+const uiTex = new THREE.CanvasTexture(ui);
+uiTex.colorSpace = THREE.SRGBColorSpace;
+function drawUI(t) {
+  const sky = g.createLinearGradient(0, 0, 0, 1170);
+  sky.addColorStop(0, '#f6a85b'); sky.addColorStop(0.55, '#f7d9a8'); sky.addColorStop(0.56, '#3d6b45'); sky.addColorStop(1, '#22402a');
+  g.fillStyle = sky; g.fillRect(0, 0, 540, 1170);
+  g.fillStyle = '#fff3d6'; g.beginPath(); g.arc(270, 520, 70, 0, Math.PI * 2); g.fill();
+  // grid
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 2;
+  for (let i = 1; i < 3; i++) { g.beginPath(); g.moveTo(i * 180, 120); g.lineTo(i * 180, 950); g.stroke(); g.beginPath(); g.moveTo(0, 120 + i * 277); g.lineTo(540, 120 + i * 277); g.stroke(); }
+  // top bar + bottom bar
+  g.fillStyle = 'rgba(0,0,0,0.85)'; g.fillRect(0, 0, 540, 120); g.fillRect(0, 950, 540, 220);
+  g.fillStyle = '#ffd60a'; g.font = '600 26px Helvetica, Arial'; g.textAlign = 'center'; g.fillText('PHOTO', 270, 1000);
+  g.fillStyle = '#fff'; g.fillText('VIDEO', 150, 1000); g.fillText('PORTRAIT', 400, 1000);
+  // animated shutter button
+  const pulse = 1 + 0.06 * Math.sin(t * 4);
+  g.strokeStyle = '#fff'; g.lineWidth = 8; g.beginPath(); g.arc(270, 1080, 52, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(270, 1080, 40 * pulse, 0, Math.PI * 2); g.fill();
+  // focus square
+  g.strokeStyle = '#ffd60a'; g.lineWidth = 4; g.strokeRect(200, 450, 140, 140);
+  uiTex.needsUpdate = true;
+}
+
+const phone = new THREE.Group();
+scene.add(phone);
+const body = new THREE.Mesh(new RoundedBoxGeometry(2.0, 4.2, 0.22, 8, 0.28), new THREE.MeshStandardMaterial({ color: 0x1c1c1e, metalness: 0.8, roughness: 0.3 }));
+phone.add(body);
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.84, 3.98), new THREE.MeshBasicMaterial({ map: uiTex, toneMapped: false }));
+screen.position.z = 0.111;
+phone.add(screen);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+const key = new THREE.DirectionalLight(0xfff1e0, 2.5); key.position.set(3, 4, 5); scene.add(key);
+
+function loop(ms) {
+  const t = ms / 1000;
+  drawUI(t);
+  phone.rotation.y = -0.35 + Math.sin(t * 0.7) * 0.15;
+  phone.rotation.x = -0.08;
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

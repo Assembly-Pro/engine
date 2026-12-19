@@ -1,0 +1,17 @@
+{
+  "name": "Behind Me",
+  "tags": ["bold", "dramatic", "lifestyle", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Anton",
+    "weight": 400,
+    "size": 230,
+    "case": "upper",
+    "y": 0.36,
+    "shadow_offset": [0, 6],
+    "shadow_blur": 24,
+    "shadow_color": "#00000080",
+    "group": {"max_chars": 10, "lines": 1, "max_words": 1},
+    "animation": {"in": {"kind": "scale-in", "unit": "word"}, "key": {"kind": "slam"}}
+  }
+}

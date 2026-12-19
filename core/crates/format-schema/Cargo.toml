@@ -1,0 +1,24 @@
+[package]
+name = "assembly-format-schema"
+description = "JSON Schema and field reference of .assembly project files, generated from the Rust types (docs/format)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-format = { workspace = true }
+assembly-project = { workspace = true, features = ["schema"] }
+assembly-motion-project = { path = "../../../motion/crates/project", features = ["schema"] }
+schemars = "1.2"
+serde_json = { workspace = true }
+
+[dev-dependencies]
+assembly-time = { workspace = true }
+assembly-motion-time = { path = "../../../motion/crates/time" }
+assembly-motion-color = { path = "../../../motion/crates/color" }
+jsonschema = { version = "0.61", default-features = false }

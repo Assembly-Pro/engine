@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "assembly-headless": {
+      "command": "target/release/assembly",
+      "args": [
+        "mcp",
+        "--demo"
+      ]
+    }
+  }
+}

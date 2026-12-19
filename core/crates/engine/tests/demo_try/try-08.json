@@ -1,0 +1,54 @@
+{
+ "n": 8,
+ "note": "the Position code of Dot 18, pasted onto Dots 19 to 24",
+ "commands": [
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Dot 19",
+    "path": "transform/position",
+    "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Dot 20",
+    "path": "transform/position",
+    "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Dot 21",
+    "path": "transform/position",
+    "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Dot 22",
+    "path": "transform/position",
+    "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Dot 23",
+    "path": "transform/position",
+    "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Dot 24",
+    "path": "transform/position",
+    "expression": "var k = thisComp.layer(\"Dot 1\").index - index;\nvar a = k * Math.PI / 12 + time * 0.12;\nvar r = (230 + 20 * Math.sin(time * 4 - k * Math.PI / 6)) * ease(time, 0.1, 0.9, 0, 1);\n[960 + r * Math.cos(a), 640 + r * Math.sin(a)]"
+   }
+  }
+ ]
+}

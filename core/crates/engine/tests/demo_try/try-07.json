@@ -1,0 +1,24 @@
+{
+ "n": 7,
+ "note": "key the glow back up and set the leak to Screen",
+ "commands": [
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Sign",
+    "path": "effects/#1/intensity",
+    "time": 3.0,
+    "value": 1.5
+   }
+  },
+  {
+   "id": "layer.setBlendMode",
+   "params": {
+    "layers": [
+     "Leak"
+    ],
+    "mode": "Screen"
+   }
+  }
+ ]
+}

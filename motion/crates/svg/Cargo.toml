@@ -1,0 +1,21 @@
+[package]
+name = "assembly-motion-svg"
+description = "SVG import: parses SVG 1.1 / SVG 2 static vector content (paths, basic shapes, groups, transforms, use, CSS styles, text, solid and gradient fills/strokes, opacity) and rasterises it at any scale"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-geom = { workspace = true }
+assembly-motion-raster = { workspace = true }
+assembly-motion-path = { workspace = true }
+assembly-motion-text = { workspace = true }
+kurbo = { workspace = true }
+roxmltree = "0.21"
+# Embedded `<image>` pictures (data: URIs).
+image = { workspace = true }
+rayon = { workspace = true }

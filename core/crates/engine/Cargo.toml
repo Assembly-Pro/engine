@@ -1,0 +1,79 @@
+[package]
+name = "assembly-engine"
+description = "Assembly Pro Engine engine façade: session, command registry, history, media pool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+
+[dependencies]
+assembly-motion-engine = { path = "../../../motion/crates/engine" }
+assembly-motion-expr = { path = "../../../motion/crates/expr" }
+assembly-motion-script = { path = "../../../motion/crates/script" }
+assembly-motion-lottie = { path = "../../../motion/crates/lottie" }
+# Design files: still media (design_stills.rs) and editable layers (graphics.import, graphic_import.rs)
+assembly-motion-svg = { path = "../../../motion/crates/svg" }
+assembly-motion-pdf = { path = "../../../motion/crates/pdf" }
+assembly-motion-psd = { path = "../../../motion/crates/psd" }
+assembly-motion-effects = { path = "../../../motion/crates/effects" }
+assembly-time = { workspace = true }
+assembly-geom = { workspace = true }
+assembly-color = { workspace = true }
+assembly-frame = { workspace = true }
+assembly-media = { workspace = true }
+assembly-codecs = { workspace = true }
+assembly-project = { workspace = true }
+assembly-scene = { workspace = true }
+assembly-edit = { workspace = true }
+assembly-render = { workspace = true }
+assembly-scopes = { workspace = true }
+assembly-text = { workspace = true }
+assembly-audio-dsp = { workspace = true }
+assembly-export = { workspace = true }
+assembly-mxf = { workspace = true }
+assembly-format = { workspace = true }
+assembly-interchange = { workspace = true }
+assembly-captions = { workspace = true }
+# media.transcribe (transcribe.rs): the built-in speech-to-text, model downloaded on first use
+assembly-speech = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10.9"
+# share_process: Chat log timestamps, and the API-key patterns removed from a share
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+regex = "1"
+thiserror = { workspace = true }
+log = { workspace = true }
+web-time = "1"
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# Asset library downloads (asset_library.rs); the web host brings its own network through Services.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# graphics.code.capture / `assembly replay`: records a local HTML / SVG page with no browser and no Node (graphic_code.rs)
+assembly-html = { workspace = true }
+# Motion graphics composite on appa-motion's GPU compositor (podcast_graphics_gpu.rs).
+assembly-motion-gpu = { path = "../../../motion/crates/gpu" }
+# Effect plug-ins (plugins.rs): the sandboxed WebAssembly runtime (wasmi) and the plug-in registry.
+assembly-motion-plugin = { path = "../../../motion/crates/plugin", features = ["wasm"] }
+ureq = { version = "=3.4.2", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+rustls-rustcrypto = "0.0.2-alpha"
+zip = { version = "=7.2.0", default-features = false, features = ["deflate-flate2"] }
+
+# Trash for files on other disks (relink.rs `volume_trash`); already in the lock through the app (MIT).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSFileManager", "NSURL", "NSError", "NSString"] }
+
+[dev-dependencies]
+assembly-testkit = { workspace = true }
+# the desktop app's shared export device (`tests/app_export_gpu.rs`)
+# backends named, not left to feature unification: DX12 + Vulkan on Windows, Metal on macOS
+wgpu = { version = "30", features = ["wgsl", "metal", "dx12", "vulkan"] }
+pollster = "0.4"

@@ -1,0 +1,19 @@
+{
+ "n": 10,
+ "name": "Hint gap",
+ "note": "The gap before the end card (lesson 10's editing task): a dashed film frame with two arrows pointing at each other, over the empty V1. Sits on V3 (sync lock off) so closing the gap is never blocked; Check turns it off once lesson 10 is solved.",
+ "duration": 1.5,
+ "seconds": 1.0,
+ "commands": [
+  {"id": "kit.ghost", "params": {"name": "Hint frame", "kind": "rounded", "size": [1280, 720], "position": [960, 540], "from": 0.5, "width": 6, "dash": [28, 18], "opacity": 90}},
+  {"id": "layer.select", "params": {"layers": []}},
+  {"id": "shape.newPath", "params": {"name": "Hint arrow in", "vertices": [[420, 540], [860, 540]], "closed": false, "fill": false, "stroke": "#FF5C38", "strokeWidth": 12}},
+  {"id": "layer.select", "params": {"layers": []}},
+  {"id": "shape.newPath", "params": {"name": "Hint arrow in head", "vertices": [[800, 480], [866, 540], [800, 600]], "closed": false, "fill": false, "stroke": "#FF5C38", "strokeWidth": 12}},
+  {"id": "layer.select", "params": {"layers": []}},
+  {"id": "shape.newPath", "params": {"name": "Hint arrow out", "vertices": [[1500, 540], [1060, 540]], "closed": false, "fill": false, "stroke": "#FF5C38", "strokeWidth": 12}},
+  {"id": "layer.select", "params": {"layers": []}},
+  {"id": "shape.newPath", "params": {"name": "Hint arrow out head", "vertices": [[1120, 480], [1054, 540], [1120, 600]], "closed": false, "fill": false, "stroke": "#FF5C38", "strokeWidth": 12}},
+  {"id": "kit.hint", "params": {"layers": ["Hint arrow in", "Hint arrow in head", "Hint arrow out", "Hint arrow out head"], "from": 0.5, "opacity": 100}}
+ ]
+}

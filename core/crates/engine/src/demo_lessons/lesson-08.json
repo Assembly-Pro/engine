@@ -1,0 +1,104 @@
+{
+ "n": 8,
+ "title": "Dot ring",
+ "task": "Six dots fell out of the ring. Give them the same code as the others.",
+ "hints": [
+  "Every dot runs the same code; six dots have none.",
+  "Select the ringed dot, press EE, copy its Position code.",
+  "Select Dots 19 to 24, Option-click Position's stopwatch, paste, Cmd+Enter."
+ ],
+ "check": {
+  "times": [
+   2.0,
+   4.0,
+   6.0
+  ],
+  "dots": {
+   "Dot 19": [
+    [
+     1010,
+     436
+    ],
+    [
+     1069,
+     431
+    ],
+    [
+     1124,
+     453
+    ]
+   ],
+   "Dot 20": [
+    [
+     1062,
+     455
+    ],
+    [
+     1112,
+     474
+    ],
+    [
+     1168,
+     501
+    ]
+   ],
+   "Dot 21": [
+    [
+     1110,
+     483
+    ],
+    [
+     1142,
+     524
+    ],
+    [
+     1193,
+     561
+    ]
+   ],
+   "Dot 22": [
+    [
+     1154,
+     522
+    ],
+    [
+     1161,
+     577
+    ],
+    [
+     1198,
+     624
+    ]
+   ],
+   "Dot 23": [
+    [
+     1188,
+     574
+    ],
+    [
+     1170,
+     631
+    ],
+    [
+     1184,
+     685
+    ]
+   ],
+   "Dot 24": [
+    [
+     1206,
+     635
+    ],
+    [
+     1170,
+     687
+    ],
+    [
+     1156,
+     737
+    ]
+   ]
+  },
+  "tolerance": 15
+ }
+}

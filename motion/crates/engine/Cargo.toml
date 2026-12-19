@@ -1,0 +1,39 @@
+[package]
+name = "assembly-motion-engine"
+description = "The Assembly Pro Engine engine: session, undo history, editor state and the command registry every frontend (UI, CLI, control channel, MCP) dispatches through"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-time = { workspace = true }
+assembly-motion-geom = { workspace = true }
+assembly-motion-color = { workspace = true }
+assembly-motion-keyframe = { workspace = true }
+assembly-motion-project = { workspace = true }
+assembly-motion-raster = { workspace = true }
+assembly-motion-path = { workspace = true }
+assembly-motion-text = { workspace = true }
+assembly-motion-effects = { workspace = true }
+assembly-motion-render = { workspace = true }
+assembly-motion-segment = { workspace = true }
+assembly-motion-track = { workspace = true }
+assembly-motion-model = { workspace = true }
+assembly-motion-lottie = { workspace = true }
+assembly-motion-interchange = { workspace = true }
+assembly-motion-psd = { workspace = true }
+kurbo = { workspace = true }
+assembly-motion-svg = { workspace = true }
+assembly-motion-pdf = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+rayon = { workspace = true }
+image = { workspace = true }
+web-time = { workspace = true }
+exr = { workspace = true }

@@ -1,0 +1,8 @@
+asset: assembly-cutout.ttf
+title: Assembly Cutout Regular, editable vector wordmark lettering
+author: The Nunito Project Authors; derivative by Assembly Pro contributors
+source: https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/nunito
+license: OFL-1.1
+license-file: assembly-cutout-OFL.txt
+added: 2026-10-25 by Assembly Pro contributors
+notes: Renamed derivative of Nunito 700, built by apps/editor/scripts/prepare-buggin-wordmark.py. Offset 65/1000-em knockout outlines, uppercase display. Approximation of the reference treatment, not an official Genius typeface. Source SHA256 bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207.

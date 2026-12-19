@@ -1,0 +1,17 @@
+{
+  "name": "News",
+  "tags": ["serious", "news", "landscape"],
+  "look": {
+    "font": "Roboto",
+    "weight": 700,
+    "size": 52,
+    "align": "left",
+    "background_mode": "block",
+    "background_color": "#0b3d91",
+    "background_pad": [0.35, 0.2],
+    "margin": 0.07,
+    "key": {"color": "#ffd23f"},
+    "group": {"max_chars": 44, "lines": 2},
+    "animation": {"in": {"kind": "slide-right", "unit": "caption"}}
+  }
+}

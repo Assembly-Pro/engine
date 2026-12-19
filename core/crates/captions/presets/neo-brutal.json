@@ -1,0 +1,21 @@
+{
+  "name": "Neo-Brutal",
+  "tags": ["bold", "playful", "business", "vertical"],
+  "look": {
+    "font": "Archivo Black",
+    "weight": 400,
+    "size": 70,
+    "case": "upper",
+    "color": "#111111",
+    "background_mode": "block",
+    "background_color": "#ffe14d",
+    "background_pad": [0.35, 0.15],
+    "y": 0.66,
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "pop-in", "unit": "caption"}, "key": {"kind": "pop"}}
+  },
+  "variants": {
+    "pink": {"background_color": "#ff8fc7"},
+    "blue": {"background_color": "#7cc4ff"}
+  }
+}

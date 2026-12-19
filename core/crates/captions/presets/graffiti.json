@@ -1,0 +1,20 @@
+{
+  "name": "Graffiti",
+  "tags": ["bold", "playful", "music", "sports", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Permanent Marker",
+    "weight": 400,
+    "size": 88,
+    "outline": 5,
+    "outline_color": "#111111",
+    "shadow_offset": [4, 5],
+    "shadow_color": "#111111",
+    "key": {"color": "#ff2bd6"},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 3},
+    "animation": {"in": {"kind": "pop-in", "unit": "word"}, "key": {"kind": "wiggle"}}
+  },
+  "variants": {
+    "lime": {"key": {"color": "#a6ff00"}}
+  }
+}

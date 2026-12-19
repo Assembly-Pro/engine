@@ -1,0 +1,17 @@
+{
+ "n": 5,
+ "title": "Captions",
+ "task": "Light the whole caption, word by word, to the end of the line.",
+ "hints": [
+  "The highlight is a text animator; its selection stopped halfway.",
+  "Caption: Text > Animators > Highlight > Range Selector 1 > End.",
+  "Key End at 100 at 5 s."
+ ],
+ "check": {
+  "layer": "Caption",
+  "before": 1.0,
+  "maxBefore": 30,
+  "after": 8.0,
+  "minAfter": 95
+ }
+}

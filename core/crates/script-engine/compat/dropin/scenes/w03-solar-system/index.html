@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Solar System</title>
+<style>body{margin:0;overflow:hidden;background:#000}</style>
+</head>
+<body>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 2000);
+camera.position.set(0, 40, 70);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.5;
+
+// starfield
+const starGeo = new THREE.BufferGeometry();
+const starPos = [];
+for (let i = 0; i < 3000; i++) starPos.push((Math.random() - 0.5) * 1000, (Math.random() - 0.5) * 1000, (Math.random() - 0.5) * 1000);
+starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.7 })));
+
+const sun = new THREE.Mesh(new THREE.SphereGeometry(5, 64, 64), new THREE.MeshBasicMaterial({ color: 0xffcc33 }));
+scene.add(sun);
+scene.add(new THREE.PointLight(0xffffff, 3, 0, 0));
+scene.add(new THREE.AmbientLight(0x333333));
+
+const planets = [
+  { name: 'Mercury', r: 0.8, d: 9, color: 0xaaaaaa, speed: 4.1 },
+  { name: 'Venus', r: 1.4, d: 13, color: 0xe6c27a, speed: 1.6 },
+  { name: 'Earth', r: 1.5, d: 18, color: 0x3a7bd5, speed: 1.0 },
+  { name: 'Mars', r: 1.1, d: 23, color: 0xc1440e, speed: 0.53 },
+  { name: 'Jupiter', r: 3.2, d: 32, color: 0xd8ca9d, speed: 0.08 },
+  { name: 'Saturn', r: 2.7, d: 42, color: 0xead6b8, speed: 0.03 },
+].map((p) => {
+  const pivot = new THREE.Object3D();
+  scene.add(pivot);
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(p.r, 32, 32), new THREE.MeshStandardMaterial({ color: p.color }));
+  mesh.position.x = p.d;
+  pivot.add(mesh);
+  if (p.name === 'Saturn') {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(3.5, 5.5, 64), new THREE.MeshBasicMaterial({ color: 0xc9b38a, side: THREE.DoubleSide, transparent: true, opacity: 0.7 }));
+    ring.rotation.x = Math.PI / 2.4;
+    mesh.add(ring);
+  }
+  const orbit = new THREE.Mesh(new THREE.RingGeometry(p.d - 0.05, p.d + 0.05, 128), new THREE.MeshBasicMaterial({ color: 0x444444, side: THREE.DoubleSide }));
+  orbit.rotation.x = Math.PI / 2;
+  scene.add(orbit);
+  return { ...p, pivot, mesh };
+});
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const delta = clock.getDelta();
+  planets.forEach((p) => { p.pivot.rotation.y += p.speed * delta; p.mesh.rotation.y += delta; });
+  sun.rotation.y += 0.1 * delta;
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+</script>
+</body>
+</html>

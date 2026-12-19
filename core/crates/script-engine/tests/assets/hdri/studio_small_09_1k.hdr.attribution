@@ -1,0 +1,7 @@
+asset: studio_small_09_1k.hdr
+title: Studio Small 09 (1k Radiance HDR)
+author: Sergej Majboroda (Poly Haven)
+source: https://polyhaven.com/a/studio_small_09
+license: CC0-1.0
+added: 2026-11-11
+notes: Test fixture for sandboxed HDR environment loading (script-engine).

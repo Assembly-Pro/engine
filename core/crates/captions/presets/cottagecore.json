@@ -1,0 +1,17 @@
+{
+  "name": "Cottagecore",
+  "tags": ["cute", "calm", "lifestyle", "food", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Young Serif",
+    "weight": 400,
+    "size": 64,
+    "color": "#fff6e9",
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#5b3a2ecc",
+    "key": {"color": "#f6a6b2", "font": "Fraunces", "italic": true, "weight": 900},
+    "group": {"max_chars": 20, "lines": 2},
+    "animation": {"in": {"kind": "fade-in", "unit": "word"}}
+  }
+}

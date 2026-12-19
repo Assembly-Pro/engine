@@ -1,0 +1,34 @@
+[package]
+name = "assembly-motion-host"
+description = "Builds a fully wired Assembly Pro Engine session: media decoding (Assembly Pro Engine codecs), importer, the expression engine and scripting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-engine = { workspace = true }
+assembly-motion-project = { workspace = true }
+assembly-motion-media = { workspace = true }
+assembly-motion-expr = { workspace = true }
+assembly-motion-script = { workspace = true }
+assembly-motion-export = { workspace = true }
+assembly-motion-plugin = { workspace = true }
+
+# WebAssembly effect plug-ins run in wasmi on native builds.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+assembly-motion-plugin = { workspace = true, features = ["wasm"] }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+assembly-motion-psd = { workspace = true }
+assembly-motion-svg = { workspace = true }
+assembly-motion-pdf = { workspace = true }
+assembly-motion-raster = { workspace = true }
+assembly-motion-time = { workspace = true }
+assembly-motion-interchange = { workspace = true }
+image = { workspace = true }
+rayon = { workspace = true }

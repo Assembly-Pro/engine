@@ -1,0 +1,15 @@
+{
+  "name": "Word Boxes",
+  "tags": ["serious", "news", "education", "landscape"],
+  "look": {
+    "font": "Roboto",
+    "weight": 700,
+    "size": 58,
+    "background_mode": "word",
+    "background_color": "#000000d9",
+    "background_pad": [0.08, 0.05],
+    "background_radius": 0.18,
+    "active": {"bg": {"color": "#e11d48", "pad": [0.16, 0.06], "radius": 0.18}},
+    "group": {"max_chars": 30, "lines": 2}
+  }
+}

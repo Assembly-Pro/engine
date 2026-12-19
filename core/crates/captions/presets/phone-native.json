@@ -1,0 +1,19 @@
+{
+  "name": "Phone Native",
+  "tags": ["calm", "playful", "lifestyle", "vertical"],
+  "look": {
+    "font": "TikTok Sans",
+    "weight": 700,
+    "size": 60,
+    "color": "#111111",
+    "background_color": "#ffffff",
+    "background_radius": 0.28,
+    "background_pad": [0.35, 0.06],
+    "y": 0.5,
+    "group": {"max_chars": 20, "lines": 2}
+  },
+  "variants": {
+    "dark": {"color": "#ffffff", "background_color": "#000000"},
+    "translucent": {"color": "#ffffff", "background_color": "#00000099"}
+  }
+}

@@ -1,0 +1,12 @@
+three.js r186.1 (npm three@0.186.1), MIT License - see LICENSE. Vendored unmodified.
+Addons added for sandboxed asset loading (same npm three@0.186.1 package, unmodified): loaders/HDRLoader.js,
+RGBELoader.js, EXRLoader.js, FontLoader.js, TTFLoader.js, geometries/TextGeometry.js, libs/fflate.module.js
+(fflate, MIT, Copyright (c) 2023 Arjun Barrett).
+lights/RectAreaLightTexturesLib.js (same package, unmodified; LTC data for RectAreaLight, used by the 3D editor's Area light).
+webgl-compat lane (same package, unmodified): tsl/display/FXAANode.js, SMAANode.js, AfterImageNode.js, FilmNode.js,
+RGBShiftNode.js, DotScreenNode.js, Sepia.js, and the whole shaders/ folder. The WebGL postprocessing/ files were removed
+(those imports resolve to vendor/appa/postprocessing.js).
+loaders/SVGLoader.js (same package, unmodified; SVG files to ShapePaths, uses the engine's XML DOMParser shim).
+code3d-gaps lane (same package, unmodified): geometries/RoundedBoxGeometry.js (identical bytes in npm three@0.186.1 and
+0.187.0; also imported by the web-page drop-ins), tsl/display/OutlineNode.js (OutlinePass maps onto it in vendor/appa/postprocessing.js).
+compat-scene3d lane (same package, unmodified): loaders/OBJLoader.js (OBJ models for scene3d.import).

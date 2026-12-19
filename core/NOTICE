@@ -1,0 +1,45 @@
+Assembly Pro Engine (core/)
+Copyright (c) 2026 the Assembly Pro contributors.
+Licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). See LICENSE.
+With an additional permission for plug-ins (AGPL section 7): see LICENSE-PLUGIN-EXCEPTION.
+
+Based on FilmCraft
+Copyright (c) 2026 ArtCraft Team and the FilmCraft contributors.
+FilmCraft is licensed under the MIT License or the Apache License, Version 2.0, at your option. Its
+license texts and copyright notice are kept unchanged in LICENSE-MIT-upstream and
+LICENSE-APACHE-upstream.
+
+Which parts derive from FilmCraft: this repository is a modified version of FilmCraft 0.2.1
+(https://github.com/storytold/filmcraft). Files that exist in that release, and code carried over
+from them, derive from FilmCraft; that upstream code stays available under MIT OR Apache-2.0 at its
+origin. The changes and additions made since then are the work of the Assembly Pro contributors and
+are released here under AGPL-3.0-only. Compare with the upstream release to see the exact lines.
+
+This project is not affiliated with or endorsed by the ArtCraft Team, and it contains none of their
+trademarks or logos.
+
+Contributions to this repository are submitted under MIT OR Apache-2.0 (see CONTRIBUTING.md).
+
+The project file format specification in docs/format/ is licensed separately under the Apache
+License, Version 2.0, so anyone may implement the format (docs/format/LICENSE).
+
+Third-party material
+
+This product bundles third-party material under its own licenses, listed below. The per-file
+list (author, source, license) is in ATTRIBUTION.md.
+
+Inter font (assets/fonts/Inter-*.ttf) — OFL-1.1. See assets/fonts/OFL-Inter.txt.
+Noto Serif font (assets/fonts/NotoSerif-Regular.ttf) — OFL-1.1. See assets/fonts/OFL-NotoSerif.txt.
+JetBrains Mono font (assets/fonts/JetBrainsMono-Regular.ttf) — OFL-1.1. See assets/fonts/OFL-JetBrainsMono.txt.
+Bundled font library (assets/fonts/library/*.ttf): Roboto, Montserrat, Poppins, Noto Sans, Noto Sans Arabic,
+Noto Sans Hebrew, Noto Sans Devanagari, Noto Sans Thai, Oswald, Bebas Neue, Anton, Archivo Black, Noto Serif,
+EB Garamond, DM Serif Display, JetBrains Mono, Nunito, Caveat and Pacifico — OFL-1.1; Luckiest Guy and Permanent
+Marker — Apache-2.0. Each family's licence is assets/fonts/library/OFL-<Family>.txt or LICENSE-<Family>.txt.
+Speech-to-text, downloaded on first use of media.transcribe (not bundled): NVIDIA Parakeet TDT 0.6B v3
+(https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3; int8 ONNX export by istupakov) — CC-BY-4.0, and Microsoft
+ONNX Runtime — MIT. See ATTRIBUTION.md ("Downloaded at runtime").
+Vendored code in crates/script-engine (Deno's deno_web and deno_webidl JavaScript, a modified deno_webgpu, three.js,
+opentype.js) — MIT, each with its license file kept next to the code (vendor/*/LICENSE*, forks/deno_webgpu/LICENSE.md).
+No-browser page renderer (crates/html/vendor): Blitz, anyrender_vello_cpu and anyrender_svg (DioxusLabs) and Parley
+(the Linebender contributors), modified copies — MIT OR Apache-2.0, license texts next to each copy; Stylo (Mozilla /
+Servo, a crates.io dependency used unmodified) — MPL-2.0. See crates/html/vendor/README.md.

@@ -1,0 +1,1 @@
+{ "name": "mc-fixture", "private": true, "dependencies": { "@motion-canvas/core": "*", "@motion-canvas/2d": "*" } }

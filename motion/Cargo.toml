@@ -1,0 +1,189 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+default-members = ["crates/*"]
+
+[workspace.package]
+version = "0.3.1"
+edition = "2024"
+license = "AGPL-3.0-only"
+rust-version = "1.95"
+repository = "https://github.com/Assembly-Pro/engine"
+
+[workspace.dependencies]
+# internal
+assembly-motion-time = { path = "crates/time" }
+assembly-motion-geom = { path = "crates/geom" }
+assembly-motion-color = { path = "crates/color" }
+assembly-motion-raster = { path = "crates/raster" }
+assembly-motion-path = { path = "crates/path" }
+assembly-motion-keyframe = { path = "crates/keyframe" }
+assembly-motion-project = { path = "crates/project" }
+assembly-motion-text = { path = "crates/text" }
+assembly-motion-effects = { path = "crates/effects" }
+assembly-motion-track = { path = "crates/track" }
+assembly-motion-segment = { path = "crates/segment" }
+assembly-motion-model = { path = "crates/model" }
+assembly-motion-render = { path = "crates/render" }
+assembly-motion-gpu = { path = "crates/gpu" }
+assembly-motion-media = { path = "crates/media" }
+assembly-motion-export = { path = "crates/export" }
+assembly-motion-expr = { path = "crates/expr" }
+assembly-motion-lottie = { path = "crates/lottie" }
+assembly-motion-interchange = { path = "crates/interchange" }
+assembly-motion-pdf = { path = "crates/pdf" }
+assembly-motion-psd = { path = "crates/psd" }
+assembly-motion-vp9enc = { path = "crates/vp9enc" }
+assembly-motion-svg = { path = "crates/svg" }
+assembly-motion-engine = { path = "crates/engine" }
+assembly-motion-host = { path = "crates/host" }
+assembly-motion-automation = { path = "crates/automation" }
+assembly-motion-opusenc = { path = "crates/opusenc" }
+assembly-motion-script = { path = "crates/script" }
+assembly-motion-hevcenc = { path = "crates/hevcenc" }
+assembly-motion-av1enc = { path = "crates/av1enc" }
+assembly-motion-plugin = { path = "crates/plugin" }
+
+# foundation
+thiserror = "2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+log = "0.4"
+rayon = "1"
+# std::time::Instant/SystemTime on native; the browser clock on wasm32 (std's panic there).
+web-time = "1"
+gif = "0.14"
+proptest = "1"
+
+# scripting (expressions)
+boa_engine = { version = "0.22", default-features = false }
+# WebAssembly effect plug-ins (sandboxed interpreter; MIT/Apache-2.0, pure Rust)
+wasmi = { version = "2", default-features = false, features = ["std", "validate", "wat", "deterministic", "portable-dispatch"] }
+
+# geometry / fonts
+kurbo = { version = "0.13", features = ["serde"] }
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+skrifa = { version = "0.44", default-features = false, features = ["std"] }
+harfrust = { version = "0.12", default-features = false, features = ["std"] }
+exr = "1.74"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+# media codecs + containers: Assembly Pro Engine's pure-Rust crates, by path from the engine checkout
+# that sits next to this repo (plan/adr/0001). Only `crates/media`, `crates/export` and `crates/interchange` may depend on these.
+assembly-codecs = { path = "../core/crates/codecs" }
+assembly-media = { path = "../core/crates/media" }
+assembly-frame = { path = "../core/crates/frame" }
+assembly-color = { path = "../core/crates/color" }
+assembly-time = { path = "../core/crates/time" }
+# encoders + muxer (crates/export)
+assembly-h264enc = { path = "../core/crates/h264enc" }
+assembly-prores = { path = "../core/crates/prores" }
+assembly-aac = { path = "../core/crates/aac" }
+assembly-isobmff = { path = "../core/crates/isobmff" }
+# decoder used as the round-trip oracle of assembly-motion-opusenc (crates/export dev-dependency)
+assembly-opus = { path = "../core/crates/opus" }
+assembly-vp9 = { path = "../core/crates/vp9" }
+# decoders used as the round-trip oracles of assembly-motion-hevcenc / assembly-motion-av1enc (dev-dependencies only)
+assembly-hevc = { path = "../core/crates/hevc" }
+assembly-av1 = { path = "../core/crates/av1" }
+# timeline interchange (EDL, FCP7 XML, FCPXML, OTIO) for the reference editor interop (crates/interchange only)
+assembly-interchange = { path = "../core/crates/interchange" }
+assembly-project = { path = "../core/crates/project" }
+assembly-geom = { path = "../core/crates/geom" }
+
+# gpu (the same wgpu eframe / egui-wgpu use)
+wgpu = { version = "30.0.1", features = ["fragile-send-sync-non-atomic-wasm"] }
+bytemuck = "1"
+pollster = "0.4"
+
+# ui
+egui = "0.36"
+eframe = { version = "0.36", default-features = false }
+egui_kittest = "0.36"
+rfd = "0.17"
+cpal = "0.16"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+needless_range_loop = "allow"
+type_complexity = "allow"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev]
+opt-level = 1
+
+# Pixel hot loops: keep debug builds interactive.
+[profile.dev.package.assembly-motion-raster]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-render]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-gpu]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-effects]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-track]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-path]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-media]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-opusenc]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-export]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-vp9enc]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-hevcenc]
+opt-level = 3
+
+[profile.dev.package.assembly-motion-av1enc]
+opt-level = 3
+
+# Assembly Pro Engine codec hot loops (same settings as Assembly Pro Engine's own workspace).
+[profile.dev.package.assembly-h264]
+opt-level = 3
+
+[profile.dev.package.assembly-h264enc]
+opt-level = 3
+
+[profile.dev.package.assembly-hevc]
+opt-level = 3
+
+[profile.dev.package.assembly-vp9]
+opt-level = 3
+
+[profile.dev.package.assembly-prores]
+opt-level = 3
+
+[profile.dev.package.assembly-dnx]
+opt-level = 3
+
+[profile.dev.package.assembly-av1]
+opt-level = 3
+
+[profile.dev.package.assembly-aac]
+opt-level = 3
+
+[profile.dev.package.assembly-opus]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

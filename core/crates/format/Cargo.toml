@@ -1,0 +1,20 @@
+[package]
+name = "assembly-format"
+description = "Assembly Pro Engine .assembly files: schema versions + migrations, atomic saves, auto-save naming and rotation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-project = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+assembly-time = { workspace = true }
+assembly-media = { workspace = true }

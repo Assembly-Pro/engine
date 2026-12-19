@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kinetic Typography</title>
+<style>body { margin: 0; background: #111; overflow: hidden; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const dpr = window.devicePixelRatio || 1;
+canvas.width = innerWidth * dpr;
+canvas.height = innerHeight * dpr;
+canvas.style.width = innerWidth + 'px';
+canvas.style.height = innerHeight + 'px';
+ctx.scale(dpr, dpr);
+
+const words = ['MAKE', 'IDEAS', 'MOVE'];
+const palette = ['#ff4d6d', '#ffd166', '#06d6a0'];
+const easeOutElastic = (x) => x === 0 ? 0 : x === 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * (2 * Math.PI) / 3) + 1;
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const t0 = performance.now();
+
+function render() {
+  const t = (performance.now() - t0) / 1000;
+  ctx.fillStyle = '#111';
+  ctx.fillRect(0, 0, innerWidth, innerHeight);
+  const cx = innerWidth / 2, cy = innerHeight / 2;
+  words.forEach((word, i) => {
+    const local = clamp01((t - i * 0.35) / 0.9);
+    const s = easeOutElastic(local);
+    ctx.save();
+    ctx.translate(cx, cy - 80 + i * 80);
+    ctx.rotate((1 - s) * (i % 2 ? 0.4 : -0.4));
+    ctx.scale(s, s);
+    ctx.font = '900 76px "Arial Black", Impact, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = palette[i];
+    ctx.globalAlpha = clamp01(local * 3);
+    ctx.fillText(word, 0, 0);
+    ctx.restore();
+  });
+  // underline sweep
+  const u = clamp01((t - 1.4) / 0.5);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(cx - 160, cy + 130, 320 * u, 6);
+  requestAnimationFrame(render);
+}
+render();
+</script>
+</body>
+</html>

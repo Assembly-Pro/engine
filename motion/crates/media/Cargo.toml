@@ -1,0 +1,31 @@
+[package]
+name = "assembly-motion-media"
+description = "Footage import: probing, stills, image sequences, video and audio via Assembly Pro Engine's pure-Rust codecs, memory-budgeted frame cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-time = { workspace = true }
+assembly-motion-project = { workspace = true }
+assembly-motion-raster = { workspace = true }
+assembly-motion-render = { workspace = true }
+assembly-motion-psd = { workspace = true }
+assembly-motion-svg = { workspace = true }
+assembly-motion-pdf = { workspace = true }
+assembly-motion-model = { workspace = true }
+assembly-codecs = { workspace = true }
+assembly-media = { workspace = true }
+assembly-frame = { workspace = true }
+assembly-color = { workspace = true }
+assembly-time = { workspace = true }
+exr = { workspace = true }
+image = { workspace = true, features = ["gif", "webp", "tiff", "bmp", "exr"] }
+rayon = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }

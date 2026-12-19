@@ -1,0 +1,16 @@
+{
+  "name": "16mm Film",
+  "tags": ["retro", "elegant", "documentary", "lifestyle", "landscape"],
+  "look": {
+    "background": false,
+    "shadow_offset": [0, 3],
+    "shadow_blur": 8,
+    "shadow_color": "#000000b3",
+    "font": "Young Serif",
+    "weight": 400,
+    "size": 52,
+    "color": "#f3e6c8",
+    "group": {"max_chars": 40, "lines": 2},
+    "animation": {"in": {"kind": "fade-in", "unit": "caption", "duration": 0.6}, "out": {"kind": "fade-out"}}
+  }
+}

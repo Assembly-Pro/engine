@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Syncing Icon</title>
+<style>body { margin: 0; height: 100vh; display: grid; place-items: center; background: #fff7ed; font-family: sans-serif; }</style>
+</head>
+<body>
+<svg width="640" height="360" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#f97316" />
+      <stop offset="1" stop-color="#db2777" />
+    </linearGradient>
+  </defs>
+  <circle cx="320" cy="170" r="90" fill="none" stroke="#fed7aa" stroke-width="14" />
+  <circle cx="320" cy="170" r="90" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="140 425">
+    <animateTransform attributeName="transform" type="rotate" from="0 320 170" to="360 320 170" dur="1.6s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="320" cy="80" r="12" fill="#db2777">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M0,0 a90,90 0 1,1 0,180 a90,90 0 1,1 0,-180" />
+  </circle>
+  <rect x="290" y="140" width="60" height="60" rx="12" fill="#f97316">
+    <animate attributeName="rx" values="12;30;12" dur="2s" repeatCount="indefinite" />
+    <animate attributeName="fill" values="#f97316;#db2777;#f97316" dur="2s" repeatCount="indefinite" />
+  </rect>
+  <text x="320" y="320" text-anchor="middle" font-size="24" font-weight="700" fill="#9a3412">Syncing your library
+    <animate attributeName="opacity" values="1;0.4;1" dur="1.2s" repeatCount="indefinite" />
+  </text>
+</svg>
+</body>
+</html>

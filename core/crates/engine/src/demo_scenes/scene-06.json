@@ -1,0 +1,1725 @@
+{
+ "n": 6,
+ "name": "Vertical clip",
+ "duration": 9,
+ "commands": [
+  [
+   {
+    "id": "layer.newSolid",
+    "params": {
+     "name": "Bg",
+     "color": "#000000"
+    }
+   },
+   {
+    "id": "effect.apply",
+    "params": {
+     "effect": "Gradient Ramp",
+     "layers": [
+      "Bg"
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/startColor",
+     "value": [
+      0.09019607843137255,
+      0.09019607843137255,
+      0.10588235294117647,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/endColor",
+     "value": [
+      0.050980392156862744,
+      0.050980392156862744,
+      0.058823529411764705,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/start",
+     "value": [
+      960,
+      0
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/end",
+     "value": [
+      960,
+      1080
+     ]
+    }
+   },
+   {
+    "id": "layer.newSolid",
+    "params": {
+     "name": "Wall",
+     "color": "#000000"
+    }
+   },
+   {
+    "id": "effect.apply",
+    "params": {
+     "effect": "Gradient Ramp",
+     "layers": [
+      "Wall"
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Wall",
+     "path": "effects/#1/startColor",
+     "value": [
+      0.16862745098039217,
+      0.3333333333333333,
+      0.3764705882352941,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Wall",
+     "path": "effects/#1/endColor",
+     "value": [
+      0.07450980392156863,
+      0.16470588235294117,
+      0.18823529411764706,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Wall",
+     "path": "effects/#1/start",
+     "value": [
+      960,
+      0
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Wall",
+     "path": "effects/#1/end",
+     "value": [
+      960,
+      1080
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Shelf",
+     "size": [
+      420,
+      14
+     ],
+     "position": [
+      430,
+      330
+     ],
+     "fill": "#3d6f78"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Book 1",
+     "size": [
+      40,
+      110
+     ],
+     "position": [
+      300,
+      268.0
+     ],
+     "fill": "#e3b341"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Book 2",
+     "size": [
+      34,
+      90
+     ],
+     "position": [
+      352,
+      278.0
+     ],
+     "fill": "#c96f4a"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Book 3",
+     "size": [
+      46,
+      120
+     ],
+     "position": [
+      404,
+      263.0
+     ],
+     "fill": "#8fb3c9"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Book 4",
+     "size": [
+      30,
+      80
+     ],
+     "position": [
+      456,
+      283.0
+     ],
+     "fill": "#f4f2ee"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Window",
+     "size": [
+      260,
+      420
+     ],
+     "position": [
+      1690,
+      380
+     ],
+     "fill": "#3f7882"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "On air box",
+     "size": [
+      190,
+      58
+     ],
+     "position": [
+      960,
+      250
+     ],
+     "fill": "#16161a"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "ON AIR",
+     "name": "On air",
+     "position": [
+      960,
+      262
+     ],
+     "size": 30,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      1.0,
+      0.3607843137254902,
+      0.2196078431372549
+     ],
+     "tracking": 200,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Host body",
+     "size": [
+      280,
+      330
+     ],
+     "position": [
+      640,
+      720
+     ],
+     "fill": "#6c8ebf"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Host head",
+     "size": [
+      140,
+      160
+     ],
+     "position": [
+      640,
+      480
+     ],
+     "fill": "#F4F2EE"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Host hair",
+     "size": [
+      150,
+      60
+     ],
+     "position": [
+      640,
+      418
+     ],
+     "fill": "#2a2320"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Guest body",
+     "size": [
+      280,
+      330
+     ],
+     "position": [
+      1280,
+      720
+     ],
+     "fill": "#e3b341"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Guest head",
+     "size": [
+      140,
+      160
+     ],
+     "position": [
+      1280,
+      480
+     ],
+     "fill": "#F4F2EE"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Guest hair",
+     "size": [
+      150,
+      60
+     ],
+     "position": [
+      1280,
+      418
+     ],
+     "fill": "#2a2320"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Host mic arm",
+     "size": [
+      10,
+      150
+     ],
+     "position": [
+      780,
+      760
+     ],
+     "fill": "#1b1b1f"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Host mic",
+     "size": [
+      46,
+      96
+     ],
+     "position": [
+      780,
+      670
+     ],
+     "fill": "#26262c"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Guest mic arm",
+     "size": [
+      10,
+      150
+     ],
+     "position": [
+      1140,
+      760
+     ],
+     "fill": "#1b1b1f"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Guest mic",
+     "size": [
+      46,
+      96
+     ],
+     "position": [
+      1140,
+      670
+     ],
+     "fill": "#26262c"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Desk",
+     "size": [
+      1560,
+      46
+     ],
+     "position": [
+      960,
+      860
+     ],
+     "fill": "#9a7653"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Desk front",
+     "size": [
+      1460,
+      200
+     ],
+     "position": [
+      960,
+      980
+     ],
+     "fill": "#5e4634"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Mug",
+     "size": [
+      56,
+      66
+     ],
+     "position": [
+      460,
+      805
+     ],
+     "fill": "#FBFAF8"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Laptop",
+     "size": [
+      220,
+      20
+     ],
+     "position": [
+      910,
+      828
+     ],
+     "fill": "#c9ccd2"
+    }
+   },
+   {
+    "id": "layer.precompose",
+    "params": {
+     "layers": [
+      "Wall",
+      "Shelf",
+      "Book 1",
+      "Book 2",
+      "Book 3",
+      "Book 4",
+      "Window",
+      "On air box",
+      "On air",
+      "Host body",
+      "Host head",
+      "Host hair",
+      "Guest body",
+      "Guest head",
+      "Guest hair",
+      "Host mic arm",
+      "Host mic",
+      "Guest mic arm",
+      "Guest mic",
+      "Desk",
+      "Desk front",
+      "Mug",
+      "Laptop"
+     ],
+     "name": "Recording"
+    }
+   },
+   {
+    "id": "edit.duplicate",
+    "params": {
+     "layers": [
+      "Recording"
+     ]
+    }
+   },
+   {
+    "id": "layer.rename",
+    "params": {
+     "name": "Room dim"
+    }
+   },
+   {
+    "id": "layer.arrange",
+    "params": {
+     "layers": [
+      "Room dim"
+     ],
+     "to": "backward"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Room dim",
+     "path": "transform/opacity",
+     "time": 5.6,
+     "value": 16
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Room dim",
+     "path": "transform/opacity",
+     "time": 6.2,
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.addMask",
+    "params": {
+     "layer": "Recording",
+     "shape": "rect",
+     "rect": [
+      0,
+      0,
+      1920,
+      1080
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Recording",
+     "path": "masks/mask/path",
+     "time": 0.4,
+     "value": {
+      "t": "Path",
+      "v": {
+       "closed": true,
+       "vertices": [
+        [
+         0,
+         0
+        ],
+        [
+         1920,
+         0
+        ],
+        [
+         1920,
+         1080
+        ],
+        [
+         0,
+         1080
+        ]
+       ],
+       "in_tangents": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "out_tangents": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Recording",
+     "path": "masks/mask/path",
+     "time": 2.0,
+     "value": {
+      "t": "Path",
+      "v": {
+       "closed": true,
+       "vertices": [
+        [
+         420,
+         190
+        ],
+        [
+         1600,
+         190
+        ],
+        [
+         1600,
+         880
+        ],
+        [
+         420,
+         880
+        ]
+       ],
+       "in_tangents": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "out_tangents": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Recording",
+     "path": "masks/mask/path",
+     "selectKeys": true
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Eyebrow mark",
+     "size": [
+      16,
+      16
+     ],
+     "position": [
+      104,
+      92
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "06   MASKS",
+     "name": "Eyebrow",
+     "position": [
+      128,
+      100
+     ],
+     "size": 26,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9568627450980393,
+      0.9490196078431372,
+      0.9333333333333333
+     ],
+     "tracking": 160,
+     "justify": "left"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Eyebrow",
+     "path": "transform/opacity",
+     "value": 70
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Phone",
+     "size": [
+      472,
+      808
+     ],
+     "position": [
+      1280,
+      560
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 12
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Phone",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Phone",
+     "path": "transform/opacity",
+     "time": 5.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Phone",
+     "path": "transform/opacity",
+     "time": 6.2,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Phone",
+     "path": "transform/scale",
+     "time": 5.6,
+     "value": [
+      118,
+      118
+     ]
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Phone",
+     "path": "transform/scale",
+     "time": 6.2,
+     "value": [
+      100,
+      100
+     ]
+    }
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Phone",
+     "path": "transform/scale",
+     "selectKeys": true
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "Clips included.",
+     "name": "Headline",
+     "position": [
+      560,
+      520
+     ],
+     "size": 88,
+     "font": "Space Grotesk",
+     "style": "Bold",
+     "fill": [
+      0.984313725490196,
+      0.9803921568627451,
+      0.9725490196078431
+     ],
+     "tracking": -10,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "ANYONE CAN EDIT",
+     "name": "Pillar",
+     "position": [
+      560,
+      582
+     ],
+     "size": 26,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      1.0,
+      0.3607843137254902,
+      0.2196078431372549
+     ],
+     "tracking": 260,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "time": 6.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "time": 6.6,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "selectKeys": true
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "time": 6.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "time": 6.6,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.select",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "selectKeys": true
+    }
+   },
+   {
+    "id": "keys.easyEase",
+    "params": {}
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Hint crop edge",
+     "size": [
+      1180,
+      690
+     ],
+     "position": [
+      1010.0,
+      535.0
+     ],
+     "stroke": "#FF5C38",
+     "strokeWidth": 5
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint crop edge",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint crop edge",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 18
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint crop edge",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 12
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crop edge",
+     "path": "transform/opacity",
+     "time": 0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crop edge",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crop edge",
+     "path": "transform/opacity",
+     "time": 2.12,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint crop edge",
+     "path": "transform/opacity",
+     "time": 2.9,
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Hint frame",
+     "size": [
+      432,
+      768
+     ],
+     "position": [
+      1280,
+      560
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint frame",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint frame",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 16
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint frame",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 12
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint frame",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint frame",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 85
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint frame",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint corner 1",
+     "vertices": [
+      [
+       1048.0,
+       224.0
+      ],
+      [
+       1048.0,
+       160.0
+      ],
+      [
+       1112.0,
+       160.0
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 8
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint corner 1",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint corner 1",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint corner 1",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint corner 1",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint corner 1",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint corner 2",
+     "vertices": [
+      [
+       1512.0,
+       224.0
+      ],
+      [
+       1512.0,
+       160.0
+      ],
+      [
+       1448.0,
+       160.0
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 8
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint corner 2",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint corner 2",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint corner 2",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint corner 2",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint corner 2",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint corner 3",
+     "vertices": [
+      [
+       1512.0,
+       896.0
+      ],
+      [
+       1512.0,
+       960.0
+      ],
+      [
+       1448.0,
+       960.0
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 8
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint corner 3",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint corner 3",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint corner 3",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint corner 3",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint corner 3",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint corner 4",
+     "vertices": [
+      [
+       1048.0,
+       896.0
+      ],
+      [
+       1048.0,
+       960.0
+      ],
+      [
+       1112.0,
+       960.0
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 8
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint corner 4",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint corner 4",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint corner 4",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint corner 4",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint corner 4",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint grab ring",
+     "size": [
+      52,
+      52
+     ],
+     "position": [
+      1064.0,
+      176.0
+     ],
+     "stroke": "#FF5C38",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint grab ring",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint grab h",
+     "vertices": [
+      [
+       1024.0,
+       176.0
+      ],
+      [
+       1104.0,
+       176.0
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FF5C38",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint grab h",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint grab h",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint grab v",
+     "vertices": [
+      [
+       1064.0,
+       136.0
+      ],
+      [
+       1064.0,
+       216.0
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FF5C38",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint grab v",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint grab v",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint grab ring",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   }
+  ],
+  [
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint grab ring",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint grab ring",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint grab h",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint grab h",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint grab h",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint grab v",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint grab v",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint grab v",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint to phone",
+     "vertices": [
+      [
+       1536.0,
+       560
+      ],
+      [
+       1640,
+       560
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint to phone",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint to phone",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint to phone",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 0.5
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint to phone",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 20
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint to phone",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint to phone",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 80
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint to phone",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hint phone",
+     "size": [
+      150,
+      270
+     ],
+     "position": [
+      1752,
+      560
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint phone",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint phone",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint phone",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 8
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint phone",
+     "path": "transform/opacity",
+     "time": 2.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint phone",
+     "path": "transform/opacity",
+     "time": 2.4,
+     "value": 85
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint phone",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   }
+  ]
+ ]
+}

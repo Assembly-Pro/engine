@@ -1,0 +1,19 @@
+{
+  "name": "Side Stack",
+  "tags": ["bold", "business", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Montserrat",
+    "weight": 900,
+    "size": 74,
+    "case": "upper",
+    "align": "left",
+    "line_spacing": 1.05,
+    "outline": 6,
+    "y": 0.62,
+    "active": {"color": "#ffd400"},
+    "upcoming": {"opacity": 0.0},
+    "group": {"max_chars": 6, "lines": 4, "max_words": 4},
+    "animation": {"in": {"kind": "slide-right", "unit": "word"}, "active": {"kind": "pop"}}
+  }
+}

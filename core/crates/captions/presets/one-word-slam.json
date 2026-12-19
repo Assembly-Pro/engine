@@ -1,0 +1,20 @@
+{
+  "name": "One-Word Slam",
+  "tags": ["bold", "dramatic", "business", "sports", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Archivo Black",
+    "weight": 400,
+    "size": 150,
+    "case": "upper",
+    "outline": 9,
+    "y": 0.62,
+    "key": {"color": "#ffd400"},
+    "group": {"max_chars": 12, "lines": 1, "max_words": 1},
+    "animation": {"in": {"kind": "pop-in", "unit": "word"}, "key": {"kind": "slam"}}
+  },
+  "variants": {
+    "red": {"key": {"color": "#ff3b3b"}},
+    "white": {"key": {"color": "#ffffff"}}
+  }
+}

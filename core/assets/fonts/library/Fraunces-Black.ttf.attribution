@@ -1,0 +1,8 @@
+asset:        Fraunces-Black.ttf
+title:        Fraunces Black (bundled font library)
+author:       The Fraunces Project Authors (Undercase Type)
+source:       https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf
+license:      OFL-1.1
+license-file: assets/fonts/library/OFL-Fraunces.txt
+added:        2026-11-20 by Claude (agent) for Assembly Pro
+notes:        Static instance (wght=900) cut from the variable source with fontTools varLib.instancer (assets/fonts/library/build.py); outlines unchanged; optical-size tag dropped from the style names. Bundled via include_bytes! in the text engine (crates/text/src/library.rs), native builds only; role: soft old-style display serif, captions.

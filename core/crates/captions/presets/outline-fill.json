@@ -1,0 +1,21 @@
+{
+  "name": "Outline Fill",
+  "tags": ["bold", "music", "playful", "vertical"],
+  "look": {
+    "background": false,
+    "font": "Montserrat",
+    "weight": 900,
+    "size": 80,
+    "case": "upper",
+    "outline": 3,
+    "outline_color": "#ffffff",
+    "y": 0.66,
+    "upcoming": {"color": "#141414"},
+    "active": {"color": "#ffd400"},
+    "group": {"max_chars": 16, "lines": 2, "max_words": 4},
+    "animation": {"active": {"kind": "pop"}}
+  },
+  "variants": {
+    "white": {"active": {"color": "#ffffff"}}
+  }
+}

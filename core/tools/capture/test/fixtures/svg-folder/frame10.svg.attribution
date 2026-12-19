@@ -1,0 +1,7 @@
+asset: frame10.svg
+title: Per-frame SVG test fixture for svgframes.py (capture tools)
+author: FilmCraft contributors
+source: Original work: hand-written tiny SVG frame
+license: CC0-1.0
+added: 2026-11-25
+notes: Test input for tools/capture/test/capture.test.mjs (SVG folder route). Not shipped.

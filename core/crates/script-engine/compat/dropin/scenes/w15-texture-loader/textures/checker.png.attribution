@@ -1,0 +1,7 @@
+asset: checker.png
+title: Four-colour quadrant test texture
+author: FilmCraft contributors
+source: Original work: copy of tests/assets/textures/checker.png
+license: CC0-1.0
+added: 2026-11-14
+notes: Texture loaded by URL in drop-in scene w15 (script-engine). Not shipped.

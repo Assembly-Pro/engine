@@ -1,0 +1,25 @@
+[package]
+name = "assembly-motion-interchange"
+description = "Premiere Pro interop through timeline interchange: Final Cut Pro 7 XML (xmeml), FCPXML, OpenTimelineIO and CMX 3600 EDL sequences to and from compositions (via assembly-interchange)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+assembly-motion-time = { workspace = true }
+assembly-motion-color = { workspace = true }
+assembly-motion-keyframe = { workspace = true }
+assembly-motion-project = { workspace = true }
+assembly-interchange = { workspace = true }
+assembly-project = { workspace = true }
+assembly-media = { workspace = true }
+assembly-time = { workspace = true }
+assembly-geom = { workspace = true }
+assembly-color = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

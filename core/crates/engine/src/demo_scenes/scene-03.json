@@ -1,0 +1,1159 @@
+{
+ "n": 3,
+ "name": "Workflow line",
+ "duration": 9,
+ "commands": [
+  [
+   {
+    "id": "layer.newSolid",
+    "params": {
+     "name": "Bg",
+     "color": "#000000"
+    }
+   },
+   {
+    "id": "effect.apply",
+    "params": {
+     "effect": "Gradient Ramp",
+     "layers": [
+      "Bg"
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/startColor",
+     "value": [
+      0.11372549019607843,
+      0.14901960784313725,
+      0.2,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/endColor",
+     "value": [
+      0.047058823529411764,
+      0.06274509803921569,
+      0.09019607843137255,
+      1
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/start",
+     "value": [
+      960,
+      0
+     ]
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Bg",
+     "path": "effects/#1/end",
+     "value": [
+      960,
+      1080
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rect",
+     "name": "Eyebrow mark",
+     "size": [
+      16,
+      16
+     ],
+     "position": [
+      104,
+      92
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "03   SHAPES + TRIM PATHS",
+     "name": "Eyebrow",
+     "position": [
+      128,
+      100
+     ],
+     "size": 26,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9568627450980393,
+      0.9490196078431372,
+      0.9333333333333333
+     ],
+     "tracking": 160,
+     "justify": "left"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Eyebrow",
+     "path": "transform/opacity",
+     "value": 70
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Workflow line",
+     "vertices": [
+      [
+       260,
+       560
+      ],
+      [
+       1660,
+       560
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#F4F2EE",
+     "strokeWidth": 8
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Workflow line",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Workflow line",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "layer.addShapeItem",
+    "params": {
+     "layer": "Workflow line",
+     "kind": "trim"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Workflow line",
+     "path": "contents/trim/end",
+     "time": 0.2,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Workflow line",
+     "path": "contents/trim/end",
+     "time": 1.8,
+     "value": 50
+    }
+   },
+   {
+    "id": "layer.select",
+    "params": {
+     "layers": []
+    }
+   },
+   {
+    "id": "shape.newPath",
+    "params": {
+     "name": "Hint path",
+     "vertices": [
+      [
+       260,
+       560
+      ],
+      [
+       1660,
+       560
+      ]
+     ],
+     "closed": false,
+     "fill": false,
+     "stroke": "#FBFAF8",
+     "strokeWidth": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "contents/group/contents/stroke/cap",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "contents/group/contents/stroke/join",
+     "value": 2
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 0.5
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint path",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 20
+    }
+   },
+   {
+    "id": "layer.addShapeItem",
+    "params": {
+     "layer": "Hint path",
+     "kind": "trim"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint path",
+     "path": "contents/trim/start",
+     "expression": "thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint path",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint path",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 75
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint path",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hint EDIT slot",
+     "size": [
+      180,
+      96
+     ],
+     "position": [
+      1100,
+      560
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint EDIT slot",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint EDIT slot",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 12
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint EDIT slot",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint EDIT slot",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint EDIT slot",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint EDIT slot",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hint EXPORT slot",
+     "size": [
+      180,
+      96
+     ],
+     "position": [
+      1380,
+      560
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint EXPORT slot",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint EXPORT slot",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 12
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint EXPORT slot",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint EXPORT slot",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint EXPORT slot",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 45
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint EXPORT slot",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Hint PUBLISH slot",
+     "size": [
+      180,
+      96
+     ],
+     "position": [
+      1660,
+      560
+     ],
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint PUBLISH slot",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint PUBLISH slot",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 12
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint PUBLISH slot",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint PUBLISH slot",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint PUBLISH slot",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 45
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint PUBLISH slot",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Node DROP",
+     "size": [
+      180,
+      96
+     ],
+     "position": [
+      260,
+      560
+     ],
+     "fill": "#22304a",
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Node DROP",
+     "path": "transform/scale",
+     "expression": "var k = clamp((thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end - 0.5) / 5, 0, 1); var p = 100 * k + 22 * Math.sin(Math.PI * k); [p, p]"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "DROP",
+     "name": "Label DROP",
+     "position": [
+      260,
+      656
+     ],
+     "size": 24,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9568627450980393,
+      0.9490196078431372,
+      0.9333333333333333
+     ],
+     "tracking": 160,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Label DROP"
+     ],
+     "parent": "Node DROP",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Label DROP",
+     "path": "transform/position",
+     "value": [
+      0,
+      96
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Node ANALYZE",
+     "size": [
+      180,
+      96
+     ],
+     "position": [
+      540,
+      560
+     ],
+     "fill": "#22304a",
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Node ANALYZE",
+     "path": "transform/scale",
+     "expression": "var k = clamp((thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end - 13.57) / 5, 0, 1); var p = 100 * k + 22 * Math.sin(Math.PI * k); [p, p]"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "ANALYZE",
+     "name": "Label ANALYZE",
+     "position": [
+      540,
+      656
+     ],
+     "size": 24,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9568627450980393,
+      0.9490196078431372,
+      0.9333333333333333
+     ],
+     "tracking": 160,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Label ANALYZE"
+     ],
+     "parent": "Node ANALYZE",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Label ANALYZE",
+     "path": "transform/position",
+     "value": [
+      0,
+      96
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Node ASK",
+     "size": [
+      180,
+      96
+     ],
+     "position": [
+      820,
+      560
+     ],
+     "fill": "#22304a",
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Node ASK",
+     "path": "transform/scale",
+     "expression": "var k = clamp((thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end - 33.57) / 5, 0, 1); var p = 100 * k + 22 * Math.sin(Math.PI * k); [p, p]"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "ASK",
+     "name": "Label ASK",
+     "position": [
+      820,
+      656
+     ],
+     "size": 24,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9568627450980393,
+      0.9490196078431372,
+      0.9333333333333333
+     ],
+     "tracking": 160,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Label ASK"
+     ],
+     "parent": "Node ASK",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Label ASK",
+     "path": "transform/position",
+     "value": [
+      0,
+      96
+     ]
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "EDIT",
+     "name": "Label EDIT",
+     "position": [
+      1100,
+      656
+     ],
+     "size": 24,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9568627450980393,
+      0.9490196078431372,
+      0.9333333333333333
+     ],
+     "tracking": 160,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Label EDIT",
+     "path": "transform/opacity",
+     "value": 80
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Node EXPORT",
+     "size": [
+      180,
+      96
+     ],
+     "position": [
+      1380,
+      560
+     ],
+     "fill": "#22304a",
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Node EXPORT",
+     "path": "transform/scale",
+     "expression": "var k = clamp((thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end - 73.57) / 5, 0, 1); var p = 100 * k + 22 * Math.sin(Math.PI * k); [p, p]"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "EXPORT",
+     "name": "Label EXPORT",
+     "position": [
+      1380,
+      656
+     ],
+     "size": 24,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9568627450980393,
+      0.9490196078431372,
+      0.9333333333333333
+     ],
+     "tracking": 160,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Label EXPORT"
+     ],
+     "parent": "Node EXPORT",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Label EXPORT",
+     "path": "transform/position",
+     "value": [
+      0,
+      96
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "rounded",
+     "name": "Node PUBLISH",
+     "size": [
+      180,
+      96
+     ],
+     "position": [
+      1660,
+      560
+     ],
+     "fill": "#22304a",
+     "stroke": "#FBFAF8",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Node PUBLISH",
+     "path": "transform/scale",
+     "expression": "var k = clamp((thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end - 93.57) / 5, 0, 1); var p = 100 * k + 22 * Math.sin(Math.PI * k); [p, p]"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Node PUBLISH",
+     "path": "contents/group/contents/fill/color",
+     "expression": "thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end >= 99 ? [1, 0.361, 0.22, 1] : value"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "PUBLISH",
+     "name": "Label PUBLISH",
+     "position": [
+      1660,
+      656
+     ],
+     "size": 24,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      0.9568627450980393,
+      0.9490196078431372,
+      0.9333333333333333
+     ],
+     "tracking": 160,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.setParent",
+    "params": {
+     "layers": [
+      "Label PUBLISH"
+     ],
+     "parent": "Node PUBLISH",
+     "compensate": false
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Label PUBLISH",
+     "path": "transform/position",
+     "value": [
+      0,
+      96
+     ]
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint pen ring",
+     "size": [
+      44,
+      44
+     ],
+     "position": [
+      0,
+      560
+     ],
+     "stroke": "#FF5C38",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint pen ring",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint pen tip",
+     "size": [
+      18,
+      18
+     ],
+     "position": [
+      0,
+      560
+     ],
+     "fill": "#FF5C38"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint pen ring",
+     "path": "transform/position",
+     "expression": "[260 + 14.0 * thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end, 560]"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint pen ring",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint pen ring",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint pen ring",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint pen tip",
+     "path": "transform/position",
+     "expression": "[260 + 14.0 * thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end, 560]"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint pen tip",
+     "path": "transform/opacity",
+     "time": 1.6,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint pen tip",
+     "path": "transform/opacity",
+     "time": 1.9,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint pen tip",
+     "path": "transform/opacity",
+     "expression": "value * (0.65 + 0.35 * Math.sin(time * 5))"
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Hint pen ring",
+     "path": "transform/scale",
+     "expression": "var k = 100 + 25 * Math.sin(time * 5); [k, k]"
+    }
+   },
+   {
+    "id": "layer.newShape",
+    "params": {
+     "kind": "ellipse",
+     "name": "Hint freeze ring",
+     "size": [
+      110,
+      110
+     ],
+     "position": [
+      960.0,
+      560
+     ],
+     "stroke": "#FF5C38",
+     "strokeWidth": 4
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "contents/group/contents/fill/opacity",
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "contents/group/contents/stroke/dashes/dash",
+     "value": 6
+    }
+   },
+   {
+    "id": "prop.set",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "contents/group/contents/stroke/dashes/gap",
+     "value": 10
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 1.79,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 1.95,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 2.3,
+     "value": 30
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 2.6,
+     "value": 90
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Hint freeze ring",
+     "path": "transform/opacity",
+     "time": 3.4,
+     "value": 0
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "Good edits become reusable workflows.",
+     "name": "Headline",
+     "position": [
+      960,
+      220
+     ],
+     "size": 76,
+     "font": "Space Grotesk",
+     "style": "Bold",
+     "fill": [
+      0.984313725490196,
+      0.9803921568627451,
+      0.9725490196078431
+     ],
+     "tracking": -10,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "layer.newText",
+    "params": {
+     "text": "BETTER RESULTS",
+     "name": "Pillar",
+     "position": [
+      960,
+      280
+     ],
+     "size": 26,
+     "font": "JetBrains Mono",
+     "style": "Medium",
+     "fill": [
+      1.0,
+      0.3607843137254902,
+      0.2196078431372549
+     ],
+     "tracking": 260,
+     "justify": "center"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "time": 6.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "time": 6.6,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Headline",
+     "path": "transform/opacity",
+     "expression": "value * ((thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end >= 98) ? 1 : 0)"
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "time": 6.0,
+     "value": 0
+    }
+   },
+   {
+    "id": "prop.addKey",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "time": 6.6,
+     "value": 100
+    }
+   },
+   {
+    "id": "prop.setExpression",
+    "params": {
+     "layer": "Pillar",
+     "path": "transform/opacity",
+     "expression": "value * ((thisComp.layer(\"Workflow line\").content(\"Trim Paths 1\").end >= 98) ? 1 : 0)"
+    }
+   }
+  ]
+ ]
+}

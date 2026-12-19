@@ -1,0 +1,2350 @@
+{
+ "n": 10,
+ "name": "Assembled",
+ "duration": 5.0,
+ "seconds": 4.5,
+ "commands": [
+  {
+   "id": "layer.newSolid",
+   "params": {
+    "name": "Bg",
+    "color": "#000000"
+   }
+  },
+  {
+   "id": "effect.apply",
+   "params": {
+    "effect": "Gradient Ramp",
+    "layers": [
+     "Bg"
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/startColor",
+    "value": [
+     0.106,
+     0.102,
+     0.141,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/endColor",
+    "value": [
+     0.051,
+     0.051,
+     0.059,
+     1
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/start",
+    "value": [
+     960,
+     0
+    ]
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Bg",
+    "path": "effects/#1/end",
+    "value": [
+     960,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "kit.header",
+   "params": {
+    "n": 10,
+    "label": "ASSEMBLED"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket L",
+    "size": [
+     22,
+     780
+    ],
+    "position": [
+     171,
+     580
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     471,
+     580
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L",
+    "path": "transform/position",
+    "time": 1.1,
+    "value": [
+     171,
+     580
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket L",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket L top",
+    "size": [
+     80,
+     22
+    ],
+    "position": [
+     200.0,
+     201.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L top",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     500.0,
+     201.0
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L top",
+    "path": "transform/position",
+    "time": 1.1,
+    "value": [
+     200.0,
+     201.0
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket L top",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket L bottom",
+    "size": [
+     80,
+     22
+    ],
+    "position": [
+     200.0,
+     959.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L bottom",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     500.0,
+     959.0
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket L bottom",
+    "path": "transform/position",
+    "time": 1.1,
+    "value": [
+     200.0,
+     959.0
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket L bottom",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket R",
+    "size": [
+     22,
+     780
+    ],
+    "position": [
+     1749,
+     580
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1449,
+     580
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R",
+    "path": "transform/position",
+    "time": 1.1,
+    "value": [
+     1749,
+     580
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket R",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket R top",
+    "size": [
+     80,
+     22
+    ],
+    "position": [
+     1720.0,
+     201.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R top",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1420.0,
+     201.0
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R top",
+    "path": "transform/position",
+    "time": 1.1,
+    "value": [
+     1720.0,
+     201.0
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket R top",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bracket R bottom",
+    "size": [
+     80,
+     22
+    ],
+    "position": [
+     1720.0,
+     959.0
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R bottom",
+    "path": "transform/position",
+    "time": 0.5,
+    "value": [
+     1420.0,
+     959.0
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Bracket R bottom",
+    "path": "transform/position",
+    "time": 1.1,
+    "value": [
+     1720.0,
+     959.0
+    ]
+   }
+  },
+  {
+   "id": "prop.select",
+   "params": {
+    "layer": "Bracket R bottom",
+    "path": "transform/position",
+    "selectKeys": true
+   }
+  },
+  {
+   "id": "keys.easyEase",
+   "params": {}
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "BETTER RESULTS",
+    "name": "Track 1",
+    "position": [
+     250,
+     323
+    ],
+    "size": 20,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 140,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Track 1",
+    "path": "transform/opacity",
+    "value": 70
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Track line 1",
+    "size": [
+     1140,
+     2
+    ],
+    "position": [
+     1100,
+     450
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Track line 1",
+    "path": "transform/opacity",
+    "value": 12
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "ANYONE CAN EDIT",
+    "name": "Track 2",
+    "position": [
+     250,
+     563
+    ],
+    "size": 20,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 140,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Track 2",
+    "path": "transform/opacity",
+    "value": 70
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Track line 2",
+    "size": [
+     1140,
+     2
+    ],
+    "position": [
+     1100,
+     690
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Track line 2",
+    "path": "transform/opacity",
+    "value": 12
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "CONTROL UNDERNEATH",
+    "name": "Track 3",
+    "position": [
+     250,
+     803
+    ],
+    "size": 20,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 140,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Track 3",
+    "path": "transform/opacity",
+    "value": 70
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Track line 3",
+    "size": [
+     1140,
+     2
+    ],
+    "position": [
+     1100,
+     930
+    ],
+    "fill": "#F4F2EE"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Track line 3",
+    "path": "transform/opacity",
+    "value": 12
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Slot 1",
+    "size": [
+     336,
+     189
+    ],
+    "position": [
+     740,
+     315
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 1",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 1",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 1",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 1",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LESSON 1",
+    "name": "Slot 1 label",
+    "position": [
+     740,
+     323
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 1 label",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "01   READS EVERY MOMENT",
+    "name": "Caption 1",
+    "position": [
+     572,
+     437
+    ],
+    "size": 16,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 120,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption 1",
+    "path": "transform/opacity",
+    "value": 65
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bar 1",
+    "size": [
+     336,
+     5
+    ],
+    "position": [
+     740,
+     215
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Bar 1",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Light 1\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Slot 2",
+    "size": [
+     336,
+     189
+    ],
+    "position": [
+     1100,
+     315
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 2",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 2",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 2",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 2",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LESSON 2",
+    "name": "Slot 2 label",
+    "position": [
+     1100,
+     323
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 2 label",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "02   REVIEWS ITS OWN EDIT",
+    "name": "Caption 2",
+    "position": [
+     932,
+     437
+    ],
+    "size": 16,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 120,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption 2",
+    "path": "transform/opacity",
+    "value": 65
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bar 2",
+    "size": [
+     336,
+     5
+    ],
+    "position": [
+     1100,
+     215
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Bar 2",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Light 2\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Slot 3",
+    "size": [
+     336,
+     189
+    ],
+    "position": [
+     1460,
+     315
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 3",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 3",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 3",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 3",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LESSON 3",
+    "name": "Slot 3 label",
+    "position": [
+     1460,
+     323
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 3 label",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "03   REUSABLE WORKFLOWS",
+    "name": "Caption 3",
+    "position": [
+     1292,
+     437
+    ],
+    "size": 16,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 120,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption 3",
+    "path": "transform/opacity",
+    "value": 65
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bar 3",
+    "size": [
+     336,
+     5
+    ],
+    "position": [
+     1460,
+     215
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Bar 3",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Light 3\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Slot 4",
+    "size": [
+     336,
+     189
+    ],
+    "position": [
+     740,
+     555
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 4",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 4",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 4",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 4",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LESSON 4",
+    "name": "Slot 4 label",
+    "position": [
+     740,
+     563
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 4 label",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "04   YOU DESCRIBE IT",
+    "name": "Caption 4",
+    "position": [
+     572,
+     677
+    ],
+    "size": 16,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 120,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption 4",
+    "path": "transform/opacity",
+    "value": 65
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bar 4",
+    "size": [
+     336,
+     5
+    ],
+    "position": [
+     740,
+     455
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Bar 4",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Light 4\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Slot 5",
+    "size": [
+     336,
+     189
+    ],
+    "position": [
+     1100,
+     555
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 5",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 5",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 5",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 5",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LESSON 5",
+    "name": "Slot 5 label",
+    "position": [
+     1100,
+     563
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 5 label",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "05   CAPTIONS INCLUDED",
+    "name": "Caption 5",
+    "position": [
+     932,
+     677
+    ],
+    "size": 16,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 120,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption 5",
+    "path": "transform/opacity",
+    "value": 65
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bar 5",
+    "size": [
+     336,
+     5
+    ],
+    "position": [
+     1100,
+     455
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Bar 5",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Light 5\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Slot 6",
+    "size": [
+     336,
+     189
+    ],
+    "position": [
+     1460,
+     555
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 6",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 6",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 6",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 6",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LESSON 6",
+    "name": "Slot 6 label",
+    "position": [
+     1460,
+     563
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 6 label",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "06   CLIPS INCLUDED",
+    "name": "Caption 6",
+    "position": [
+     1292,
+     677
+    ],
+    "size": 16,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 120,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption 6",
+    "path": "transform/opacity",
+    "value": 65
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bar 6",
+    "size": [
+     336,
+     5
+    ],
+    "position": [
+     1460,
+     455
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Bar 6",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Light 6\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Slot 7",
+    "size": [
+     336,
+     189
+    ],
+    "position": [
+     740,
+     795
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 7",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 7",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 7",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 7",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LESSON 7",
+    "name": "Slot 7 label",
+    "position": [
+     740,
+     803
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 7 label",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "07   SEE CHANGES INSTANTLY",
+    "name": "Caption 7",
+    "position": [
+     572,
+     917
+    ],
+    "size": 16,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 120,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption 7",
+    "path": "transform/opacity",
+    "value": 65
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bar 7",
+    "size": [
+     336,
+     5
+    ],
+    "position": [
+     740,
+     695
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Bar 7",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Light 7\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Slot 8",
+    "size": [
+     336,
+     189
+    ],
+    "position": [
+     1100,
+     795
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 8",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 8",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 8",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 8",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LESSON 8",
+    "name": "Slot 8 label",
+    "position": [
+     1100,
+     803
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 8 label",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "08   OPEN AND CHANGE",
+    "name": "Caption 8",
+    "position": [
+     932,
+     917
+    ],
+    "size": 16,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 120,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption 8",
+    "path": "transform/opacity",
+    "value": 65
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bar 8",
+    "size": [
+     336,
+     5
+    ],
+    "position": [
+     1100,
+     695
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Bar 8",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Light 8\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rounded",
+    "name": "Slot 9",
+    "size": [
+     336,
+     189
+    ],
+    "position": [
+     1460,
+     795
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 9",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 9",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 9",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 9
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 9",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "LESSON 9",
+    "name": "Slot 9 label",
+    "position": [
+     1460,
+     803
+    ],
+    "size": 22,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 200,
+    "justify": "center"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Slot 9 label",
+    "path": "transform/opacity",
+    "value": 30
+   }
+  },
+  {
+   "id": "layer.newText",
+   "params": {
+    "text": "09   LAYER BY LAYER",
+    "name": "Caption 9",
+    "position": [
+     1292,
+     917
+    ],
+    "size": 16,
+    "font": "JetBrains Mono",
+    "style": "Medium",
+    "fill": [
+     0.957,
+     0.949,
+     0.933
+    ],
+    "tracking": 120,
+    "justify": "left"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Caption 9",
+    "path": "transform/opacity",
+    "value": 65
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Bar 9",
+    "size": [
+     336,
+     5
+    ],
+    "position": [
+     1460,
+     695
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.setExpression",
+   "params": {
+    "layer": "Bar 9",
+    "path": "transform/opacity",
+    "expression": "thisComp.layer(\"Light 9\").transform.opacity > 50 ? 100 : 0"
+   }
+  },
+  {
+   "id": "layer.select",
+   "params": {
+    "layers": []
+   }
+  },
+  {
+   "id": "shape.newPath",
+   "params": {
+    "name": "Sweep",
+    "vertices": [
+     [
+      480,
+      196
+     ],
+     [
+      1660,
+      196
+     ]
+    ],
+    "closed": false,
+    "fill": false,
+    "stroke": "#F4F2EE",
+    "strokeWidth": 5
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Sweep",
+    "path": "contents/group/contents/stroke/cap",
+    "value": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Sweep",
+    "path": "contents/group/contents/stroke/dashes/dash",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Sweep",
+    "path": "contents/group/contents/stroke/dashes/gap",
+    "value": 20
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Sweep",
+    "path": "transform/opacity",
+    "value": 45
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "ellipse",
+    "name": "Loupe",
+    "size": [
+     116,
+     116
+    ],
+    "position": [
+     560,
+     196
+    ],
+    "fill": "#2A3140",
+    "stroke": "#F4F2EE",
+    "strokeWidth": 10
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Loupe",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 70
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Loupe",
+    "path": "transform/position",
+    "time": 0.8,
+    "value": [
+     560,
+     196
+    ]
+   }
+  },
+  {
+   "id": "prop.addKey",
+   "params": {
+    "layer": "Loupe",
+    "path": "transform/position",
+    "time": 5.0,
+    "value": [
+     1660,
+     196
+    ]
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 1",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     784,
+     1030
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 1",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 1",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 2",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     828,
+     1030
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 2",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 2",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 3",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     872,
+     1030
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 3",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 3",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 4",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     916,
+     1030
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 4",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 4",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 5",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     960,
+     1030
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 5",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 5",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 6",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1004,
+     1030
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 6",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 6",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 7",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1048,
+     1030
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 7",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 7",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 8",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1092,
+     1030
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 8",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 8",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Square 9",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1136,
+     1030
+    ],
+    "stroke": "#F4F2EE",
+    "strokeWidth": 2
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 9",
+    "path": "contents/group/contents/fill/opacity",
+    "value": 0
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Square 9",
+    "path": "transform/opacity",
+    "value": 55
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 1",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     784,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 1",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 2",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     828,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 2",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 3",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     872,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 3",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 4",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     916,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 4",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 5",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     960,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 5",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 6",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1004,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 6",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 7",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1048,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 7",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 8",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1092,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 8",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  },
+  {
+   "id": "layer.newShape",
+   "params": {
+    "kind": "rect",
+    "name": "Light 9",
+    "size": [
+     22,
+     22
+    ],
+    "position": [
+     1136,
+     1030
+    ],
+    "fill": "#FF5C38"
+   }
+  },
+  {
+   "id": "prop.set",
+   "params": {
+    "layer": "Light 9",
+    "path": "transform/opacity",
+    "value": 20
+   }
+  }
+ ]
+}

@@ -1,0 +1,825 @@
+{
+  "format": "appa.workflow",
+  "version": 1,
+  "id": "lecture-series",
+  "name": "Lecture · cuts, band, chapter cards, scenes and excerpts",
+  "nodes": [
+    {
+      "id": "scenes",
+      "type": "artifact.supplied",
+      "type_version": "1",
+      "settings": {
+        "path": "",
+        "contract": "scene-bundle"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-artifact",
+      "type": "review.artifact",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "plan",
+      "type": "lecture.scenes.plan",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "review-native",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "episode",
+      "type": "episode.context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "suggestions",
+      "type": "cleanup.suggest",
+      "type_version": "1",
+      "settings": {
+        "saved_cuts": true,
+        "include_pacing": false,
+        "max_duration_seconds": 12,
+        "cut_pauses": false,
+        "cut_fillers": false,
+        "cut_repeats": false,
+        "cut_restarts": false
+      },
+      "skills": []
+    },
+    {
+      "id": "review-cuts",
+      "type": "review.cuts",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply-cuts",
+      "type": "cuts.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "edited-context",
+      "type": "cuts.result_context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "band-scenes",
+      "type": "artifact.supplied",
+      "type_version": "1",
+      "settings": {
+        "path": "",
+        "contract": "scene-bundle"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-band-artifact",
+      "type": "review.artifact",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "plan-band",
+      "type": "lecture.band.plan",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "review-band",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply-band",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "band-context",
+      "type": "native.result_context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "chapter-scenes",
+      "type": "artifact.supplied",
+      "type_version": "1",
+      "settings": {
+        "path": "",
+        "contract": "scene-bundle"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-chapters-artifact",
+      "type": "review.artifact",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "plan-chapters",
+      "type": "lecture.chapters.plan",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "review-chapters",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "apply-chapters",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "chapters-context",
+      "type": "native.result_context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "finished-context",
+      "type": "native.result_context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "choose-excerpts",
+      "type": "lecture.selections",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "prepare-clips",
+      "type": "lecture.clips.prepare",
+      "type_version": "1",
+      "settings": {
+        "camera_item": 0,
+        "brand_name": "SHOW NAME / SERIES"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-clips",
+      "type": "review.derivatives",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "prepare-thumbnails",
+      "type": "lecture.thumbnails.prepare",
+      "type_version": "1",
+      "settings": {
+        "camera_item": 0,
+        "brand_name": "SHOW NAME / SERIES"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-thumbnails",
+      "type": "review.derivatives",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "export-settings",
+      "type": "export.plan",
+      "type_version": "1",
+      "settings": {
+        "format": "h264",
+        "range": "entire"
+      },
+      "skills": []
+    },
+    {
+      "id": "review-export",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "export",
+      "type": "export.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "teaser-assembly",
+      "type": "assemble.sequence",
+      "type_version": "1",
+      "settings": {
+        "name": "Teaser",
+        "target_seconds": 45
+      },
+      "skills": []
+    },
+    {
+      "id": "teaser-review-assembly",
+      "type": "review.native",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "teaser-apply-assembly",
+      "type": "native.apply",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    },
+    {
+      "id": "teaser-result-context",
+      "type": "native.result_context",
+      "type_version": "1",
+      "settings": {},
+      "skills": []
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "scenes",
+        "port": "artifact"
+      },
+      "to": {
+        "node": "review-artifact",
+        "port": "artifact"
+      }
+    },
+    {
+      "from": {
+        "node": "review-artifact",
+        "port": "approved"
+      },
+      "to": {
+        "node": "plan",
+        "port": "authored"
+      }
+    },
+    {
+      "from": {
+        "node": "plan",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review-native",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review-native",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply",
+        "port": "reviewed"
+      }
+    },
+    {
+      "from": {
+        "node": "episode",
+        "port": "context"
+      },
+      "to": {
+        "node": "suggestions",
+        "port": "context"
+      }
+    },
+    {
+      "from": {
+        "node": "suggestions",
+        "port": "suggestions"
+      },
+      "to": {
+        "node": "review-cuts",
+        "port": "suggestions"
+      }
+    },
+    {
+      "from": {
+        "node": "review-cuts",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply-cuts",
+        "port": "reviewed"
+      }
+    },
+    {
+      "from": {
+        "node": "apply-cuts",
+        "port": "result"
+      },
+      "to": {
+        "node": "edited-context",
+        "port": "result"
+      }
+    },
+    {
+      "from": {
+        "node": "edited-context",
+        "port": "project"
+      },
+      "to": {
+        "node": "plan-band",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "band-scenes",
+        "port": "artifact"
+      },
+      "to": {
+        "node": "review-band-artifact",
+        "port": "artifact"
+      }
+    },
+    {
+      "from": {
+        "node": "review-band-artifact",
+        "port": "approved"
+      },
+      "to": {
+        "node": "plan-band",
+        "port": "authored"
+      }
+    },
+    {
+      "from": {
+        "node": "plan-band",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review-band",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review-band",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply-band",
+        "port": "reviewed"
+      }
+    },
+    {
+      "from": {
+        "node": "apply-band",
+        "port": "result"
+      },
+      "to": {
+        "node": "band-context",
+        "port": "result"
+      }
+    },
+    {
+      "from": {
+        "node": "band-context",
+        "port": "project"
+      },
+      "to": {
+        "node": "plan-chapters",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "chapter-scenes",
+        "port": "artifact"
+      },
+      "to": {
+        "node": "review-chapters-artifact",
+        "port": "artifact"
+      }
+    },
+    {
+      "from": {
+        "node": "review-chapters-artifact",
+        "port": "approved"
+      },
+      "to": {
+        "node": "plan-chapters",
+        "port": "authored"
+      }
+    },
+    {
+      "from": {
+        "node": "plan-chapters",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review-chapters",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review-chapters",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "apply-chapters",
+        "port": "reviewed"
+      }
+    },
+    {
+      "from": {
+        "node": "apply-chapters",
+        "port": "result"
+      },
+      "to": {
+        "node": "chapters-context",
+        "port": "result"
+      }
+    },
+    {
+      "from": {
+        "node": "chapters-context",
+        "port": "project"
+      },
+      "to": {
+        "node": "plan",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "apply",
+        "port": "result"
+      },
+      "to": {
+        "node": "finished-context",
+        "port": "result"
+      }
+    },
+    {
+      "from": {
+        "node": "finished-context",
+        "port": "project"
+      },
+      "to": {
+        "node": "choose-excerpts",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "finished-context",
+        "port": "project"
+      },
+      "to": {
+        "node": "prepare-clips",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "choose-excerpts",
+        "port": "selections"
+      },
+      "to": {
+        "node": "prepare-clips",
+        "port": "selections"
+      }
+    },
+    {
+      "from": {
+        "node": "prepare-clips",
+        "port": "collection"
+      },
+      "to": {
+        "node": "review-clips",
+        "port": "collection"
+      }
+    },
+    {
+      "from": {
+        "node": "finished-context",
+        "port": "project"
+      },
+      "to": {
+        "node": "prepare-thumbnails",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "choose-excerpts",
+        "port": "selections"
+      },
+      "to": {
+        "node": "prepare-thumbnails",
+        "port": "selections"
+      }
+    },
+    {
+      "from": {
+        "node": "prepare-thumbnails",
+        "port": "collection"
+      },
+      "to": {
+        "node": "review-thumbnails",
+        "port": "collection"
+      }
+    },
+    {
+      "from": {
+        "node": "finished-context",
+        "port": "project"
+      },
+      "to": {
+        "node": "export-settings",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "export-settings",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "review-export",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "review-export",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "export",
+        "port": "reviewed"
+      }
+    },
+    {
+      "from": {
+        "node": "finished-context",
+        "port": "project"
+      },
+      "to": {
+        "node": "teaser-assembly",
+        "port": "project"
+      }
+    },
+    {
+      "from": {
+        "node": "teaser-assembly",
+        "port": "proposal"
+      },
+      "to": {
+        "node": "teaser-review-assembly",
+        "port": "proposal"
+      }
+    },
+    {
+      "from": {
+        "node": "teaser-review-assembly",
+        "port": "reviewed"
+      },
+      "to": {
+        "node": "teaser-apply-assembly",
+        "port": "reviewed"
+      }
+    },
+    {
+      "from": {
+        "node": "teaser-apply-assembly",
+        "port": "result"
+      },
+      "to": {
+        "node": "teaser-result-context",
+        "port": "result"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "editable_scenes",
+      "node": "apply",
+      "port": "result"
+    },
+    {
+      "name": "reviewed_clips",
+      "node": "review-clips",
+      "port": "approved"
+    },
+    {
+      "name": "reviewed_thumbnails",
+      "node": "review-thumbnails",
+      "port": "approved"
+    },
+    {
+      "name": "export",
+      "node": "export",
+      "port": "artifact"
+    },
+    {
+      "name": "saved_transcript_analysis",
+      "node": "episode",
+      "port": "context"
+    },
+    {
+      "name": "edited_episode",
+      "node": "apply-cuts",
+      "port": "result"
+    },
+    {
+      "name": "editable_lecture_band",
+      "node": "apply-band",
+      "port": "result"
+    },
+    {
+      "name": "editable_chapter_cards",
+      "node": "apply-chapters",
+      "port": "result"
+    },
+    {
+      "name": "editable_teaser",
+      "node": "teaser-apply-assembly",
+      "port": "result"
+    },
+    {
+      "name": "full_episode",
+      "node": "teaser-result-context",
+      "port": "project"
+    }
+  ],
+  "layout": {
+    "positions": {
+      "scenes": {
+        "x": 760,
+        "y": 320
+      },
+      "review-artifact": {
+        "x": 1000,
+        "y": 320
+      },
+      "plan": {
+        "x": 1240,
+        "y": 60
+      },
+      "review-native": {
+        "x": 1480,
+        "y": 60
+      },
+      "apply": {
+        "x": 1720,
+        "y": 60
+      },
+      "episode": {
+        "x": 40,
+        "y": 60
+      },
+      "suggestions": {
+        "x": 280,
+        "y": 60
+      },
+      "review-cuts": {
+        "x": 520,
+        "y": 60
+      },
+      "apply-cuts": {
+        "x": 760,
+        "y": 60
+      },
+      "edited-context": {
+        "x": 1000,
+        "y": 60
+      },
+      "finished-context": {
+        "x": 1960,
+        "y": 60
+      },
+      "choose-excerpts": {
+        "x": 2200,
+        "y": 60
+      },
+      "prepare-clips": {
+        "x": 2440,
+        "y": 60
+      },
+      "review-clips": {
+        "x": 2680,
+        "y": 60
+      },
+      "prepare-thumbnails": {
+        "x": 2440,
+        "y": 320
+      },
+      "review-thumbnails": {
+        "x": 2680,
+        "y": 320
+      },
+      "export-settings": {
+        "x": 2200,
+        "y": 580
+      },
+      "review-export": {
+        "x": 2440,
+        "y": 580
+      },
+      "export": {
+        "x": 2680,
+        "y": 580
+      },
+      "band-scenes": {
+        "x": 1000,
+        "y": 500
+      },
+      "review-band-artifact": {
+        "x": 1000,
+        "y": 690
+      },
+      "plan-band": {
+        "x": 1000,
+        "y": 880
+      },
+      "review-band": {
+        "x": 1000,
+        "y": 1070
+      },
+      "apply-band": {
+        "x": 1000,
+        "y": 1260
+      },
+      "band-context": {
+        "x": 1000,
+        "y": 1450
+      },
+      "chapter-scenes": {
+        "x": 1240,
+        "y": 310
+      },
+      "review-chapters-artifact": {
+        "x": 1240,
+        "y": 500
+      },
+      "plan-chapters": {
+        "x": 1240,
+        "y": 690
+      },
+      "review-chapters": {
+        "x": 1240,
+        "y": 880
+      },
+      "apply-chapters": {
+        "x": 1240,
+        "y": 1070
+      },
+      "chapters-context": {
+        "x": 1240,
+        "y": 1260
+      }
+    }
+  },
+  "skills": {}
+}

@@ -1,0 +1,9 @@
+%!PS-Adobe-3.0
+%%BoundingBox: 0 0 320 180
+% one frame at time T (seconds): gs -dT=0.5 box.ps
+<< /PageSize [320 180] >> setpagedevice
+/T where { pop } { /T 0 def } ifelse
+/T T cvr def
+0.06 0.09 0.13 setrgbcolor 0 0 320 180 rectfill
+1 0.42 0.24 setrgbcolor 20 200 T mul add 60 60 60 rectfill
+showpage

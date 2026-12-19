@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Inside a Breville Barista Express</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  canvas { display: block; margin: 0 auto; }
+  #ui { position: fixed; left: 8px; bottom: 8px; color: #ccc; font: 13px sans-serif; }
+  #ui input { width: 300px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="ui"></div>
+<script type="module">
+import { setTime, renderer, DURATION } from './scene.js';
+const render = new URLSearchParams(location.search).has('render');
+if (render) {
+  renderer.setPixelRatio(1);
+  renderer.setSize(1080, 1920);
+  window.setTime = setTime;
+  window.sceneReady = true;
+} else {
+  // Preview player: narration drives the clock. Space = play/pause, slider = scrub.
+  const fit = () => { const h = innerHeight, w = h * 9 / 16; renderer.setPixelRatio(devicePixelRatio); renderer.setSize(w, h); };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('kit/narration.wav');
+  const ui = document.getElementById('ui');
+  ui.innerHTML = `<button id="p">play</button> <input id="s" type="range" min="0" max="${DURATION}" step="0.01" value="0"> <span id="tt"></span>`;
+  const s = ui.querySelector('#s'), tt = ui.querySelector('#tt');
+  let t = 0, playing = false, t0 = 0, wall = 0;
+  ui.querySelector('#p').onclick = () => {
+    playing = !playing;
+    if (playing) { audio.currentTime = Math.min(t, audio.duration || 99); if (t < 48.19) audio.play(); t0 = t; wall = performance.now(); }
+    else audio.pause();
+  };
+  addEventListener('keydown', e => { if (e.code === 'Space') ui.querySelector('#p').click(); });
+  s.oninput = () => { t = +s.value; if (playing) { audio.currentTime = t; t0 = t; wall = performance.now(); } };
+  (function loop() {
+    if (playing) { t = t0 + (performance.now() - wall) / 1000; if (t >= DURATION) { t = DURATION; playing = false; } s.value = t; }
+    tt.textContent = t.toFixed(2) + ' s';
+    setTime(t);
+    requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>

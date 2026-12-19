@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Inside an espresso machine</title>
+<style>
+  html, body { margin: 0; background: #111; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  #stage canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #play { position: fixed; left: 16px; top: 16px; z-index: 9; font: 600 16px sans-serif; padding: 8px 14px; }
+  body.render #play { display: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<button id="play">▶ Play with narration</button>
+<div id="stage"><canvas id="c"></canvas><canvas id="overlay" width="1080" height="1920"></canvas></div>
+<audio id="vo" src="kit/narration.wav" preload="auto"></audio>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

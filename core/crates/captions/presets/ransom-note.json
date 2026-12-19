@@ -1,0 +1,17 @@
+{
+  "name": "Ransom Note",
+  "tags": ["playful", "dramatic", "comedy", "vertical"],
+  "look": {
+    "font": "DM Serif Display",
+    "weight": 400,
+    "size": 70,
+    "color": "#111111",
+    "background_mode": "word",
+    "background_color": "#ffffff",
+    "background_pad": [0.16, 0.08],
+    "key": {"font": "Anton", "color": "#ffffff", "bg": {"color": "#d62828", "pad": [0.16, 0.08]}},
+    "active": {"bg": {"color": "#ffe14d", "pad": [0.16, 0.08]}},
+    "group": {"max_chars": 18, "lines": 2, "max_words": 4},
+    "animation": {"in": {"kind": "drop-in", "unit": "word"}, "key": {"kind": "wiggle"}}
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; background: #20242c; overflow: hidden; }
+  body { width: 640px; height: 360px; position: relative; font-family: Helvetica, Arial, sans-serif; }
+  .b { position: absolute; width: 120px; height: 80px; }
+  /* colour filters (native: Channel Mixer), on the element and on a container */
+  #f1 { left: 10px; top: 10px; background: #e04040; filter: grayscale(0.8) brightness(1.3); }
+  #f2 { position: absolute; left: 140px; top: 10px; filter: hue-rotate(90deg) saturate(1.2); }
+  #f2 .b { position: static; background: #3070e0; color: #fff; font-size: 22px; }
+  /* clip-path basic shapes (native: masks) */
+  #c1 { left: 270px; top: 10px; background: linear-gradient(90deg, #f0c040, #40c0f0); }
+  #c2 { left: 400px; top: 10px; background: #40d080; clip-path: circle(35% at 50% 50%); }
+  #c3 { left: 520px; top: 10px; background: #d040c0; clip-path: polygon(50% 0%, 100% 100%, 0% 100%); }
+  /* gradient mask-image (native: track matte) */
+  #m1 { left: 10px; top: 120px; background: #f08030; -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); }
+  /* backdrop-filter (native: adjustment layer) over stripes */
+  #stripes { position: absolute; left: 140px; top: 120px; width: 240px; height: 100px; background: repeating-linear-gradient(90deg, #fff 0 10px, #222 10px 20px); }
+  #b1 { left: 200px; top: 130px; background: rgba(255,255,255,0.15); border-radius: 12px; backdrop-filter: blur(6px); }
+  /* no native form -> flat image of that element */
+  #u2 { left: 400px; top: 120px; background: #e0e040; clip-path: url(#star); }
+  #u3 { left: 520px; top: 120px; background: #40e0e0; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); -webkit-mask-size: 100% 200%; mask-size: 100% 200%; }
+  #svg1 { position: absolute; left: 10px; top: 230px; }
+</style></head><body>
+  <div id="f1" class="b"></div>
+  <div id="f2"><div class="b">Hue</div></div>
+  <div id="c1" class="b"></div>
+  <div id="c2" class="b"></div>
+  <div id="c3" class="b"></div>
+  <div id="m1" class="b"></div>
+  <div id="stripes"></div>
+  <div id="b1" class="b"></div>
+  <div id="u2" class="b"></div>
+  <div id="u3" class="b"></div>
+  <svg id="svg1" width="300" height="120" viewBox="0 0 300 120">
+    <defs>
+      <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <clipPath id="star" clipPathUnits="objectBoundingBox"><polygon points="0.5,0 0.62,0.38 1,0.38 0.69,0.62 0.81,1 0.5,0.76 0.19,1 0.31,0.62 0,0.38 0.38,0.38"/></clipPath>
+    </defs>
+    <g id="glowing" filter="url(#glow)"><circle cx="60" cy="60" r="30" fill="#ff5080"/><rect x="120" y="30" width="60" height="60" fill="#50a0ff"/></g>
+    <rect id="plain" x="220" y="30" width="60" height="60" fill="#a0ff50"/>
+  </svg>
+<script>
+  // reveal wipe: clip-path inset grows from the left
+  window.renderAt = (t) => {
+    const p = Math.min(1, t / 1);
+    document.getElementById('c1').style.clipPath = `inset(0 ${(100 - p * 100).toFixed(2)}% 0 0 round 10px)`;
+    document.getElementById('u3').style.webkitMaskPosition = document.getElementById('u3').style.maskPosition = `0 ${(-p * 100).toFixed(2)}%`;
+    document.getElementById('glowing').setAttribute('transform', `translate(${(p * 20).toFixed(2)} 0)`);
+  };
+  renderAt(0);
+</script></body></html>

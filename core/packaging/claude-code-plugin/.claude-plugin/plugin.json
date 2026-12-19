@@ -1,0 +1,15 @@
+{
+  "name": "assembly-pro-engine",
+  "version": "0.3.0",
+  "description": "Assembly Pro Engine for Claude Code: the agent-native video engine. Cut, caption and revise footage with one-call builders, one call per note, and editable .assembly project files (a skill over the headless `assembly` command line).",
+  "author": {
+    "name": "Assembly Pro"
+  },
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "video",
+    "editing",
+    "motion-graphics",
+    "captions"
+  ]
+}
