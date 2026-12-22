@@ -1,10 +1,6 @@
 <a name="top"></a>
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/readme/logo-light.svg">
-    <img alt="Assembly Pro Engine" src="docs/readme/logo-light.svg" width="360">
-  </picture>
+  <img alt="Assembly Pro Engine" src="docs/readme/logo-light.svg#gh-light-mode-only" width="360"><img alt="Assembly Pro Engine" src="docs/readme/logo-dark.svg#gh-dark-mode-only" width="360">
 </p>
 
 <p align="center">
