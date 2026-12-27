@@ -137,13 +137,14 @@ fn parallel_intra_encoding_gives_the_same_packets() {
 /// Re-recorded 2026-11-21: the writer tag (QuickTime ©too, H.264 SEI) says Assembly Pro now.
 /// Re-recorded 2026-11-28 for version 0.3.0: only the version in those writer tags changed (checked by
 /// putting 0.2.1 back into the new files: each hashes to the old value).
+/// Re-recorded 2026-12-27 for version 0.3.1, checked the same way.
 #[test]
 fn software_files_match_the_golden_files() {
     let golden = [
-        (Format::ProRes, "mov", 0x53b3_3b12_15ba_850bu64),
-        (Format::H264, "mp4", 0x31d2_e825_70c2_9474),
-        (Format::Mjpeg, "mov", 0xc0fe_d68c_efd3_7b06),
-        (Format::DnxHr, "mov", 0xfc0e_844d_dd87_5d04),
+        (Format::ProRes, "mov", 0x53b3_3a12_15ba_8358u64),
+        (Format::H264, "mp4", 0xee55_dcde_c943_4aaa),
+        (Format::Mjpeg, "mov", 0xc0fe_d78c_efd3_7cb9),
+        (Format::DnxHr, "mov", 0xfc0e_854d_dd87_5eb7),
     ];
     for (format, ext, want) in golden {
         let path = tmp(&format!("golden-{}.{ext}", format.id()));

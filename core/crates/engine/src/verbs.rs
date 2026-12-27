@@ -406,7 +406,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             label: "Version",
             menu: &[],
             shortcut: None,
-            params: r#"{"action":"save"|"option"|"list"|"open"|"compare"?,"name"?,"note"?} save = a milestone of the open edit (the first save tags the open cut v1; later saves make the next version and open it); option = an alternative beside the open version; open = "v2"; compare a="v1" b="v2"; list (default)"#,
+            params: r#"{"action":"save"|"option"|"list"|"open"|"compare"?,"name"?,"note"?} save = a milestone of the open edit (the first save tags the open cut v1; later saves make the next version and open it); option = an alternative beside the open version (name = its name); open = "v2" (with options: "v2 B"; "v2" alone = the picked one, else A); compare a="v1" b="v2"; list (default)"#,
             enabled: always,
             run: e_version,
             journal: true,
@@ -2350,7 +2350,7 @@ fn version(s: &mut Session, p: &Value) -> Result<Value> {
             Ok(r)
         }
         "option" => {
-            let r = call(s, "editVersion.addOption", json!({}))?;
+            let r = call(s, "editVersion.addOption", json!({"name": p.get("name")}))?;
             open_only(s, seq, r["sequence"].as_u64())?;
             Ok(r)
         }
@@ -2363,6 +2363,8 @@ fn version(s: &mut Session, p: &Value) -> Result<Value> {
                 .ok_or_else(|| bad("version", "version open=v2"))?;
             let to = label_seq(s, label)?;
             open_only(s, seq, Some(to.0))?;
+            // the label it has on the list ("v1" opens "v1 A" once v1 has options)
+            let label = ev::version_of(&s.project, to).map_or_else(|| label.to_string(), |v| v.label);
             Ok(json!({"open": label, "sequence": to.0}))
         }
         "compare" => {
@@ -2382,7 +2384,8 @@ fn version(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 /// The version a label names, as `version list` prints it ("v2", "v1 B"; any case, spaces optional: "v1b", "1 B"), else
-/// what its tab shows (the picked option's "v1"), else its name when only one version has it. A miss names the labels.
+/// what its tab shows (the picked option's "v1"), else its name when only one version has it, else the version a plain
+/// number was before it got options ("v1" = "v1 A"). A miss names the labels.
 fn version_by_label(vs: &[crate::edit_versions::Version], label: &str) -> Result<assembly_project::ItemId> {
     let norm = |x: &str| -> String {
         let x: String = x.chars().filter(|c| !c.is_whitespace() && !matches!(c, '-' | '_')).flat_map(char::to_lowercase).collect();
@@ -2394,6 +2397,7 @@ fn version_by_label(vs: &[crate::edit_versions::Version], label: &str) -> Result
         .find(|v| norm(&v.label) == want)
         .or_else(|| vs.iter().find(|v| v.tab != v.label && norm(&v.tab) == want))
         .or(if named.len() == 1 { named.first().copied() } else { None })
+        .or_else(|| vs.iter().find(|v| v.option == "A" && v.label.split(' ').next().is_some_and(|n| norm(n) == want)))
         .map(|v| v.seq)
         .ok_or_else(|| {
             let labels: Vec<&str> = vs.iter().map(|v| v.label.as_str()).collect();

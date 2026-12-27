@@ -365,13 +365,7 @@ fn duplicate(s: &mut Session, p: &Value) -> Result<Value> {
     let (edit, _, v) = target(s, CMD, p)?;
     let tier = tier_param(CMD, p)?;
     let next = next_number(&s.project, &edit);
-    let name = match str_p(p, "name").map(str::trim).filter(|n| !n.is_empty()) {
-        Some(n) if n.chars().count() > MAX_NAME || n.chars().any(char::is_control) => {
-            return Err(bad(CMD, format!("a version name is at most {MAX_NAME} characters on one line")));
-        }
-        Some(n) => n.to_string(),
-        None => format!("Copy of {}", v.name),
-    };
+    let name = name_param(CMD, p)?.unwrap_or_else(|| format!("Copy of {}", v.name));
     let new = NewVersion { edit: &edit, number: next, parent: Some(v.number), stage: &v.stage, name: &name, note: "", option: "" };
     let label = if tier == Some(MILESTONE) { "Make a Milestone" } else { "Duplicate Version" };
     let copy = s.edit(label, |pr, _| {
@@ -382,6 +376,16 @@ fn duplicate(s: &mut Session, p: &Value) -> Result<Value> {
         Ok(copy)
     })?;
     Ok(json!({"edit":edit,"version":next,"label":label_of(&s.project, copy),"from":v.number,"fromLabel":v.label,"sequence":copy.0,"tier":tier}))
+}
+
+/// The optional `name` param of a new version.
+fn name_param(cmd: &str, p: &Value) -> Result<Option<String>> {
+    match str_p(p, "name").map(str::trim).filter(|n| !n.is_empty()) {
+        Some(n) if n.chars().count() > MAX_NAME || n.chars().any(char::is_control) => {
+            Err(bad(cmd, format!("a version name is at most {MAX_NAME} characters on one line")))
+        }
+        n => Ok(n.map(str::to_string)),
+    }
 }
 
 /// The optional `tier` param: "milestone" or "direction".
@@ -411,15 +415,15 @@ fn set_tier(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(out)
 }
 
-/// `editVersion.addOption {version?}`: another option beside this version: a copy made from the same version, with the
-/// next free letter. A version that is not an option yet becomes option A.
+/// `editVersion.addOption {version?, name?}`: another option beside this version: a copy made from the same version,
+/// with the next free letter. A version that is not an option yet becomes option A.
 fn add_option(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "editVersion.addOption";
     let (edit, vs, v) = target(s, CMD, p)?;
     let used: Vec<String> = if v.option.is_empty() { vec!["A".into()] } else { v.set(&vs).iter().map(|x| x.option.clone()).collect() };
     let letter = ('A'..='Z').map(String::from).find(|l| !used.contains(l)).ok_or_else(|| bad(CMD, "this set already has 26 options"))?;
     let next = next_number(&s.project, &edit);
-    let name = format!("{} (option {letter})", v.name);
+    let name = name_param(CMD, p)?.unwrap_or_else(|| format!("{} (option {letter})", v.name));
     let new = NewVersion { edit: &edit, number: next, parent: v.parent, stage: &v.stage, name: &name, note: "", option: &letter };
     let first = v.option.is_empty();
     let range = range_param(p);
@@ -568,7 +572,12 @@ pub fn commands() -> Vec<CommandSpec> {
             duplicate
         ),
         spec!("editVersion.setTier", "Mark Version as Milestone or Direction", r#"{"version":int?,"tier":"milestone"|"direction"}"#, set_tier),
-        spec!("editVersion.addOption", "Add an Option", r#"{"version":int?,"range":{"start":sec,"end":sec}? (the stretch it was made for)}"#, add_option),
+        spec!(
+            "editVersion.addOption",
+            "Add an Option",
+            r#"{"version":int?,"name":str?,"range":{"start":sec,"end":sec}? (the stretch it was made for)}"#,
+            add_option
+        ),
         spec!("editVersion.makeMain", "Make This the Main Version", r#"{"version":int? (an option)}"#, make_main),
         spec!(
             "editVersion.options",

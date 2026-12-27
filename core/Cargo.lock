@@ -186,7 +186,7 @@ dependencies = [
 
 [[package]]
 name = "assembly"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-automation",
  "assembly-codecs",
@@ -209,7 +209,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-aac"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "assembly-testkit",
@@ -219,7 +219,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-ac3"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-testkit",
  "thiserror",
@@ -227,14 +227,14 @@ dependencies = [
 
 [[package]]
 name = "assembly-audio-dsp"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-testkit",
 ]
 
 [[package]]
 name = "assembly-automation"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-engine",
  "assembly-time",
@@ -250,7 +250,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-av1"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "assembly-testkit",
@@ -261,14 +261,14 @@ dependencies = [
 
 [[package]]
 name = "assembly-bitstream"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "proptest",
 ]
 
 [[package]]
 name = "assembly-captions"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "assembly-project",
@@ -283,11 +283,11 @@ dependencies = [
 
 [[package]]
 name = "assembly-cfb"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "assembly-codecs"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-aac",
  "assembly-ac3",
@@ -319,7 +319,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-color"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "proptest",
  "schemars",
@@ -328,7 +328,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-dnx"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "assembly-testkit",
@@ -338,7 +338,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-edit"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-media",
  "assembly-project",
@@ -350,7 +350,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-engine"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-audio-dsp",
  "assembly-captions",
@@ -404,7 +404,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-export"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-aac",
  "assembly-audio-dsp",
@@ -438,7 +438,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-format"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-media",
  "assembly-project",
@@ -450,7 +450,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-format-schema"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-format",
  "assembly-motion-color",
@@ -465,7 +465,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-frame"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "assembly-time",
@@ -476,7 +476,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-geom"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "proptest",
  "schemars",
@@ -485,7 +485,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-golden"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "assembly-frame",
@@ -502,7 +502,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-gpu"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "assembly-frame",
@@ -519,7 +519,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-h264"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "assembly-testkit",
@@ -529,7 +529,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-h264enc"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "assembly-testkit",
@@ -539,7 +539,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-hevc"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "assembly-testkit",
@@ -549,7 +549,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-html"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyrender",
  "anyrender_vello_cpu",
@@ -576,7 +576,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-interchange"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-cfb",
  "assembly-color",
@@ -593,7 +593,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-isobmff"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "assembly-testkit",
@@ -604,7 +604,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-matroska"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-testkit",
  "serde_json",
@@ -612,7 +612,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-media"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "assembly-frame",
@@ -940,7 +940,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-mpeg2v"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-testkit",
  "rayon",
@@ -949,7 +949,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-mpegts"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-testkit",
  "thiserror",
@@ -957,28 +957,28 @@ dependencies = [
 
 [[package]]
 name = "assembly-mxf"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-testkit",
 ]
 
 [[package]]
 name = "assembly-ogg"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-testkit",
 ]
 
 [[package]]
 name = "assembly-opus"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-testkit",
 ]
 
 [[package]]
 name = "assembly-platform"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-codecs",
  "assembly-color",
@@ -1013,7 +1013,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-project"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "assembly-geom",
@@ -1029,7 +1029,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-prores"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "assembly-testkit",
@@ -1039,7 +1039,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-render"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-audio-dsp",
  "assembly-captions",
@@ -1060,7 +1060,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-scene"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "schemars",
  "serde",
@@ -1069,7 +1069,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-scopes"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "serde",
@@ -1078,7 +1078,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-speech"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "flate2",
  "ort",
@@ -1090,14 +1090,14 @@ dependencies = [
 
 [[package]]
 name = "assembly-testkit"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "png 0.18.1",
 ]
 
 [[package]]
 name = "assembly-text"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "harfrust 0.12.0",
@@ -1109,7 +1109,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-time"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "proptest",
  "schemars",
@@ -1118,7 +1118,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-vp9"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "rayon",
@@ -7478,7 +7478,7 @@ checksum = "0637d3a5566a82fa5214bae89087bc8c9fb94cd8e8a3c07feb691bb8d9c632db"
 
 [[package]]
 name = "xtask"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-testkit",
  "serde_json",

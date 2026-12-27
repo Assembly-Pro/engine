@@ -2,6 +2,21 @@
 
 What changes in each release of Assembly Pro Engine, in plain words. Newest first.
 
+## 0.3.1 (2026-12-27)
+
+- **Speech-to-text works on a new machine again.** The address 0.3.0 downloads the speech model from
+  stopped working, so the first `transcript=auto` failed with a 404. The model now comes from a copy
+  this project keeps, and from its original publisher when that copy cannot be reached. Every file is
+  still checked against its known checksum. Machines that already have the model download nothing.
+- The model download no longer fails on a slow connection (0.3.0 gave up when the large file took
+  over two minutes), and goes on where it stopped when the connection drops. When it does fail, the
+  message says what to do.
+- `check loudness=online` no longer lists clipping that the exported sound does not have.
+- `version open v1` and `version compare v1 v2` find the version again after it got options ("v1 A",
+  or the option you picked as the main one).
+- `version option name="..."` keeps the name.
+- `check` only suggests a pause (`pause=0.2`) that leaves the join clean.
+
 ## 0.3.0 (2026-12-19; first public release)
 
 The first public release of Assembly Pro Engine: an open-source video engine an AI agent (or a

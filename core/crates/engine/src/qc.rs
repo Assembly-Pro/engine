@@ -1992,11 +1992,11 @@ pub(crate) fn sequence_checks(s: &mut Session, p: &Value) -> Result<(Value, Vec<
         let mut pos = start;
         while pos < end {
             let n = (end - pos).min(sr * 10);
-            let b = assembly_render::audio::mix_sequence(&s.project, q, pos, n as usize, &provider);
+            let mut b = assembly_render::audio::mix_sequence(&s.project, q, pos, n as usize, &provider);
+            // with a loudness asked for, clipping is read there too: the ceiling holds peaks the mix has over 0
             if target.is_some() {
-                let mut out = b.channels.clone();
-                export_ceiling(&mut ceiling, &mut out, sr);
-                let chans: Vec<&[f32]> = out.iter().map(Vec::as_slice).collect();
+                export_ceiling(&mut ceiling, &mut b.channels, sr);
+                let chans: Vec<&[f32]> = b.channels.iter().map(Vec::as_slice).collect();
                 meter.get_or_insert_with(|| assembly_audio_dsp::loudness::LoudnessMeter::new(sr as f64, chans.len().max(1))).process(&chans);
             }
             let mut i = 0usize;

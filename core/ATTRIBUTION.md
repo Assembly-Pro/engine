@@ -250,7 +250,7 @@ SHA-256 (`crates/speech/src/download.rs`):
 
 | File | Author | Source | Licence |
 |---|---|---|---|
-| Parakeet TDT 0.6B v3, int8 ONNX (`encoder-model.int8.onnx`, `decoder_joint-model.int8.onnx`, `nemo128.onnx`, `vocab.txt`) | NVIDIA (model); ONNX export by istupakov | https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx (revision 8f23f0c0), from https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3 | CC-BY-4.0 |
+| Parakeet TDT 0.6B v3, int8 ONNX (`encoder-model.int8.onnx`, `decoder_joint-model.int8.onnx`, `nemo128.onnx`, `vocab.txt`) | NVIDIA (model); ONNX export by istupakov | our copy at https://github.com/Assembly-Pro/engine/releases/tag/speech-parakeet-v3-int8, else https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx (revision 96a516af); the same unmodified files, from https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3 | CC-BY-4.0 |
 | ONNX Runtime 1.23.2 (`libonnxruntime.dylib` / `.so`, `onnxruntime.dll`) | Microsoft | NuGet `Microsoft.ML.OnnxRuntime` 1.23.2 | MIT |
 
 (The older Whisper speech-model downloads went with the built-in speech-to-text in V1, 2026-11-14; see the tag

@@ -460,6 +460,24 @@ fn qc_sequence_reads_true_peak_through_the_export_ceiling() {
     assert!(!f.iter().any(|l| l.contains("true peak") || l.contains("audio clips")), "{f:?}");
 }
 
+/// docs audit 12-27: a mix raised to -14 LUFS has samples over 0 before the export's ceiling; `check loudness=online`
+/// listed 33 "audio clips" moments and a limiter for a file that measured -1.5 dBTP. The exported WAV is the judge.
+#[test]
+fn qc_sequence_with_loudness_reports_no_clipping_the_exported_sound_does_not_have() {
+    let mut s = demo();
+    s.execute("audio.levels", json!({"loudness": -14})).unwrap();
+    for t in &mut seq_mut(&mut s).audio_tracks {
+        t.volume_db += 12.0;
+    }
+    let plain = lines(&s.execute("qc.sequence", json!({})).unwrap());
+    assert!(plain.iter().any(|l| l.contains("audio clips")), "the mix itself runs over 0: {plain:?}");
+    let f = lines(&s.execute("qc.sequence", json!({"loudness": "online"})).unwrap());
+    assert!(!f.iter().any(|l| l.contains("audio clips") || l.contains("true peak")), "{f:?}");
+    assert!(f.iter().any(|l| l.contains("integrated loudness")), "too loud is still said: {f:?}");
+    let tp = s.execute("audio.levels", json!({})).unwrap()["mix"]["truePeakDbtp"].as_f64().unwrap();
+    assert!(tp <= -1.0, "{tp}");
+}
+
 #[test]
 fn compact_replies_drop_hints_and_cap_the_list() {
     let mut s = demo();

@@ -58,7 +58,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-aac"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "thiserror",
@@ -66,14 +66,14 @@ dependencies = [
 
 [[package]]
 name = "assembly-ac3"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "thiserror",
 ]
 
 [[package]]
 name = "assembly-av1"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "rayon",
@@ -82,15 +82,15 @@ dependencies = [
 
 [[package]]
 name = "assembly-bitstream"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "assembly-cfb"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "assembly-codecs"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-aac",
  "assembly-ac3",
@@ -121,14 +121,14 @@ dependencies = [
 
 [[package]]
 name = "assembly-color"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "assembly-dnx"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "rayon",
@@ -137,7 +137,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-frame"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "assembly-time",
@@ -148,14 +148,14 @@ dependencies = [
 
 [[package]]
 name = "assembly-geom"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "assembly-h264"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "rayon",
@@ -164,7 +164,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-h264enc"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "rayon",
@@ -173,7 +173,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-hevc"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "rayon",
@@ -182,7 +182,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-interchange"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-cfb",
  "assembly-color",
@@ -198,7 +198,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-isobmff"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "thiserror",
@@ -206,11 +206,11 @@ dependencies = [
 
 [[package]]
 name = "assembly-matroska"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "assembly-media"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "assembly-frame",
@@ -665,7 +665,7 @@ version = "0.3.1"
 
 [[package]]
 name = "assembly-mpeg2v"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "rayon",
  "thiserror",
@@ -673,26 +673,26 @@ dependencies = [
 
 [[package]]
 name = "assembly-mpegts"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "thiserror",
 ]
 
 [[package]]
 name = "assembly-mxf"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "assembly-ogg"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "assembly-opus"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "assembly-project"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-color",
  "assembly-geom",
@@ -706,7 +706,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-prores"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "rayon",
@@ -715,7 +715,7 @@ dependencies = [
 
 [[package]]
 name = "assembly-scene"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -723,14 +723,14 @@ dependencies = [
 
 [[package]]
 name = "assembly-time"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "assembly-vp9"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "assembly-bitstream",
  "rayon",

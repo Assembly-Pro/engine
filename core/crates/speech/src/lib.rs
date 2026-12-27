@@ -43,6 +43,8 @@ pub enum SpeechError {
     NotInstalled(String),
     #[error("speech-to-text download failed: {0}")]
     Download(String),
+    #[error("cannot save the speech model in {0} (it needs about 700 MB; ASSEMBLY_SPEECH_MODELS=<folder> keeps it elsewhere)")]
+    Storage(String),
     #[error("speech-to-text failed: {0}")]
     Model(String),
     #[error("cancelled")]

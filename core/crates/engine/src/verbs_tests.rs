@@ -754,6 +754,33 @@ fn version_open_finds_the_listed_label_and_refuses_one_that_is_not_there() {
     assert!(c["v1a"]["seconds"].is_number() && c["v2"]["seconds"].is_number(), "{c}");
 }
 
+/// Once v1 has options, plain "v1" still finds it: the version it was (option A), or the option picked as the main one.
+/// `version option name=` names the option.
+#[test]
+fn a_plain_label_still_works_after_options_and_an_option_takes_its_name() {
+    let (mut s, name) = session();
+    s.execute("cut", json!({"from": format!("@{name}"), "keep": ["hello world"]})).unwrap();
+    let a = s.execute("version", json!({"action": "save", "name": "One"})).unwrap()["sequence"].as_u64().unwrap();
+    let b = s.execute("version", json!({"action": "option", "name": "Robotics only"})).unwrap()["sequence"].as_u64().unwrap();
+    let list = s.execute("version", json!({})).unwrap()["versions"].to_string();
+    assert!(list.contains("v1 B Robotics only") && !list.contains("option B"), "{list}");
+    let r = s.execute("version", json!({"action": ["open", "v1"]})).unwrap();
+    assert_eq!((r["open"].as_str(), r["sequence"].as_u64()), (Some("v1 A"), Some(a)), "{r}");
+    let c = s.execute("version", json!({"action": ["compare", "v1", "v1b"]})).unwrap();
+    assert!(c["v1"]["seconds"].is_number() && c["v1b"]["seconds"].is_number(), "{c}");
+    assert!(s.execute("version", json!({"open": "v2"})).is_err());
+    // the picked option is what "v1" shows
+    s.execute("version", json!({"open": "v1 B"})).unwrap();
+    s.execute("editVersion.makeMain", json!({})).unwrap();
+    s.execute("version", json!({"open": "v1 A"})).unwrap();
+    let r = s.execute("version", json!({"open": "v1"})).unwrap();
+    assert_eq!((r["open"].as_str(), r["sequence"].as_u64()), (Some("v1 B"), Some(b)), "{r}");
+    // without a name: as before; one that is too long is refused
+    s.execute("version", json!({"action": "option"})).unwrap();
+    assert!(s.execute("version", json!({})).unwrap()["versions"].to_string().contains("(option C)"));
+    assert!(s.execute("version", json!({"action": "option", "name": "x".repeat(500)})).is_err());
+}
+
 /// `cut clip= edge= by=`: a trim that would leave a few frames is refused, the clip stays as it was, and the reply
 /// says the clip's new length.
 #[test]

@@ -390,12 +390,43 @@ pub(crate) fn mark_tight(s: &Session, j: &Join, lk: &mut Look, tight: &[(f64, St
         {
             let (tail, head, al, ar) = quiet_beside(s, j, a, b, j.out, j.inn);
             let room = if j.a.item == j.b.item && j.inn > j.out { (al + ar).min(head - tail) } else { al + ar };
-            if room >= (0.3 * lk.own).max(0.06) + 0.05 && room > lk.pause.unwrap_or(0.0) + 0.05 {
-                opts.push(("pause", String::new(), room.min(lk.own)));
+            if room >= (0.3 * lk.own).max(0.06) + 0.05
+                && room > lk.pause.unwrap_or(0.0) + 0.05
+                && let Some(p) = clean_pause(s, j, (tail, head, al, ar), room.min(lk.own), lk.pause.unwrap_or(0.0) + 0.05)
+            {
+                opts.push(("pause", String::new(), p));
             }
         }
         lk.tight = Some((why, opts));
     }
+}
+
+/// The longest pause up to `want` (and over `least`) that `cut.join pause=` can put on `j` without cutting into
+/// sound: its edges, on whole frames, measured like the join line does after the move. The quiet beside a word can
+/// end in the next word's lead-in, so a pause that fills it may come out ROUGH.
+fn clean_pause(s: &Session, j: &Join, quiet: (f64, f64, f64, f64), want: f64, least: f64) -> Option<f64> {
+    let fps = s.sequence_rate().as_f64().max(1.0);
+    let frames = |x: f64| (x * fps).round() / fps;
+    let mut p = (want * 100.0).round() / 100.0;
+    while p > least {
+        let (tail, head, al, ar) = quiet;
+        let (l, r) = share_pause(p, al, ar);
+        let mut to = j.clone();
+        to.out = j.out + frames((tail + l - j.out) / j.a.speed) * j.a.speed;
+        to.inn = j.inn - frames((j.inn - (head - r)) / j.b.speed) * j.b.speed;
+        if !look(s, &to, &HashSet::new()).rough() {
+            return Some(p);
+        }
+        p = ((p - 0.02) * 100.0).round() / 100.0;
+    }
+    None
+}
+
+/// How a pause of `want` seconds is shared between the quiet after the left words and before the right ones.
+fn share_pause(want: f64, avail_l: f64, avail_r: f64) -> (f64, f64) {
+    let l = (want * 0.55).min(avail_l);
+    let r = (want - l).min(avail_r).max(0.0);
+    ((want - r).min(avail_l).max(l), r)
 }
 
 /// Ends with a sentence mark.
@@ -706,9 +737,7 @@ fn cut_join(s: &mut Session, p: &Value) -> Result<Value> {
             return Err(bad(JOIN, "pause: seconds 0-3"));
         }
         let (tail, head, avail_l, avail_r) = quiet_beside(s, &j, &la, &ra, new_out, new_in);
-        let (mut l, mut r) = ((want * 0.55).min(avail_l), 0.0);
-        r = (want - l).min(avail_r).max(r);
-        l = (want - r).min(avail_l).max(l);
+        let (l, r) = share_pause(want, avail_l, avail_r);
         if same && j.inn > j.out && tail + l > head - r {
             return Err(bad(JOIN, "pause: that is the whole gap between the two words already (the take plays through)"));
         }

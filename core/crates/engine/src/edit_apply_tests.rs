@@ -550,6 +550,27 @@ fn a_join_the_cut_audit_finds_with_no_breathing_room_says_so_in_the_join_report(
     assert!(tight[0].contains("out=\"It ends.\""), "the sentence end on the left as the option: {rep}");
 }
 
+/// docs questions 12-27: `check` offered `pause=0.22` at a tight join; taken, the join came out ROUGH (its in landed in
+/// the sound before the quiet). Every pause the report offers leaves the join clean.
+#[test]
+fn a_pause_offered_at_a_tight_join_never_makes_it_rough() {
+    let mut offered = 0;
+    for k in 0..16 {
+        // "then" has a quiet before it that ends in the word before, at 2.20-2.35 (between whole frames too)
+        let e = 2.2 + f64::from(k) * 0.01;
+        let sound = [(0.5, 0.9, 0.3), (0.94, 1.6, 0.3), (1.7, e, 0.3), (2.5, 2.9, 0.3), (3.2, 4.0, 0.3)];
+        let words = [("It", 0.5, 0.9), ("goes", 0.94, 1.6), ("and", 1.7, e), ("then", 2.5, 2.9), ("more", 3.2, 4.0)];
+        let (mut s, _, _) = sound_session(&sound, &words, &[(0.3, 0.92), (2.48, 4.3)]);
+        let rep = s.execute("cut.report", json!({})).unwrap().to_string();
+        let Some(p) = rep.split("pause=").nth(1).and_then(|x| x.split(' ').next()).and_then(|x| x.parse::<f64>().ok()) else { continue };
+        offered += 1;
+        let r = s.execute("cut.join", json!({"join": 1, "pause": p})).unwrap();
+        let line = r["line"].as_str().unwrap_or_default();
+        assert!(!line.contains("ROUGH") && line.contains("clean"), "quiet from {e:.2}: pause={p}: {r}");
+    }
+    assert!(offered >= 8, "a pause is still offered where there is room: {offered} of 16");
+}
+
 #[test]
 fn a_tight_join_with_no_quiet_to_add_is_a_fact_not_a_warning() {
     // confirm run 12-14 (n3 next day): TIGHT lines with no option sent agents re-timing joins (`pause=` answered
